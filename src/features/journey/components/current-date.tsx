@@ -2,6 +2,7 @@
 
 import { useLocale } from 'next-intl';
 import { useSyncExternalStore, type ReactNode } from 'react';
+import { useMiloState } from '@/features/milo/milo-store';
 
 /** Revisa el cambio de día una vez por minuto. */
 const TICK_MS = 60_000;
@@ -23,6 +24,8 @@ const today = (): string => new Date().toDateString();
 export function CurrentDate(): ReactNode {
   const locale = useLocale();
   const day = useSyncExternalStore(subscribe, today, () => null);
+  /** Con Milo escondido en la barra, en móvil solo cabe el año. */
+  const { home } = useMiloState();
   if (day === null) return null;
   const date = new Date(day);
 
@@ -43,7 +46,7 @@ export function CurrentDate(): ReactNode {
       dateTime={date.toISOString().slice(0, 10)}
       className="text-ink-soft text-xs font-medium tabular-nums first-letter:uppercase sm:text-sm"
     >
-      <span className="sm:hidden">{short}</span>
+      <span className="sm:hidden">{home === 'nav' ? date.getFullYear() : short}</span>
       <span className="hidden sm:inline">{long}</span>
     </time>
   );
