@@ -1,0 +1,19 @@
+import type { ProfilePhotoSources } from '@/core/interfaces/profile-photo-sources.interface';
+
+/**
+ * Datos personales del autor mostrados en la portada y el encabezado.
+ */
+export interface Profile {
+  /** Nombre completo; se usa como texto alternativo de la foto. */
+  readonly fullName: string;
+  /** Iniciales del monograma del encabezado (`A.S.`). */
+  readonly initials: string;
+  /** Cargo actual mostrado sobre el titular. */
+  readonly headline: string;
+  /** Correo de contacto. */
+  readonly email: string;
+  /** URL completa del perfil de LinkedIn. */
+  readonly linkedinUrl: string;
+  /** Rutas de la foto en `/public`; si falta se muestra un espacio reservado. */
+  readonly photo?: ProfilePhotoSources;
+}

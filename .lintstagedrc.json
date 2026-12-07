@@ -1,0 +1,4 @@
+{
+  "*.{ts,tsx}": ["pnpm exec eslint --fix", "pnpm exec prettier --write"],
+  "*.{css,json,md,mjs}": ["pnpm exec prettier --write"]
+}

@@ -1,0 +1,91 @@
+@import 'tailwindcss';
+
+/* Color de marca animable: permite fundir el fondo entre capítulos. */
+@property --brand-color {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #e4572e;
+}
+
+@theme static {
+  /* Poppins en todo el sitio; `font-display` se conserva como alias de la fuente de títulos. */
+  --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-sans);
+
+  --color-cream: #faf6ef;
+  --color-ink: #1d1a16;
+  --color-ink-soft: #5c554c;
+
+  /* Superficies de vidrio: decorativa (blur) y de lectura (opaca, contraste ≥ 4.5:1). */
+  --color-glass: rgb(255 255 255 / 0.72);
+  --color-glass-strong: rgb(255 255 255 / 0.8);
+  --blur-glass: 18px;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+}
+
+@layer components {
+  .glass {
+    background-color: var(--color-glass);
+    backdrop-filter: blur(var(--blur-glass)) saturate(1.4);
+    border: 1px solid rgb(255 255 255 / 0.7);
+    box-shadow: 0 8px 32px rgb(29 26 22 / 0.06);
+  }
+
+  /* Superficie de lectura: opaca y sin blur, para no superar 2–3 capas de backdrop-filter. */
+  .glass-strong {
+    background-color: var(--color-glass-strong);
+    backdrop-filter: none;
+  }
+
+  @supports not (backdrop-filter: blur(1px)) {
+    .glass {
+      background-color: rgb(255 255 255 / 0.92);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Toque nativo más limpio en celulares y tabletas. */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+}

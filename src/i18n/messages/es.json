@@ -1,0 +1,80 @@
+{
+  "metadata": {
+    "title": "{initials} — Recorrido profesional",
+    "description": "Mi recorrido de desarrollador jr a gerente de desarrollo de software, contado en primera persona: lo que hice y lo que dejé en cada empresa.",
+    "chapterTitle": "{company} · {role} — {initials}"
+  },
+  "common": {
+    "present": "hoy",
+    "chapterOf": "Capítulo {index} de {total}",
+    "photoAlt": "Foto de {name}",
+    "photoPlaceholder": "Espacio para la foto de {name}",
+    "client": "Cliente: {client}",
+    "chapterZero": "Capítulo 0"
+  },
+  "header": {
+    "openMenu": "Abrir menú",
+    "closeMenu": "Cerrar menú",
+    "chapters": "Capítulos",
+    "switchLanguage": "Cambiar a inglés",
+    "languageShort": "EN"
+  },
+  "hero": {
+    "title": "De escribir código a <em>liderar</em> al equipo que lo construye.",
+    "subtitle": "Soy Alejandro, gerente de desarrollo de software. Aquí te cuento, empresa por empresa, qué construí, qué resultados logré y qué dejé funcionando.",
+    "start": "Empezar el recorrido"
+  },
+  "timeline": {
+    "title": "El recorrido"
+  },
+  "gallery": {
+    "label": "Capítulos",
+    "hint": "Baja para recorrer mi historia y haz clic en una empresa para ver los detalles",
+    "open": "Abrir capítulo {index}: {company}, {role}"
+  },
+  "detail": {
+    "back": "Volver al recorrido",
+    "people": "{count} personas",
+    "nextChapter": "Siguiente capítulo",
+    "keepScrolling": "Sigue bajando para continuar",
+    "goTo": "Ir a {company}",
+    "previousChapter": "Capítulo anterior: {company}",
+    "end": "Fin del recorrido",
+    "endText": "Gracias por llegar hasta aquí."
+  },
+  "sections": {
+    "context": "Contexto",
+    "scope": "Alcance",
+    "achievements": "Logros",
+    "legacy": "Lo que dejé",
+    "people": "Personas",
+    "systems": "Sistemas",
+    "budget": "Presupuesto",
+    "individualContributor": "Contribuidor individual",
+    "highlights": "Qué hice",
+    "stack": "Tecnologías",
+    "teamLead": "{count} personas a mi cargo"
+  },
+  "mobileBar": {
+    "label": "Progreso del recorrido",
+    "previous": "Capítulo anterior",
+    "next": "Capítulo siguiente"
+  },
+  "legacy": {
+    "title": "Lo que dejé",
+    "subtitle": "Esto es lo que siguió funcionando después de cada etapa."
+  },
+  "contact": {
+    "title": "¿Platicamos del siguiente capítulo?",
+    "text": "Busco equipos donde pueda dejar algo que siga creciendo. Escríbeme, con gusto te contesto.",
+    "linkedin": "LinkedIn",
+    "email": "Escríbeme"
+  },
+  "about": {
+    "valuesTitle": "Cómo trabajo",
+    "nextTitle": "Lo que sigue",
+    "hobbiesTitle": "Pasatiempos",
+    "tiktokFollow": "Ver @{handle} en TikTok",
+    "tiktokVideo": "Video de TikTok de @{handle}"
+  }
+}

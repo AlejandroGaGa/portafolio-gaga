@@ -1,0 +1,80 @@
+{
+  "metadata": {
+    "title": "{initials} — Career journey",
+    "description": "My journey from junior developer to software development manager, told in first person: what I did and what I left behind at each company.",
+    "chapterTitle": "{company} · {role} — {initials}"
+  },
+  "common": {
+    "present": "present",
+    "chapterOf": "Chapter {index} of {total}",
+    "photoAlt": "Photo of {name}",
+    "photoPlaceholder": "Placeholder for {name}'s photo",
+    "client": "Client: {client}",
+    "chapterZero": "Chapter 0"
+  },
+  "header": {
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "chapters": "Chapters",
+    "switchLanguage": "Switch to Spanish",
+    "languageShort": "ES"
+  },
+  "hero": {
+    "title": "From writing code to <em>leading</em> the team that builds it.",
+    "subtitle": "I'm Alejandro, a software development manager. Here I walk you through, company by company, what I built, the results I delivered and what I left running.",
+    "start": "Start the journey"
+  },
+  "timeline": {
+    "title": "The journey"
+  },
+  "gallery": {
+    "label": "Chapters",
+    "hint": "Scroll to walk through my story and click a company to see the details",
+    "open": "Open chapter {index}: {company}, {role}"
+  },
+  "detail": {
+    "back": "Back to the journey",
+    "people": "{count} people",
+    "nextChapter": "Next chapter",
+    "keepScrolling": "Keep scrolling to continue",
+    "goTo": "Go to {company}",
+    "previousChapter": "Previous chapter: {company}",
+    "end": "End of the journey",
+    "endText": "Thanks for making it this far."
+  },
+  "sections": {
+    "context": "Context",
+    "scope": "Scope",
+    "achievements": "Achievements",
+    "legacy": "What I left behind",
+    "people": "People",
+    "systems": "Systems",
+    "budget": "Budget",
+    "individualContributor": "Individual contributor",
+    "highlights": "What I did",
+    "stack": "Stack",
+    "teamLead": "{count} people reporting to me"
+  },
+  "mobileBar": {
+    "label": "Journey progress",
+    "previous": "Previous chapter",
+    "next": "Next chapter"
+  },
+  "legacy": {
+    "title": "What I left behind",
+    "subtitle": "This is what kept working after each chapter."
+  },
+  "contact": {
+    "title": "Shall we talk about the next chapter?",
+    "text": "I'm looking for teams where I can leave something that keeps growing. Drop me a line, I'll be happy to reply.",
+    "linkedin": "LinkedIn",
+    "email": "Email me"
+  },
+  "about": {
+    "valuesTitle": "How I work",
+    "nextTitle": "What's next",
+    "hobbiesTitle": "Hobbies",
+    "tiktokFollow": "See @{handle} on TikTok",
+    "tiktokVideo": "TikTok video by @{handle}"
+  }
+}
