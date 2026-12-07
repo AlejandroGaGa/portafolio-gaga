@@ -1,22 +1,23 @@
 {
   "metadata": {
     "title": "Alejandro Gallardo",
-    "description": "Alejandro Garcia Gallardo, software development manager in Mexico. Tech leadership, AWS cloud and DevOps: teams of up to 13 people and 75% lower AWS costs.",
+    "description": "Alejandro Garcia Gallardo, fullstack developer and tech lead in Mexico. I build end to end and lead teams: AWS, DevOps, React and Node.js.",
     "chapterTitle": "{company} — Alejandro Gallardo",
     "keywords": [
       "Alejandro Garcia Gallardo",
       "Alejandro Gallardo",
-      "software development manager",
+      "fullstack developer",
       "tech lead",
       "engineering manager",
+      "software development manager",
+      "React developer",
+      "Node.js",
       "DevOps",
       "AWS",
       "cloud",
-      "fullstack developer",
-      "portfolio",
       "Mexico"
     ],
-    "ogTitle": "Alejandro Gallardo · Software development manager"
+    "ogTitle": "Alejandro Gallardo · Fullstack developer & tech lead"
   },
   "common": {
     "present": "present",
@@ -34,8 +35,8 @@
     "languageShort": "ES"
   },
   "hero": {
-    "title": "From writing code to <em>leading</em> the team that builds it.",
-    "subtitle": "I'm Alejandro, a software development manager. Here I walk you through, company by company, what I built, the results I delivered and what I left running.",
+    "title": "I write the code and <em>lead</em> the team that builds it.",
+    "subtitle": "I'm Alejandro, a fullstack developer and tech lead. Today I run a team of 13, but I still code: I'm just as comfortable in the codebase as in management. Here's what I built and achieved, company by company.",
     "start": "Start the journey"
   },
   "timeline": {
@@ -168,5 +169,29 @@
     "error": "It couldn't be sent right now. Email me directly at <mail>my address</mail>.",
     "limit": "I already got your requests (max 2 per person). I'll reach out soon; if it's urgent, email me or message me on LinkedIn.",
     "consent": "I agree that Alejandro may use this information only to contact me. It isn't stored on the site or shared with anyone."
+  },
+  "cv": {
+    "title": "Resume — Alejandro Gallardo",
+    "hint": "Choose “Save as PDF” to download your copy.",
+    "print": "Print / Save PDF",
+    "back": "Back to portfolio",
+    "contact": "Contact",
+    "location": "Mexico · On-site (open to relocation)",
+    "skills": {
+      "cloud": "Cloud & DevOps",
+      "dev": "Development",
+      "data": "Data",
+      "other": "More tools"
+    },
+    "languages": "Languages",
+    "languagesText": "Spanish (native) · Technical English (reading documentation)",
+    "hobbies": "Beyond code",
+    "summary": "Fullstack developer and tech lead. I build end to end (mobile, web, APIs and AWS infrastructure) and today I also lead a team of 13. I adapt to both sides: I can join as a developer who ships or as a lead who sets up processes. I don't like calling myself a DevOps: I'd rather say I solve problems thanks to DevOps.",
+    "experience": "Experience",
+    "present": "present",
+    "client": "client:",
+    "leadership": "How I lead",
+    "footer": "Resume generated from my portfolio · always up to date",
+    "generate": "Generate resume"
   }
 }

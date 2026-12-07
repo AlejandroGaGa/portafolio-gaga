@@ -1,4 +1,5 @@
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
+import { localizedPath } from '@/config/site';
 import type { ReactNode } from 'react';
 import type { Profile } from '@/core/interfaces/profile.interface';
 import { TypedTitle } from '@/features/journey/components/typed-title';
@@ -20,6 +21,7 @@ interface HeroSectionProps {
  */
 export function HeroSection({ profile, onStart }: HeroSectionProps): ReactNode {
   const t = useTranslations();
+  const locale = useLocale();
   return (
     <section
       id="top"
@@ -43,13 +45,30 @@ export function HeroSection({ profile, onStart }: HeroSectionProps): ReactNode {
           {t('hero.subtitle')}
         </p>
 
-        <button
-          type="button"
-          onClick={onStart}
-          className="bg-ink text-cream mt-10 flex min-h-12 w-full items-center justify-center gap-2 rounded-full px-6 font-medium shadow-lg transition hover:-translate-y-0.5 active:translate-y-0 sm:inline-flex sm:w-auto"
-        >
-          {t('hero.start')}
-        </button>
+        <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+          <button
+            type="button"
+            onClick={onStart}
+            className="bg-ink text-cream flex min-h-12 w-full items-center justify-center gap-2 rounded-full px-6 font-medium shadow-lg transition hover:-translate-y-0.5 active:translate-y-0 sm:inline-flex sm:w-auto"
+          >
+            {t('hero.start')}
+          </button>
+          <a
+            href={localizedPath(locale, '/cv')}
+            target="_blank"
+            rel="noopener"
+            className="border-ink/20 hover:border-ink flex min-h-12 w-full items-center justify-center gap-2 rounded-full border bg-white/60 px-6 font-medium transition hover:-translate-y-0.5 sm:inline-flex sm:w-auto"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              className="size-4 fill-none stroke-current stroke-2"
+              aria-hidden="true"
+            >
+              <path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14" />
+            </svg>
+            {t('cv.generate')}
+          </a>
+        </div>
       </div>
     </section>
   );

@@ -90,7 +90,7 @@ export function buildMiloFaqs(locale: Locale): readonly MiloFaq[] {
     return [
       {
         question: 'What does he do today?',
-        answer: `Alejandro is ${current?.role ?? 'a software development manager'} at ${current?.company ?? 'B Life'}. ${current?.impact ?? ''}`,
+        answer: `Today he is ${current?.role.toLowerCase() ?? 'software development manager'} at ${current?.company ?? 'B Life'}, but he still codes: he is a fullstack developer and tech lead at once. ${current?.impact ?? ''}`,
       },
       {
         question: 'Which technologies does he know?',
@@ -122,7 +122,7 @@ export function buildMiloFaqs(locale: Locale): readonly MiloFaq[] {
   return [
     {
       question: '¿A qué se dedica hoy?',
-      answer: `Alejandro es ${current?.role ?? 'gerente de desarrollo de software'} en ${current?.company ?? 'B Life'}. ${current?.impact ?? ''}`,
+      answer: `Hoy es ${current?.role.toLowerCase() ?? 'gerente de desarrollo de software'} en ${current?.company ?? 'B Life'}, pero sigue programando: es desarrollador fullstack y líder técnico a la vez. ${current?.impact ?? ''}`,
     },
     {
       question: '¿Qué tecnologías conoce?',

@@ -1,23 +1,24 @@
 {
   "metadata": {
     "title": "Alejandro Gallardo",
-    "description": "Alejandro Garcia Gallardo, gerente de desarrollo de software en México. Liderazgo técnico, AWS y DevOps: equipos de hasta 13 personas y 75 % menos costo en la nube.",
+    "description": "Alejandro Garcia Gallardo, desarrollador fullstack y líder técnico en México. Programo de punta a punta y lidero equipos: AWS, DevOps, React y Node.js.",
     "chapterTitle": "{company} — Alejandro Gallardo",
     "keywords": [
       "Alejandro Garcia Gallardo",
       "Alejandro Gallardo",
-      "gerente de desarrollo de software",
+      "desarrollador fullstack",
       "líder técnico",
       "tech lead",
+      "gerente de desarrollo de software",
+      "desarrollador React",
+      "Node.js",
       "DevOps",
       "AWS",
       "nube",
-      "desarrollador fullstack",
-      "portafolio",
       "México",
       "Puebla"
     ],
-    "ogTitle": "Alejandro Gallardo · Gerente de desarrollo de software"
+    "ogTitle": "Alejandro Gallardo · Desarrollador fullstack y líder técnico"
   },
   "common": {
     "present": "hoy",
@@ -35,8 +36,8 @@
     "languageShort": "EN"
   },
   "hero": {
-    "title": "De escribir código a <em>liderar</em> al equipo que lo construye.",
-    "subtitle": "Soy Alejandro, gerente de desarrollo de software. Aquí te cuento, empresa por empresa, qué construí, qué resultados logré y qué dejé funcionando.",
+    "title": "Escribo el código y <em>lidero</em> al equipo que lo construye.",
+    "subtitle": "Soy Alejandro, desarrollador fullstack y líder técnico. Hoy dirijo un equipo de 13 personas, pero sigo programando: me muevo igual de cómodo en el código que en la gestión. Aquí te cuento, empresa por empresa, qué construí y qué logré.",
     "start": "Empezar el recorrido"
   },
   "timeline": {
@@ -169,5 +170,29 @@
     "error": "No se pudo enviar ahora. Escríbeme directo a <mail>mi correo</mail>.",
     "limit": "Ya recibí tus solicitudes (máximo 2 por persona). Te contacto pronto; si es urgente, escríbeme por correo o LinkedIn.",
     "consent": "Acepto que Alejandro use estos datos solo para contactarme. No se guardan en el sitio ni se comparten con nadie."
+  },
+  "cv": {
+    "title": "CV — Alejandro Gallardo",
+    "hint": "Elige «Guardar como PDF» para descargar tu copia.",
+    "print": "Imprimir / Guardar PDF",
+    "back": "Volver al portafolio",
+    "contact": "Contacto",
+    "location": "México · Presencial (abierto a reubicación)",
+    "skills": {
+      "cloud": "Nube y DevOps",
+      "dev": "Desarrollo",
+      "data": "Datos",
+      "other": "Más herramientas"
+    },
+    "languages": "Idiomas",
+    "languagesText": "Español nativo · Inglés técnico (lectura de documentación)",
+    "hobbies": "Fuera del código",
+    "summary": "Desarrollador fullstack y líder técnico. Construyo de punta a punta (apps móviles, web, APIs e infraestructura en AWS) y hoy también dirijo un equipo de 13 personas. Me adapto a las dos caras: puedo sumarme como desarrollador que entrega o como líder que ordena procesos. No me gusta decir que soy DevOps: prefiero decir que resuelvo problemas gracias a DevOps.",
+    "experience": "Experiencia",
+    "present": "hoy",
+    "client": "cliente:",
+    "leadership": "Cómo lidero",
+    "footer": "CV generado desde mi portafolio · siempre actualizado",
+    "generate": "Generar CV"
   }
 }

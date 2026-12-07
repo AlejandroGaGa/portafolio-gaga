@@ -20,7 +20,7 @@ export const RECRUITER_FAQ: Localized<readonly RecruiterAnswer[]> = {
       question: '¿Qué tipo de puesto busca?',
       topic: 'Qué busca / por qué está abierto a cambiar',
       answer:
-        'Su perfil está enfocado en puestos de liderazgo, nube o DevOps. Siempre está abierto a escuchar ofertas.',
+        'Se adapta a las dos caras de la moneda: puede sumarse como desarrollador fullstack que entrega código o como líder técnico, de nube o DevOps que ordena equipos y procesos. Siempre está abierto a escuchar ofertas.',
     },
     {
       question: '¿Trabaja remoto o presencial?',
@@ -92,7 +92,7 @@ export const RECRUITER_FAQ: Localized<readonly RecruiterAnswer[]> = {
       question: 'What kind of role is he looking for?',
       topic: 'What he is looking for / why open to change',
       answer:
-        'His profile is focused on leadership, cloud or DevOps roles. He is always open to hearing offers.',
+        'He adapts to both sides of the coin: he can join as a fullstack developer who ships code or as a tech, cloud or DevOps lead who organizes teams and processes. He is always open to hearing offers.',
     },
     {
       question: 'Remote or on-site?',

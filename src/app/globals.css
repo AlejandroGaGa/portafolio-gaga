@@ -98,3 +98,28 @@
     touch-action: manipulation;
   }
 }
+
+/* CV imprimible: A4 sin márgenes del navegador y con los colores de fondo. */
+@media print {
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .cv-sheet {
+    width: 210mm;
+    height: 297mm;
+    overflow: hidden;
+  }
+
+  .cv-avoid-break {
+    break-inside: avoid;
+  }
+}

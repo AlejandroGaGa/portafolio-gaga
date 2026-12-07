@@ -43,6 +43,6 @@ function gallery(locale: 0 | 1): readonly HobbyMedia[] {
  * Fotos: `public/images/profile.jpg` (retrato 4:5) y `profile-avatar.jpg` (rostro, cuadrado).
  */
 export const PROFILE: Localized<Profile> = {
-  es: { ...BASE, headline: 'Gerente de desarrollo de software', gallery: gallery(0) },
-  en: { ...BASE, headline: 'Software development manager', gallery: gallery(1) },
+  es: { ...BASE, headline: 'Desarrollador fullstack y líder técnico', gallery: gallery(0) },
+  en: { ...BASE, headline: 'Fullstack developer & tech lead', gallery: gallery(1) },
 };
