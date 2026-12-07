@@ -29,7 +29,7 @@ export function ContactSection({ profile }: ContactSectionProps): ReactNode {
         <div className="mt-8 flex flex-wrap gap-3">
           <a
             href={`mailto:${profile.email}`}
-            className="bg-cream text-ink inline-flex min-h-12 items-center rounded-full px-6 font-medium"
+            className="bg-cream text-ink flex min-h-12 w-full items-center justify-center rounded-full px-6 font-medium sm:inline-flex sm:w-auto"
           >
             {t('email')}
             <span className="sr-only">: {profile.email}</span>
@@ -38,7 +38,7 @@ export function ContactSection({ profile }: ContactSectionProps): ReactNode {
             href={profile.linkedinUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="border-cream/40 hover:bg-cream/10 inline-flex min-h-12 items-center rounded-full border px-6 font-medium transition"
+            className="border-cream/40 hover:bg-cream/10 flex min-h-12 w-full items-center justify-center rounded-full border px-6 font-medium transition sm:inline-flex sm:w-auto"
           >
             {t('linkedin')}
           </a>

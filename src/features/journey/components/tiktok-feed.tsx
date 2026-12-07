@@ -2,6 +2,7 @@ import { useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
 import type { TiktokProfile } from '@/core/interfaces/tiktok-profile.interface';
 import { SCROLL_X_ATTRIBUTE } from '@/features/journey/components/hobby-media-strip';
+import { TIKTOK_PLAYER_ATTRIBUTE } from '@/shared/hooks/use-exclusive-media.hook';
 
 /**
  * Videos de TikTok incrustados con el reproductor oficial, más el enlace al perfil.
@@ -9,6 +10,7 @@ import { SCROLL_X_ATTRIBUTE } from '@/features/journey/components/hobby-media-st
 export function TiktokFeed({ profile }: { readonly profile: TiktokProfile }): ReactNode {
   const t = useTranslations('about');
   const attributes = { [SCROLL_X_ATTRIBUTE]: '' };
+  const playerAttributes = { [TIKTOK_PLAYER_ATTRIBUTE]: '' };
 
   return (
     <div className="flex flex-col gap-4">
@@ -17,7 +19,7 @@ export function TiktokFeed({ profile }: { readonly profile: TiktokProfile }): Re
           href={profile.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="bg-ink text-cream inline-flex min-h-11 items-center rounded-full px-5 text-sm font-medium"
+          className="bg-ink text-cream flex min-h-11 w-full items-center justify-center rounded-full px-5 text-sm font-medium sm:inline-flex sm:w-auto"
         >
           {t('tiktokFollow', { handle: profile.handle })}
         </a>
@@ -33,7 +35,8 @@ export function TiktokFeed({ profile }: { readonly profile: TiktokProfile }): Re
             className="aspect-[9/16] w-64 shrink-0 snap-start overflow-hidden rounded-2xl bg-black shadow-sm"
           >
             <iframe
-              src={`https://www.tiktok.com/player/v1/${id}?description=1&rel=0`}
+              {...playerAttributes}
+              src={`https://www.tiktok.com/player/v1/${id}?description=1&rel=0&music_info=1`}
               title={t('tiktokVideo', { handle: profile.handle })}
               loading="lazy"
               allow="encrypted-media; fullscreen; picture-in-picture"

@@ -1,0 +1,118 @@
+import { ABOUT } from '@/content/about';
+import { CHAPTERS } from '@/content/chapters/chapter-list';
+import { PROFILE } from '@/content/profile';
+import { Locale } from '@/core/enums/locale.enum';
+import type { Chapter } from '@/core/interfaces/chapter.interface';
+
+/** Pregunta frecuente con respuesta escrita de antemano (no consume IA). */
+export interface MiloFaq {
+  readonly question: string;
+  readonly answer: string;
+}
+
+function periodText(chapter: Chapter): string {
+  const { start, end } = chapter.period;
+  const from = `${String(start.month)}/${String(start.year)}`;
+  return end ? `${from} - ${String(end.month)}/${String(end.year)}` : `${from} - hoy`;
+}
+
+function chapterText(chapter: Chapter): string {
+  return [
+    `## ${chapter.company} (${chapter.role}, ${periodText(chapter)})`,
+    chapter.client ? `Cliente: ${chapter.client.name}` : '',
+    `Impacto: ${chapter.impact}`,
+    `Contexto: ${chapter.context} ${chapter.story}`,
+    `Logros: ${chapter.achievements.map((a) => `${a.metric ?? ''} ${a.description}`.trim()).join(' | ')}`,
+    `Qué hizo: ${chapter.highlights.join(' | ')}`,
+    `Tecnologías: ${chapter.stack.join(', ')}`,
+    `Lo que dejó: ${chapter.legacy.title}. ${chapter.legacy.description}`,
+  ]
+    .filter(Boolean)
+    .join('\n');
+}
+
+/**
+ * Todo lo que Milo sabe, en texto plano, tomado del contenido publicado del sitio.
+ */
+export function buildMiloKnowledge(locale: Locale): string {
+  const profile = PROFILE[locale];
+  const about = ABOUT[locale];
+  const work = CHAPTERS.map((chapter) => chapter[locale]).filter((c) => c.personal === undefined);
+  return [
+    `# ${profile.fullName} — ${profile.headline}`,
+    `Correo: ${profile.email} · LinkedIn: ${profile.linkedinUrl}`,
+    `# Quién es\n${about.intro}`,
+    `# Pasatiempos\n${about.hobbies.map((h) => `- ${h.title}: ${h.description}`).join('\n')}`,
+    `# Valores\n${about.values.map((v) => `- ${v.title}: ${v.description}`).join('\n')}`,
+    `# Siguiente meta\n${about.nextGoal}`,
+    `# Experiencia (orden cronológico)\n${work.map(chapterText).join('\n\n')}`,
+  ].join('\n\n');
+}
+
+/** Tecnologías únicas de todos los capítulos de trabajo. */
+function allTechnologies(locale: Locale): readonly string[] {
+  const stacks = CHAPTERS.flatMap((chapter) => chapter[locale].stack);
+  return [...new Set(stacks)];
+}
+
+/**
+ * Preguntas típicas de un reclutador, respondidas con el contenido del sitio.
+ */
+export function buildMiloFaqs(locale: Locale): readonly MiloFaq[] {
+  const about = ABOUT[locale];
+  const work = CHAPTERS.map((chapter) => chapter[locale]).filter((c) => c.personal === undefined);
+  const current = work.at(-1);
+  const hobbies = about.hobbies.map((hobby) => hobby.title).join(', ');
+  const technologies = allTechnologies(locale).slice(0, 24).join(', ');
+  const companies = work.map((chapter) => chapter.company);
+  const uniqueCompanies = [...new Set(companies)].join(', ');
+
+  if (locale === Locale.EN) {
+    return [
+      {
+        question: 'What does he do today?',
+        answer: `Alejandro is ${current?.role ?? 'a software development manager'} at ${current?.company ?? 'B Life'}. ${current?.impact ?? ''}`,
+      },
+      {
+        question: 'Which technologies does he know?',
+        answer: `Across his projects he has worked with ${technologies}, among others.`,
+      },
+      {
+        question: 'What was his biggest challenge?',
+        answer:
+          'Taking over as manager at B Life: he cut the monthly AWS bill by about 75% (from ~USD 20k to 5k) by moving projects to other services, while keeping the team delivering.',
+      },
+      {
+        question: 'What are his hobbies?',
+        answer: `Outside of work: ${hobbies}. He also shares food videos on TikTok.`,
+      },
+      {
+        question: 'Where has he worked?',
+        answer: `${uniqueCompanies}. Open each company in the timeline to see what he built there.`,
+      },
+    ];
+  }
+  return [
+    {
+      question: '¿A qué se dedica hoy?',
+      answer: `Alejandro es ${current?.role ?? 'gerente de desarrollo de software'} en ${current?.company ?? 'B Life'}. ${current?.impact ?? ''}`,
+    },
+    {
+      question: '¿Qué tecnologías conoce?',
+      answer: `En sus proyectos ha trabajado con ${technologies}, entre otras.`,
+    },
+    {
+      question: '¿Cuál ha sido su mayor reto?',
+      answer:
+        'Asumir la gerencia en B Life: redujo cerca de 75 % la factura mensual de AWS (de ~USD 20 mil a 5 mil) migrando proyectos a otros servicios, sin que el equipo dejara de entregar.',
+    },
+    {
+      question: '¿Cuáles son sus pasatiempos?',
+      answer: `Fuera del trabajo: ${hobbies}. También comparte videos de comida en TikTok.`,
+    },
+    {
+      question: '¿Dónde ha trabajado?',
+      answer: `${uniqueCompanies}. Abre cada empresa en el recorrido para ver qué construyó ahí.`,
+    },
+  ];
+}

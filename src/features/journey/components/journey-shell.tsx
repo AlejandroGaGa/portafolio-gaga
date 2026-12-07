@@ -7,15 +7,11 @@ import type { Chapter } from '@/core/interfaces/chapter.interface';
 import type { Profile } from '@/core/interfaces/profile.interface';
 import { ChapterDetail } from '@/features/journey/components/chapter-detail';
 import { ChapterGallery } from '@/features/journey/components/chapter-gallery';
-import { ChapterView } from '@/features/journey/components/chapter-view';
 import { ContactSection } from '@/features/journey/components/contact-section';
 import { HERO_PHOTO_ID, HeroSection } from '@/features/journey/components/hero-section';
 import { JourneyTimeline } from '@/features/journey/components/journey-timeline';
 import { LegacySynthesis } from '@/features/journey/components/legacy-synthesis';
-import { MobileProgressBar } from '@/features/journey/components/mobile-progress-bar';
 import { SiteHeader } from '@/features/journey/components/site-header';
-import { useActiveChapter } from '@/features/journey/hooks/use-active-chapter.hook';
-import { useChapterLabel } from '@/features/journey/hooks/use-chapter-label.hook';
 import { useChapterDetail } from '@/features/journey/hooks/use-chapter-detail.hook';
 import { useElementVisibility } from '@/features/journey/hooks/use-element-visibility.hook';
 import { useHorizontalPin } from '@/features/journey/hooks/use-horizontal-pin.hook';
@@ -23,6 +19,8 @@ import { useInitialChapter } from '@/features/journey/hooks/use-initial-chapter.
 import { useSmoothScroll } from '@/features/journey/hooks/use-smooth-scroll.hook';
 import { localePrefix } from '@/i18n/locale';
 import { AmbientBackground } from '@/shared/components/ambient-background';
+import { Milo } from '@/features/milo/components/milo';
+import { useExclusiveMedia } from '@/shared/hooks/use-exclusive-media.hook';
 import { isDesktopViewport } from '@/shared/utils/viewport';
 
 /** Color del fondo antes de entrar al primer capítulo. */
@@ -50,21 +48,20 @@ interface JourneyShellProps {
  */
 export function JourneyShell({ profile, chapters, initialSlug }: JourneyShellProps): ReactNode {
   const { scrollTo, scrollToY, setLocked } = useSmoothScroll();
-  const activeIndex = useActiveChapter(chapters.length);
   const gallery = useHorizontalPin(chapters.length, scrollToY);
   const detail = useChapterDetail(chapters, setLocked, localePrefix(useLocale()));
-  const chapterLabel = useChapterLabel(chapters);
+  useExclusiveMedia();
   const isHeroPhotoVisible = useElementVisibility(HERO_PHOTO_ID, HEADER_HEIGHT);
 
   /** En escritorio un capítulo se abre en detalle; en móvil se desplaza hasta él. */
   const reveal = (id: string): void => {
     const isChapter = chapters.some((chapter) => chapter.slug === id);
-    if (isChapter && isDesktopViewport()) detail.open(id);
+    if (isChapter) detail.open(id);
     else scrollTo(id);
   };
   useInitialChapter(initialSlug, reveal);
 
-  const highlighted = [detail.index, gallery.activeIndex, activeIndex].find((i) => i >= 0) ?? -1;
+  const highlighted = [detail.index, gallery.activeIndex].find((i) => i >= 0) ?? -1;
   const color = chapters[highlighted]?.brand.color ?? NEUTRAL_COLOR;
   const isDetailOpen = detail.index >= 0;
 
@@ -98,21 +95,11 @@ export function JourneyShell({ profile, chapters, initialSlug }: JourneyShellPro
               onFocusIndex={gallery.scrollToIndex}
             />
             <div className="lg:hidden">
-              <JourneyTimeline chapters={chapters} onNavigate={scrollTo} />
-              {chapters.map((chapter, index) => (
-                <ChapterView
-                  key={chapter.slug}
-                  chapter={chapter}
-                  index={index}
-                  label={chapterLabel(index)}
-                  isActive={index === activeIndex}
-                />
-              ))}
+              <JourneyTimeline chapters={chapters} onNavigate={detail.open} />
             </div>
             <LegacySynthesis chapters={chapters} />
             <ContactSection profile={profile} />
           </main>
-          <MobileProgressBar chapters={chapters} activeIndex={activeIndex} onNavigate={scrollTo} />
         </div>
 
         <AnimatePresence>
@@ -127,6 +114,7 @@ export function JourneyShell({ profile, chapters, initialSlug }: JourneyShellPro
           )}
         </AnimatePresence>
       </LayoutGroup>
+      <Milo />
     </MotionConfig>
   );
 }

@@ -9,7 +9,7 @@ const BASE = {
   stage: CareerStage.CODE,
   // Antes del primer empleo: lo ordena al inicio de la cronología.
   period: { start: { year: 1999, month: 1 }, end: null },
-  brand: { color: '#b45309', monogram: 'AG', logoSrc: '/images/profile-avatar.jpg' },
+  brand: { color: '#b45309', monogram: 'AG', logoSrc: '/images/gallery/photo-8.jpg' },
   scope: { people: 0, systems: [] },
   highlights: [],
   stack: [],

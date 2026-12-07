@@ -63,7 +63,7 @@ export function ChapterDetailPanel(props: ChapterDetailPanelProps): ReactNode {
     <>
       <DetailPreviousLink chapter={chapters[index - 1]} onOpen={onOpen} />
 
-      <div className="mx-auto grid max-w-7xl grid-cols-[minmax(0,7fr)_minmax(0,5fr)] gap-12 px-[6vw] pt-4 pb-20">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 px-5 pt-4 pb-14 sm:px-8 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:gap-12 md:px-[6vw] md:pb-20">
         <motion.div {...FADE_IN} className="flex flex-col gap-7">
           <div>
             <p className="text-ink-soft text-xs font-semibold tracking-[0.2em] uppercase">
@@ -71,7 +71,7 @@ export function ChapterDetailPanel(props: ChapterDetailPanelProps): ReactNode {
             </p>
             <h2
               id="chapter-detail-title"
-              className="font-display mt-3 text-4xl leading-tight tracking-tight xl:text-5xl"
+              className="font-display mt-3 text-3xl leading-tight tracking-tight sm:text-4xl xl:text-5xl"
             >
               {chapter.company}
             </h2>
@@ -94,12 +94,12 @@ export function ChapterDetailPanel(props: ChapterDetailPanelProps): ReactNode {
           )}
         </motion.div>
 
-        <div className="mx-auto w-[min(100%,44dvh)] self-start lg:sticky lg:top-24">
+        <div className="order-first w-24 self-start sm:w-32 md:order-none md:mx-auto md:w-[min(100%,44dvh)] lg:sticky lg:top-24">
           <ChapterObject chapter={chapter} isActive shared={sharedObject} className="w-full" />
         </div>
       </div>
 
-      <motion.div {...FADE_IN} className="mx-auto flex max-w-4xl flex-col gap-14 px-8 pb-8">
+      <motion.div {...FADE_IN} className="mx-auto flex max-w-4xl flex-col gap-14 px-5 pb-8 sm:px-8">
         {chapter.personal ? (
           <PersonalChapterBody about={chapter.personal} />
         ) : (

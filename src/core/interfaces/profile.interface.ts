@@ -1,3 +1,4 @@
+import type { HobbyMedia } from '@/core/interfaces/hobby-media.interface';
 import type { ProfilePhotoSources } from '@/core/interfaces/profile-photo-sources.interface';
 
 /**
@@ -16,4 +17,6 @@ export interface Profile {
   readonly linkedinUrl: string;
   /** Rutas de la foto en `/public`; si falta se muestra un espacio reservado. */
   readonly photo?: ProfilePhotoSources;
+  /** Fotos extra del carrusel de la portada, después del retrato principal. */
+  readonly gallery?: readonly HobbyMedia[];
 }

@@ -23,7 +23,7 @@ interface DetailPreviousLinkProps {
 export function DetailPreviousLink({ chapter, onOpen }: DetailPreviousLinkProps): ReactNode {
   const t = useTranslations('detail');
   // Sin capítulo anterior se reserva el mismo alto, para no pegar el título al botón de regreso.
-  if (!chapter) return <div aria-hidden="true" className="h-[4.25rem]" />;
+  if (!chapter) return <div aria-hidden="true" className="h-[8.75rem] md:h-[4.25rem]" />;
 
   return (
     <button
@@ -31,7 +31,7 @@ export function DetailPreviousLink({ chapter, onOpen }: DetailPreviousLinkProps)
       onClick={() => {
         onOpen(chapter.slug);
       }}
-      className="text-ink-soft hover:text-ink mx-auto mt-6 flex min-h-11 items-center gap-2 rounded-full px-4 text-xs tracking-[0.15em] uppercase transition hover:bg-white"
+      className="text-ink-soft hover:text-ink mx-auto mt-20 flex min-h-11 items-center gap-2 rounded-full px-4 text-xs tracking-[0.15em] uppercase transition hover:bg-white md:mt-6"
     >
       {t('previousChapter', { company: chapter.company })}
     </button>
@@ -69,7 +69,7 @@ export function DetailNextTeaser({
         <button
           type="button"
           onClick={onClose}
-          className="bg-ink text-cream mt-4 inline-flex min-h-12 items-center rounded-full px-6 font-medium"
+          className="bg-ink text-cream mt-4 flex min-h-12 w-full items-center justify-center rounded-full px-6 font-medium sm:inline-flex sm:w-auto"
         >
           {t('back')}
         </button>

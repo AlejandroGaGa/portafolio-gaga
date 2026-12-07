@@ -25,7 +25,8 @@
     "start": "Empezar el recorrido"
   },
   "timeline": {
-    "title": "El recorrido"
+    "title": "El recorrido",
+    "hint": "Toca una empresa para ver qué hice ahí."
   },
   "gallery": {
     "label": "Capítulos",
@@ -76,5 +77,39 @@
     "hobbiesTitle": "Pasatiempos",
     "tiktokFollow": "Ver @{handle} en TikTok",
     "tiktokVideo": "Video de TikTok de @{handle}"
+  },
+  "lightbox": {
+    "label": "Galería de fotos",
+    "close": "Cerrar",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "expand": "Ampliar: {item}"
+  },
+  "milo": {
+    "name": "Milo",
+    "role": "Asistente de Alejandro",
+    "open": "Hablar con Milo",
+    "close": "Cerrar chat",
+    "dismiss": "Ocultar a Milo",
+    "greetings": [
+      "¡Hola! Soy Milo, el asistente de Alejandro. Puedo responder por él 🙌",
+      "Yo le enseñé todo lo que sabe 😎 …pero contrátalo a él, a mí no, jaja",
+      "¿Reclutando? Pregúntame lo que quieras, yo respondo por Alejandro 👀",
+      "Psst… sé cuál fue su mayor reto. ¿Te cuento?"
+    ],
+    "welcome": "¡Hola! Soy Milo, el asistente de Alejandro, y puedo responder por él. Dato curioso: yo le enseñé todo lo que sabe 😎 …así que contrátalo a él, a mí no, jaja. Elige una pregunta o escribe la tuya.",
+    "placeholder": "Escribe tu pregunta…",
+    "send": "Enviar",
+    "remaining": "{count, plural, =0 {Sin preguntas libres por hoy} one {Te queda # pregunta libre hoy} other {Te quedan # preguntas libres hoy}}",
+    "thinking": "Milo está pensando",
+    "limit": "Por hoy ya no puedo responder preguntas libres, pero las de arriba siguen disponibles. También puedes escribirle a Alejandro directamente.",
+    "error": "Ups, no pude responder ahora. Intenta de nuevo en un momento o escríbele a Alejandro.",
+    "suggested": "Preguntas frecuentes",
+    "farewell": [
+      "¡Me voy a esconder! 🙈",
+      "Bueno, me escondo… pero no muy lejos 🫣",
+      "Ok ok, ya me voy a mi escondite 🏃"
+    ],
+    "navHint": "Estoy aquí adentro por si me buscas 👀"
   }
 }

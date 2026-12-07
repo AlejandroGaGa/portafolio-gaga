@@ -1,7 +1,7 @@
 import { useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
 import type { Profile } from '@/core/interfaces/profile.interface';
-import { ProfilePhoto } from '@/shared/components/profile-photo';
+import { HeroPhotoCarousel } from '@/features/journey/components/hero-photo-carousel';
 
 /** Id de la foto de portada; el encabezado la observa para mostrar el avatar. */
 export const HERO_PHOTO_ID = 'hero-photo';
@@ -24,17 +24,11 @@ export function HeroSection({ profile, onStart }: HeroSectionProps): ReactNode {
       id="top"
       className="mx-auto grid min-h-dvh max-w-6xl content-center gap-8 px-5 pt-24 pb-16 sm:px-8 md:grid-cols-[minmax(0,1fr)_15rem] md:items-center md:gap-10 md:px-10 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-14 xl:grid-cols-[minmax(0,1fr)_22rem]"
     >
-      <div
+      <HeroPhotoCarousel
         id={HERO_PHOTO_ID}
-        className="relative aspect-square w-28 overflow-hidden rounded-full border-4 border-white/80 shadow-xl sm:w-32 md:order-last md:aspect-[4/5] md:max-h-[70dvh] md:w-full md:rounded-[2rem]"
-      >
-        <ProfilePhoto
-          profile={profile}
-          variant="responsive"
-          alt={t('common.photoAlt', { name: profile.fullName })}
-          priority
-        />
-      </div>
+        profile={profile}
+        className="aspect-square w-28 overflow-hidden rounded-full border-4 border-white/80 shadow-xl sm:w-32 md:aspect-[4/5] md:max-h-[70dvh] md:w-full md:rounded-[2rem]"
+      />
 
       <div>
         <p className="text-ink-soft text-xs font-semibold tracking-[0.2em] uppercase">
@@ -52,7 +46,7 @@ export function HeroSection({ profile, onStart }: HeroSectionProps): ReactNode {
         <button
           type="button"
           onClick={onStart}
-          className="bg-ink text-cream mt-10 inline-flex min-h-12 w-fit items-center gap-2 rounded-full px-6 font-medium shadow-lg transition hover:-translate-y-0.5 active:translate-y-0"
+          className="bg-ink text-cream mt-10 flex min-h-12 w-full items-center justify-center gap-2 rounded-full px-6 font-medium shadow-lg transition hover:-translate-y-0.5 active:translate-y-0 sm:inline-flex sm:w-auto"
         >
           {t('hero.start')}
         </button>

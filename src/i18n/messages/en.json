@@ -25,7 +25,8 @@
     "start": "Start the journey"
   },
   "timeline": {
-    "title": "The journey"
+    "title": "The journey",
+    "hint": "Tap a company to see what I did there."
   },
   "gallery": {
     "label": "Chapters",
@@ -76,5 +77,39 @@
     "hobbiesTitle": "Hobbies",
     "tiktokFollow": "See @{handle} on TikTok",
     "tiktokVideo": "TikTok video by @{handle}"
+  },
+  "lightbox": {
+    "label": "Photo gallery",
+    "close": "Close",
+    "previous": "Previous",
+    "next": "Next",
+    "expand": "Expand: {item}"
+  },
+  "milo": {
+    "name": "Milo",
+    "role": "Alejandro's assistant",
+    "open": "Talk to Milo",
+    "close": "Close chat",
+    "dismiss": "Hide Milo",
+    "greetings": [
+      "Hi! I'm Milo, Alejandro's assistant. I can answer for him 🙌",
+      "I taught him everything he knows 😎 …but hire him, not me, haha",
+      "Recruiting? Ask me anything, I answer for Alejandro 👀",
+      "Psst… I know his biggest challenge. Want to hear it?"
+    ],
+    "welcome": "Hi! I'm Milo, Alejandro's assistant, and I can answer for him. Fun fact: I taught him everything he knows 😎 …so hire him, not me, haha. Pick a question or type your own.",
+    "placeholder": "Type your question…",
+    "send": "Send",
+    "remaining": "{count, plural, =0 {No free questions left today} one {# free question left today} other {# free questions left today}}",
+    "thinking": "Milo is thinking",
+    "limit": "I can't answer more free questions today, but the ones above are still available. You can also email Alejandro directly.",
+    "error": "Oops, I couldn't answer right now. Try again in a moment or email Alejandro.",
+    "suggested": "Common questions",
+    "farewell": [
+      "I'm going to hide! 🙈",
+      "Fine, I'll hide… but not too far 🫣",
+      "Ok ok, off to my hiding spot 🏃"
+    ],
+    "navHint": "I'm in here if you need me 👀"
   }
 }

@@ -25,24 +25,22 @@ export function LegacySynthesis({ chapters }: LegacySynthesisProps): ReactNode {
       </h2>
       <p className="text-ink-soft mt-3 max-w-xl">{t('legacy.subtitle')}</p>
       <ol className="mt-10 grid gap-3 md:grid-cols-2">
-        {chapters.map((chapter) => (
-          <li
-            key={chapter.slug}
-            className="glass-strong flex gap-4 rounded-2xl border border-white/70 p-5 shadow-sm"
-          >
-            <span
-              className="mt-1.5 size-3 shrink-0 rounded-full"
-              style={{ backgroundColor: chapter.brand.color }}
-            />
-            <span>
-              <span className="text-ink-soft block text-xs">{chapter.company}</span>
-              <span className="font-display block text-xl">{chapter.legacy.title}</span>
-              <span className="text-ink-soft mt-1 block text-justify text-sm leading-relaxed hyphens-auto">
-                {chapter.legacy.description}
+        {chapters
+          .filter((chapter) => chapter.personal === undefined)
+          .map((chapter) => (
+            <li
+              key={chapter.slug}
+              className="glass-strong flex gap-4 rounded-2xl border border-white/70 p-5 shadow-sm"
+            >
+              <span>
+                <span className="text-ink-soft block text-xs">{chapter.company}</span>
+                <span className="font-display block text-xl">{chapter.legacy.title}</span>
+                <span className="text-ink-soft mt-1 block text-justify text-sm leading-relaxed hyphens-auto">
+                  {chapter.legacy.description}
+                </span>
               </span>
-            </span>
-          </li>
-        ))}
+            </li>
+          ))}
       </ol>
     </section>
   );

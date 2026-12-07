@@ -7,8 +7,8 @@ import type { Profile } from '@/core/interfaces/profile.interface';
 import { LanguageSwitcher } from '@/features/journey/components/language-switcher';
 import { useEscapeKey } from '@/features/journey/hooks/use-escape-key.hook';
 import { Link } from '@/i18n/navigation';
+import { MiloNavButton } from '@/features/milo/components/milo-nav-button';
 import { ProfilePhoto } from '@/shared/components/profile-photo';
-import { chapterNumbering } from '@/shared/utils/chapter-numbering';
 import { cn } from '@/shared/utils/cn';
 
 /**
@@ -80,6 +80,7 @@ export function SiteHeader({
           {profile.initials}
         </a>
         <div className="flex items-center gap-1">
+          <MiloNavButton />
           <LanguageSwitcher />
           <button
             type="button"
@@ -118,7 +119,7 @@ export function SiteHeader({
         )}
       >
         <ol className="p-2">
-          {chapters.map((chapter, index) => (
+          {chapters.map((chapter) => (
             <li key={chapter.slug}>
               <Link
                 href={`/journey/${chapter.slug}`}
@@ -128,13 +129,6 @@ export function SiteHeader({
                 }}
                 className="flex min-h-12 items-center gap-3 rounded-xl px-3 hover:bg-white"
               >
-                <span
-                  className="size-2.5 rounded-full"
-                  style={{ backgroundColor: chapter.brand.color }}
-                />
-                <span className="text-ink-soft text-sm tabular-nums">
-                  0{chapterNumbering(chapters, index).number}
-                </span>
                 <span className="font-medium">{chapter.company}</span>
               </Link>
             </li>

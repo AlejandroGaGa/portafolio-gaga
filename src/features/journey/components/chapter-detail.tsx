@@ -106,7 +106,7 @@ export function ChapterDetail({ chapters, index, onOpen, onClose }: ChapterDetai
         type="button"
         onClick={onClose}
         aria-label={t('back')}
-        className="text-ink-soft hover:text-ink fixed top-6 left-6 z-10 grid size-12 place-items-center rounded-full transition hover:bg-white"
+        className="text-ink-soft hover:text-ink fixed top-4 left-4 z-10 grid size-12 place-items-center rounded-full bg-white/70 shadow-sm backdrop-blur-md transition hover:bg-white md:top-6 md:left-6"
       >
         <svg
           viewBox="0 0 24 24"
