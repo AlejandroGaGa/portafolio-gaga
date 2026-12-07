@@ -44,6 +44,7 @@ export function MiloSplash(): ReactNode {
       } catch {
         // Sin almacenamiento: se volverá a mostrar en la siguiente visita.
       }
+      document.body.style.overflow = overflow;
       setVisible(false);
     }, SPLASH_MS);
     return () => {
