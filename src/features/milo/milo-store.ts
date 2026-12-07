@@ -12,9 +12,17 @@ interface MiloState {
   readonly isLeaving: boolean;
   /** Muestra el aviso "estoy aquí adentro" junto a la barra. */
   readonly showNavHint: boolean;
+  /** La pantalla de bienvenida ya terminó. */
+  readonly isSplashDone: boolean;
 }
 
-const INITIAL: MiloState = { isOpen: false, home: 'roaming', isLeaving: false, showNavHint: false };
+const INITIAL: MiloState = {
+  isOpen: false,
+  home: 'roaming',
+  isLeaving: false,
+  showNavHint: false,
+  isSplashDone: false,
+};
 
 let state = INITIAL;
 const listeners = new Set<() => void>();
@@ -50,6 +58,9 @@ export const miloActions = {
   },
   arriveAtNav: (): void => {
     set({ isLeaving: false, home: 'nav', showNavHint: true });
+  },
+  finishSplash: (): void => {
+    set({ isSplashDone: true });
   },
   hideNavHint: (): void => {
     set({ showNavHint: false });

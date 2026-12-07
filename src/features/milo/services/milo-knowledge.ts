@@ -1,6 +1,7 @@
 import { ABOUT } from '@/content/about';
 import { CHAPTERS } from '@/content/chapters/chapter-list';
 import { PROFILE } from '@/content/profile';
+import { RECRUITER_FAQ } from '@/content/recruiter-faq';
 import { Locale } from '@/core/enums/locale.enum';
 import type { Chapter } from '@/core/interfaces/chapter.interface';
 
@@ -45,6 +46,7 @@ export function buildMiloKnowledge(locale: Locale): string {
     `# Pasatiempos\n${about.hobbies.map((h) => `- ${h.title}: ${h.description}`).join('\n')}`,
     `# Valores\n${about.values.map((v) => `- ${v.title}: ${v.description}`).join('\n')}`,
     `# Siguiente meta\n${about.nextGoal}`,
+    `# Respuestas de Alejandro a preguntas de reclutamiento\n${RECRUITER_FAQ[locale].map((item) => `- ${item.topic}: ${item.answer}`).join('\n')}`,
     `# Experiencia (orden cronológico)\n${work.map(chapterText).join('\n\n')}`,
   ].join('\n\n');
 }
@@ -53,6 +55,23 @@ export function buildMiloKnowledge(locale: Locale): string {
 function allTechnologies(locale: Locale): readonly string[] {
   const stacks = CHAPTERS.flatMap((chapter) => chapter[locale].stack);
   return [...new Set(stacks)];
+}
+
+/**
+ * Todas las preguntas clave: las generales más las de reclutamiento, sin repetir tema.
+ */
+export function buildMiloKeyQuestions(locale: Locale): readonly MiloFaq[] {
+  const recruiter = RECRUITER_FAQ[locale].map(({ question, answer }) => ({ question, answer }));
+  const general = buildMiloFaqs(locale).filter(
+    (faq) =>
+      ![
+        '¿Qué busca?',
+        '¿Por qué contratarlo?',
+        'What is he looking for?',
+        'Why hire him?',
+      ].includes(faq.question),
+  );
+  return [buildContactFaq(locale), ...general, ...recruiter];
 }
 
 /**
@@ -87,6 +106,14 @@ export function buildMiloFaqs(locale: Locale): readonly MiloFaq[] {
         answer: `Outside of work: ${hobbies}. He also shares food videos on TikTok.`,
       },
       {
+        question: 'What is he looking for?',
+        answer: `${RECRUITER_FAQ[locale][0]?.answer ?? ''} ${RECRUITER_FAQ[locale][1]?.answer ?? ''}`,
+      },
+      {
+        question: 'Why hire him?',
+        answer: RECRUITER_FAQ[locale][6]?.answer ?? '',
+      },
+      {
         question: 'Where has he worked?',
         answer: `${uniqueCompanies}. Open each company in the timeline to see what he built there.`,
       },
@@ -111,8 +138,37 @@ export function buildMiloFaqs(locale: Locale): readonly MiloFaq[] {
       answer: `Fuera del trabajo: ${hobbies}. También comparte videos de comida en TikTok.`,
     },
     {
+      question: '¿Qué busca?',
+      answer: `${RECRUITER_FAQ[locale][0]?.answer ?? ''} ${RECRUITER_FAQ[locale][1]?.answer ?? ''}`,
+    },
+    {
+      question: '¿Por qué contratarlo?',
+      answer: RECRUITER_FAQ[locale][6]?.answer ?? '',
+    },
+    {
       question: '¿Dónde ha trabajado?',
       answer: `${uniqueCompanies}. Abre cada empresa en el recorrido para ver qué construyó ahí.`,
     },
   ];
+}
+
+/** Detecta si una pregunta libre pide datos de contacto (se responde sin IA). */
+export function isContactQuestion(question: string): boolean {
+  return /contact|correo|e-?mail|linkedin|comunic|escrib(o|irle)|reach|hablar con (él|el|alejandro)|get in touch/i.test(
+    question,
+  );
+}
+
+/** Respuesta con el correo y el LinkedIn de Alejandro. */
+export function buildContactFaq(locale: Locale): MiloFaq {
+  const { email, linkedinUrl } = PROFILE[locale];
+  return locale === Locale.EN
+    ? {
+        question: 'How can I contact him?',
+        answer: `Sure! You can email him at ${email} or message him here: ${linkedinUrl} He usually replies quickly 🙌`,
+      }
+    : {
+        question: '¿Cómo lo contacto?',
+        answer: `¡Claro! Puedes escribirle a ${email} o mandarle mensaje por ${linkedinUrl} Suele responder rápido 🙌`,
+      };
 }

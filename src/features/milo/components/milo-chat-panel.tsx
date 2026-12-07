@@ -6,7 +6,11 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { MiloAvatar } from '@/features/milo/components/milo-avatar';
 import { useMiloChat } from '@/features/milo/hooks/use-milo-chat.hook';
 import { MILO_MAX_QUESTION } from '@/features/milo/milo.config';
-import { buildMiloFaqs } from '@/features/milo/services/milo-knowledge';
+import {
+  buildMiloFaqs,
+  buildMiloKeyQuestions,
+  type MiloFaq,
+} from '@/features/milo/services/milo-knowledge';
 import { cn } from '@/shared/utils/cn';
 
 /**
@@ -16,6 +20,8 @@ export function MiloChatPanel({ onClose }: { readonly onClose: () => void }): Re
   const t = useTranslations('milo');
   const locale = useLocale();
   const faqs = useMemo(() => buildMiloFaqs(locale), [locale]);
+  const keyQuestions = useMemo(() => buildMiloKeyQuestions(locale), [locale]);
+  const [showKey, setShowKey] = useState(false);
   const { messages, remaining, isThinking, askFaq, askFree } = useMiloChat();
   const [draft, setDraft] = useState('');
   const listRef = useRef<HTMLOListElement>(null);
@@ -86,7 +92,7 @@ export function MiloChatPanel({ onClose }: { readonly onClose: () => void }): Re
                     : 'bg-ink text-cream rounded-br-md',
                 )}
               >
-                {message.text}
+                <LinkifiedText text={message.text} />
               </p>
             </motion.li>
           ))}
@@ -115,28 +121,66 @@ export function MiloChatPanel({ onClose }: { readonly onClose: () => void }): Re
         </AnimatePresence>
       </ol>
 
-      {pending.length > 0 && (
-        <div className="border-ink/10 border-t px-4 pt-3">
-          <p className="text-ink-soft mb-2 text-[0.7rem] font-semibold tracking-[0.15em] uppercase">
+      <div className="border-ink/10 border-t px-4 pt-3">
+        <div className="mb-2 flex items-center justify-between gap-2">
+          <p className="text-ink-soft text-[0.7rem] font-semibold tracking-[0.15em] uppercase">
             {t('suggested')}
           </p>
-          <div className="flex [scrollbar-width:none] gap-2 overflow-x-auto pb-1">
-            {pending.map((faq) => (
-              <button
-                key={faq.question}
-                type="button"
-                disabled={isThinking}
-                onClick={() => {
-                  askFaq(faq);
-                }}
-                className="border-ink/15 hover:border-ink/40 shrink-0 rounded-full border bg-white px-3 py-2 text-xs font-medium transition disabled:opacity-50"
-              >
-                {faq.question}
-              </button>
-            ))}
-          </div>
+          <button
+            type="button"
+            aria-expanded={showKey}
+            onClick={() => {
+              setShowKey((value) => !value);
+            }}
+            className="bg-ink text-cream flex min-h-8 shrink-0 items-center gap-1.5 rounded-full px-3 text-xs font-medium whitespace-nowrap transition hover:opacity-90"
+          >
+            {showKey ? t('hideKey') : t('showKey')}
+            <motion.span animate={{ rotate: showKey ? 180 : 0 }} aria-hidden="true">
+              ▾
+            </motion.span>
+          </button>
         </div>
-      )}
+        <AnimatePresence initial={false} mode="wait">
+          {showKey ? (
+            <motion.div
+              key="all"
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: 'auto', opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              className="overflow-hidden"
+            >
+              <div className="flex max-h-48 flex-wrap gap-2 overflow-y-auto overscroll-contain pb-1">
+                {keyQuestions.map((faq) => (
+                  <FaqChip
+                    key={faq.question}
+                    faq={faq}
+                    isAsked={asked.has(faq.question)}
+                    disabled={isThinking}
+                    onAsk={(item) => {
+                      setShowKey(false);
+                      askFaq(item);
+                    }}
+                  />
+                ))}
+              </div>
+            </motion.div>
+          ) : (
+            pending.length > 0 && (
+              <motion.div
+                key="quick"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                className="flex [scrollbar-width:none] gap-2 overflow-x-auto pb-1"
+              >
+                {pending.map((faq) => (
+                  <FaqChip key={faq.question} faq={faq} disabled={isThinking} onAsk={askFaq} />
+                ))}
+              </motion.div>
+            )
+          )}
+        </AnimatePresence>
+      </div>
 
       <form onSubmit={onSubmit} className="px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
         <div className="border-ink/15 focus-within:border-ink/40 flex items-center gap-2 rounded-full border bg-white p-1 pl-4">
@@ -168,4 +212,51 @@ export function MiloChatPanel({ onClose }: { readonly onClose: () => void }): Re
       </form>
     </motion.section>
   );
+}
+
+interface FaqChipProps {
+  readonly faq: MiloFaq;
+  readonly disabled: boolean;
+  readonly isAsked?: boolean;
+  readonly onAsk: (faq: MiloFaq) => void;
+}
+
+function FaqChip({ faq, disabled, isAsked = false, onAsk }: FaqChipProps): ReactNode {
+  return (
+    <button
+      type="button"
+      disabled={disabled}
+      onClick={() => {
+        onAsk(faq);
+      }}
+      className={cn(
+        'border-ink/15 hover:border-ink/40 shrink-0 rounded-full border bg-white px-3 py-2 text-left text-xs font-medium transition disabled:opacity-50',
+        isAsked && 'text-ink-soft bg-white/60',
+      )}
+    >
+      {faq.question}
+    </button>
+  );
+}
+
+/** Convierte correos y URLs del mensaje en enlaces tocables. */
+function LinkifiedText({ text }: { readonly text: string }): ReactNode {
+  const parts = text.split(/(https?:\/\/[^\s]+|[\w.+-]+@[\w-]+\.[\w.]+)/g);
+  return parts.map((part, index) => {
+    const isUrl = /^https?:\/\//.test(part);
+    const isEmail = !isUrl && /^[\w.+-]+@[\w-]+\.[\w.]+$/.test(part);
+    if (!isUrl && !isEmail) return part;
+    const label = isUrl ? 'LinkedIn' : part;
+    return (
+      <a
+        key={index}
+        href={isUrl ? part : `mailto:${part}`}
+        target={isUrl ? '_blank' : undefined}
+        rel={isUrl ? 'noopener noreferrer' : undefined}
+        className="font-semibold underline underline-offset-2"
+      >
+        {label}
+      </a>
+    );
+  });
 }

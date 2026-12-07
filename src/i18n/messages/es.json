@@ -1,8 +1,23 @@
 {
   "metadata": {
-    "title": "{initials} — Recorrido profesional",
-    "description": "Mi recorrido de desarrollador jr a gerente de desarrollo de software, contado en primera persona: lo que hice y lo que dejé en cada empresa.",
-    "chapterTitle": "{company} · {role} — {initials}"
+    "title": "Alejandro Gallardo",
+    "description": "Alejandro Garcia Gallardo, gerente de desarrollo de software en México. Liderazgo técnico, AWS y DevOps: equipos de hasta 13 personas y 75 % menos costo en la nube.",
+    "chapterTitle": "{company} — Alejandro Gallardo",
+    "keywords": [
+      "Alejandro Garcia Gallardo",
+      "Alejandro Gallardo",
+      "gerente de desarrollo de software",
+      "líder técnico",
+      "tech lead",
+      "DevOps",
+      "AWS",
+      "nube",
+      "desarrollador fullstack",
+      "portafolio",
+      "México",
+      "Puebla"
+    ],
+    "ogTitle": "Alejandro Gallardo · Gerente de desarrollo de software"
   },
   "common": {
     "present": "hoy",
@@ -110,6 +125,17 @@
       "Bueno, me escondo… pero no muy lejos 🫣",
       "Ok ok, ya me voy a mi escondite 🏃"
     ],
-    "navHint": "Estoy aquí adentro por si me buscas 👀"
+    "navHint": "Estoy aquí adentro por si me buscas 👀",
+    "showKey": "Mostrar preguntas clave",
+    "hideKey": "Ocultar preguntas clave",
+    "splashHello": "¡Hola, soy Milo! 👋",
+    "splashText": "Alex me pidió mostrarte su portafolio… lo estoy montando 🛠️",
+    "splashLoading": "npm run portafolio…"
+  },
+  "video": {
+    "play": "Reproducir video",
+    "pause": "Pausar video",
+    "mute": "Silenciar",
+    "unmute": "Activar sonido"
   }
 }

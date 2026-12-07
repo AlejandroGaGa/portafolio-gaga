@@ -1,6 +1,7 @@
 import { useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
 import type { Profile } from '@/core/interfaces/profile.interface';
+import { TypedTitle } from '@/features/journey/components/typed-title';
 import { HeroPhotoCarousel } from '@/features/journey/components/hero-photo-carousel';
 
 /** Id de la foto de portada; el encabezado la observa para mostrar el avatar. */
@@ -34,11 +35,10 @@ export function HeroSection({ profile, onStart }: HeroSectionProps): ReactNode {
         <p className="text-ink-soft text-xs font-semibold tracking-[0.2em] uppercase">
           {profile.headline}
         </p>
-        <h1 className="font-display mt-5 max-w-4xl text-[clamp(2.5rem,min(8.5vw,10dvh),6rem)] leading-[1.04] tracking-tight text-balance">
-          {t.rich('hero.title', {
-            em: (chunks) => <em className="font-light italic">{chunks}</em>,
-          })}
-        </h1>
+        <TypedTitle
+          source={t.raw('hero.title') as string}
+          className="font-display mt-5 max-w-4xl text-[clamp(2.5rem,min(8.5vw,10dvh),6rem)] leading-[1.04] tracking-tight text-balance"
+        />
         <p className="text-ink-soft mt-6 max-w-xl text-justify text-base leading-relaxed hyphens-auto sm:text-lg">
           {t('hero.subtitle')}
         </p>

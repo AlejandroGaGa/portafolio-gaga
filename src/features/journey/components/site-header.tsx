@@ -7,6 +7,7 @@ import type { Profile } from '@/core/interfaces/profile.interface';
 import { LanguageSwitcher } from '@/features/journey/components/language-switcher';
 import { useEscapeKey } from '@/features/journey/hooks/use-escape-key.hook';
 import { Link } from '@/i18n/navigation';
+import { CurrentDate } from '@/features/journey/components/current-date';
 import { MiloNavButton } from '@/features/milo/components/milo-nav-button';
 import { ProfilePhoto } from '@/shared/components/profile-photo';
 import { cn } from '@/shared/utils/cn';
@@ -79,6 +80,7 @@ export function SiteHeader({
           </span>
           {profile.initials}
         </a>
+        <CurrentDate />
         <div className="flex items-center gap-1">
           <MiloNavButton />
           <LanguageSwitcher />

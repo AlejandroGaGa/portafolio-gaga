@@ -3,7 +3,11 @@
 import { useLocale, useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { MILO_DAILY_LIMIT } from '@/features/milo/milo.config';
-import type { MiloFaq } from '@/features/milo/services/milo-knowledge';
+import {
+  buildContactFaq,
+  isContactQuestion,
+  type MiloFaq,
+} from '@/features/milo/services/milo-knowledge';
 
 /** Mensaje del chat. */
 export interface MiloMessage {
@@ -87,6 +91,10 @@ export function useMiloChat(): MiloChat {
 
   /** Pregunta libre: consulta a la IA y descuenta del límite diario. */
   const askFree = async (question: string): Promise<void> => {
+    if (isContactQuestion(question)) {
+      askFaq({ ...buildContactFaq(locale), question });
+      return;
+    }
     if (remaining <= 0) {
       push('milo', t('limit'));
       return;

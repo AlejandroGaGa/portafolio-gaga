@@ -94,7 +94,7 @@ export function ChapterDetailPanel(props: ChapterDetailPanelProps): ReactNode {
           )}
         </motion.div>
 
-        <div className="order-first w-24 self-start sm:w-32 md:order-none md:mx-auto md:w-[min(100%,44dvh)] lg:sticky lg:top-24">
+        <div className="order-first mx-auto w-28 self-start sm:w-32 md:order-none md:w-[min(100%,44dvh)] lg:sticky lg:top-24">
           <ChapterObject chapter={chapter} isActive shared={sharedObject} className="w-full" />
         </div>
       </div>

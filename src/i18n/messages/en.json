@@ -1,8 +1,22 @@
 {
   "metadata": {
-    "title": "{initials} — Career journey",
-    "description": "My journey from junior developer to software development manager, told in first person: what I did and what I left behind at each company.",
-    "chapterTitle": "{company} · {role} — {initials}"
+    "title": "Alejandro Gallardo",
+    "description": "Alejandro Garcia Gallardo, software development manager in Mexico. Tech leadership, AWS cloud and DevOps: teams of up to 13 people and 75% lower AWS costs.",
+    "chapterTitle": "{company} — Alejandro Gallardo",
+    "keywords": [
+      "Alejandro Garcia Gallardo",
+      "Alejandro Gallardo",
+      "software development manager",
+      "tech lead",
+      "engineering manager",
+      "DevOps",
+      "AWS",
+      "cloud",
+      "fullstack developer",
+      "portfolio",
+      "Mexico"
+    ],
+    "ogTitle": "Alejandro Gallardo · Software development manager"
   },
   "common": {
     "present": "present",
@@ -110,6 +124,17 @@
       "Fine, I'll hide… but not too far 🫣",
       "Ok ok, off to my hiding spot 🏃"
     ],
-    "navHint": "I'm in here if you need me 👀"
+    "navHint": "I'm in here if you need me 👀",
+    "showKey": "Show key questions",
+    "hideKey": "Hide key questions",
+    "splashHello": "Hi, I'm Milo! 👋",
+    "splashText": "Alex asked me to show you his portfolio… I'm setting it up 🛠️",
+    "splashLoading": "npm run portfolio…"
+  },
+  "video": {
+    "play": "Play video",
+    "pause": "Pause video",
+    "mute": "Mute",
+    "unmute": "Unmute"
   }
 }

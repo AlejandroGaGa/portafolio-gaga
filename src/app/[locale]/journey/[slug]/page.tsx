@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getLocale, getTranslations } from 'next-intl/server';
 import type { ReactNode } from 'react';
+import { localizedPath } from '@/config/site';
 import { chapterReader, profileReader } from '@/config/container';
 import { JourneyShell } from '@/features/journey';
 import { routing } from '@/i18n/routing';
@@ -48,8 +49,22 @@ export async function generateMetadata({ params }: ChapterPageProps): Promise<Me
       role: chapter.role,
       initials: profile.initials,
     }),
-    description: chapter.legacy.description,
-    alternates: { languages: { es: `/journey/${slug}`, en: `/en/journey/${slug}` } },
+    description: `${chapter.impact} ${chapter.legacy.description}`.slice(0, 160),
+    alternates: {
+      canonical: localizedPath(locale, `/journey/${slug}`),
+      languages: {
+        es: `/journey/${slug}`,
+        en: `/en/journey/${slug}`,
+        'x-default': `/journey/${slug}`,
+      },
+    },
+    openGraph: {
+      type: 'article',
+      url: localizedPath(locale, `/journey/${slug}`),
+      title: `${chapter.company} · ${chapter.role}`,
+      description: chapter.impact,
+      images: [{ url: '/opengraph-image.jpg', width: 1200, height: 630 }],
+    },
   };
 }
 

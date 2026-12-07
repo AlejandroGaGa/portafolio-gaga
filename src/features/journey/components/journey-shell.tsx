@@ -20,6 +20,7 @@ import { useSmoothScroll } from '@/features/journey/hooks/use-smooth-scroll.hook
 import { localePrefix } from '@/i18n/locale';
 import { AmbientBackground } from '@/shared/components/ambient-background';
 import { Milo } from '@/features/milo/components/milo';
+import { MiloSplash } from '@/features/milo/components/milo-splash';
 import { useExclusiveMedia } from '@/shared/hooks/use-exclusive-media.hook';
 import { isDesktopViewport } from '@/shared/utils/viewport';
 
@@ -115,6 +116,7 @@ export function JourneyShell({ profile, chapters, initialSlug }: JourneyShellPro
         </AnimatePresence>
       </LayoutGroup>
       <Milo />
+      <MiloSplash />
     </MotionConfig>
   );
 }

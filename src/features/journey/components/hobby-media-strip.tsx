@@ -6,6 +6,7 @@ import { useRef, useState, type ReactNode } from 'react';
 import { HobbyMediaKind } from '@/core/enums/hobby-media-kind.enum';
 import type { HobbyMedia } from '@/core/interfaces/hobby-media.interface';
 import { ChevronIcon } from '@/shared/components/chevron-icon';
+import { VideoSlide } from '@/features/journey/components/video-slide';
 import { ExpandIcon } from '@/shared/components/expand-icon';
 import { MediaLightbox } from '@/shared/components/media-lightbox';
 import { cn } from '@/shared/utils/cn';
@@ -79,7 +80,11 @@ export function HobbyMediaStrip({ media }: { readonly media: readonly HobbyMedia
                     }
               }
             >
-              <Slide item={item} isNear={Math.abs(index - current) <= 1} />
+              <Slide
+                item={item}
+                isNear={Math.abs(index - current) <= 1}
+                isActive={index === current}
+              />
               <button
                 type="button"
                 aria-label={t('expand', { item: item.alt })}
@@ -157,9 +162,11 @@ export function HobbyMediaStrip({ media }: { readonly media: readonly HobbyMedia
 function Slide({
   item,
   isNear,
+  isActive,
 }: {
   readonly item: HobbyMedia;
   readonly isNear: boolean;
+  readonly isActive: boolean;
 }): ReactNode {
   const backdrop = item.kind === HobbyMediaKind.VIDEO ? item.poster : item.src;
   return (
@@ -175,15 +182,7 @@ function Slide({
         />
       )}
       {item.kind === HobbyMediaKind.VIDEO ? (
-        <video
-          src={item.src}
-          poster={item.poster}
-          controls
-          playsInline
-          preload="none"
-          aria-label={item.alt}
-          className="relative size-full object-contain"
-        />
+        <VideoSlide item={item} isActive={isActive} />
       ) : (
         <Image
           src={item.src}
