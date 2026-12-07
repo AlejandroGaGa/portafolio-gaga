@@ -27,6 +27,15 @@ const PATHS: Readonly<Record<HobbyIcon, ReactNode>> = {
       <path d="m16 10 5-3v10l-5-3" />
     </>
   ),
+  [HobbyIcon.PAW]: (
+    <>
+      <circle cx="6" cy="10" r="1.8" />
+      <circle cx="9.5" cy="5.8" r="1.8" />
+      <circle cx="14.5" cy="5.8" r="1.8" />
+      <circle cx="18" cy="10" r="1.8" />
+      <path d="M12 11c-3 0-5.5 4-5.5 6.5 0 1.8 1.6 2.5 3 2 1-.4 1.6-.6 2.5-.6s1.5.2 2.5.6c1.4.5 3-.2 3-2C17.5 15 15 11 12 11z" />
+    </>
+  ),
 };
 
 /**

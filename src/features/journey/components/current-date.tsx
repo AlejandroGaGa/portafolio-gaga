@@ -25,7 +25,8 @@ export function CurrentDate(): ReactNode {
   const locale = useLocale();
   const day = useSyncExternalStore(subscribe, today, () => null);
   /** Con Milo escondido en la barra, en móvil solo cabe el año. */
-  const { home } = useMiloState();
+  const { home, music } = useMiloState();
+  const isCrowded = home === 'nav' || music === 'playing' || music === 'paused';
   if (day === null) return null;
   const date = new Date(day);
 
@@ -46,7 +47,7 @@ export function CurrentDate(): ReactNode {
       dateTime={date.toISOString().slice(0, 10)}
       className="text-ink-soft text-xs font-medium tabular-nums first-letter:uppercase sm:text-sm"
     >
-      <span className="sm:hidden">{home === 'nav' ? date.getFullYear() : short}</span>
+      <span className="sm:hidden">{isCrowded ? null : short}</span>
       <span className="hidden sm:inline">{long}</span>
     </time>
   );

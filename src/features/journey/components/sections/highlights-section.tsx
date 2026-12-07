@@ -18,7 +18,7 @@ export function HighlightsSection({ chapter }: ChapterSectionProps): ReactNode {
             <span
               aria-hidden="true"
               className="mt-2.5 size-1.5 shrink-0 rounded-full"
-              style={{ backgroundColor: chapter.brand.color }}
+              style={{ backgroundColor: 'var(--color-beige-deep)' }}
             />
             {item}
           </li>

@@ -21,7 +21,7 @@ interface LocaleLayoutProps {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#faf6ef',
+  themeColor: '#fbf9f6',
   viewportFit: 'cover',
 };
 

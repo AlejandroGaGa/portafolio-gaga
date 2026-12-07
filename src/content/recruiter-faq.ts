@@ -74,6 +74,18 @@ export const RECRUITER_FAQ: Localized<readonly RecruiterAnswer[]> = {
       topic: 'Tamaño de equipo liderado',
       answer: 'Ha liderado hasta 13 personas con perfiles de frontend, backend, QA y nube.',
     },
+    {
+      question: '¿Qué opina de la capacitación?',
+      topic: 'Formación y capacitación',
+      answer:
+        'Ha podido formarse gracias a las empresas donde ha trabajado (por ejemplo, asistió a Odoo Experience América Latina). Cree que, una vez formado, puede dar el 100 % y más a la empresa, así que la capacitación siempre vale la pena.',
+    },
+    {
+      question: '¿Puedo agendar una llamada?',
+      topic: 'Agendar llamada',
+      answer:
+        '¡Claro! Al final de la página está el formulario "Agenda una llamada": deja tus datos y Alejandro te contacta.',
+    },
   ],
   en: [
     {
@@ -134,6 +146,18 @@ export const RECRUITER_FAQ: Localized<readonly RecruiterAnswer[]> = {
       question: 'How many people has he led?',
       topic: 'Largest team led',
       answer: 'He has led up to 13 people across frontend, backend, QA and cloud.',
+    },
+    {
+      question: 'What does he think about training?',
+      topic: 'Training and learning',
+      answer:
+        'He has grown thanks to the companies he has worked for (for example, he attended Odoo Experience Latin America). He believes that, once trained, he can give the company 100% and more, so training is always worth it.',
+    },
+    {
+      question: 'Can I schedule a call?',
+      topic: 'Schedule a call',
+      answer:
+        'Of course! At the end of the page there is a "Schedule a call" form: leave your details and Alejandro will reach out.',
     },
   ],
 };

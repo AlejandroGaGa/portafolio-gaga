@@ -61,6 +61,18 @@ export const ABOUT: Localized<About> = {
         ],
       },
       {
+        id: 'ayla',
+        title: 'Ayla, mi compañera',
+        description:
+          'Amo a los animalitos, y Ayla es mi bulldog francés. Me acompaña en los días de estrés por tanta carga de trabajo: con ella cerca, todo se ve más ligero.',
+        icon: HobbyIcon.PAW,
+        media: [
+          photo('ayla-1', 'Ayla con su pañoleta navideña'),
+          photo('ayla-2', 'Ayla jugando con su juguete'),
+          photo('ayla-3', 'Ayla mirando por la ventana'),
+        ],
+      },
+      {
         id: 'side-projects',
         title: 'Programar por gusto',
         description:
@@ -159,6 +171,18 @@ export const ABOUT: Localized<About> = {
           photo('skate-1', 'Street ollie'),
           photo('skate-2', 'Night grind'),
           video('skate-video', 'Skate session'),
+        ],
+      },
+      {
+        id: 'ayla',
+        title: 'Ayla, my sidekick',
+        description:
+          'I love animals, and Ayla is my French bulldog. She keeps me company on stressful days when the workload piles up: with her around, everything feels lighter.',
+        icon: HobbyIcon.PAW,
+        media: [
+          photo('ayla-1', 'Ayla in her Christmas bandana'),
+          photo('ayla-2', 'Ayla playing with her toy'),
+          photo('ayla-3', 'Ayla looking out the window'),
         ],
       },
       {

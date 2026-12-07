@@ -8,4 +8,5 @@ export enum HobbyIcon {
   ROAD = 'road',
   FOOD = 'food',
   VIDEO = 'video',
+  PAW = 'paw',
 }

@@ -50,14 +50,14 @@ export function MiloChatPanel({ onClose }: { readonly onClose: () => void }): Re
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, y: 24, scale: 0.96 }}
       transition={{ type: 'spring', stiffness: 320, damping: 30 }}
-      className="fixed inset-0 z-[60] flex flex-col bg-[#faf6ef] sm:inset-auto sm:right-6 sm:bottom-6 sm:h-[min(36rem,calc(100dvh-3rem))] sm:w-[23rem] sm:overflow-hidden sm:rounded-3xl sm:border sm:border-white/70 sm:shadow-2xl"
+      className="bg-cream fixed inset-0 z-[60] flex flex-col sm:inset-auto sm:right-6 sm:bottom-6 sm:h-[min(36rem,calc(100dvh-3rem))] sm:w-[23rem] sm:overflow-hidden sm:rounded-3xl sm:border sm:border-white/70 sm:shadow-2xl"
     >
       <header className="bg-ink text-cream flex items-center gap-3 px-4 pt-[max(0.75rem,env(safe-area-inset-top))] pb-3">
-        <MiloAvatar className="size-11 ring-2 ring-[#d9b98f]" />
+        <MiloAvatar className="ring-beige-deep size-11 ring-2" />
         <div className="min-w-0 flex-1">
           <p className="font-display text-lg leading-tight">{t('name')}</p>
           <p className="text-cream/70 flex items-center gap-1.5 text-xs">
-            <span className="size-1.5 rounded-full bg-emerald-400" />
+            <span className="bg-beige-deep size-1.5 rounded-full" />
             {t('role')}
           </p>
         </div>

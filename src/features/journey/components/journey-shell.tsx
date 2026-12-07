@@ -16,16 +16,18 @@ import { useChapterDetail } from '@/features/journey/hooks/use-chapter-detail.ho
 import { useElementVisibility } from '@/features/journey/hooks/use-element-visibility.hook';
 import { useHorizontalPin } from '@/features/journey/hooks/use-horizontal-pin.hook';
 import { useInitialChapter } from '@/features/journey/hooks/use-initial-chapter.hook';
+import { TrainingSection } from '@/features/journey/components/training-section';
 import { useSmoothScroll } from '@/features/journey/hooks/use-smooth-scroll.hook';
 import { localePrefix } from '@/i18n/locale';
 import { AmbientBackground } from '@/shared/components/ambient-background';
 import { Milo } from '@/features/milo/components/milo';
+import { MiloMusic } from '@/features/milo/components/milo-music';
 import { MiloSplash } from '@/features/milo/components/milo-splash';
 import { useExclusiveMedia } from '@/shared/hooks/use-exclusive-media.hook';
 import { isDesktopViewport } from '@/shared/utils/viewport';
 
 /** Color del fondo antes de entrar al primer capítulo. */
-const NEUTRAL_COLOR = '#f2c48d';
+const NEUTRAL_COLOR = '#e6d7bf';
 
 /** Alto que ocupa el encabezado fijo (margen + barra). */
 const HEADER_HEIGHT = 72;
@@ -99,6 +101,7 @@ export function JourneyShell({ profile, chapters, initialSlug }: JourneyShellPro
               <JourneyTimeline chapters={chapters} onNavigate={detail.open} />
             </div>
             <LegacySynthesis chapters={chapters} />
+            <TrainingSection />
             <ContactSection profile={profile} />
           </main>
         </div>
@@ -117,6 +120,7 @@ export function JourneyShell({ profile, chapters, initialSlug }: JourneyShellPro
       </LayoutGroup>
       <Milo />
       <MiloSplash />
+      <MiloMusic />
     </MotionConfig>
   );
 }

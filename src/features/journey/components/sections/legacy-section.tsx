@@ -11,7 +11,7 @@ export function LegacySection({ chapter }: ChapterSectionProps): ReactNode {
     <aside
       className="relative overflow-hidden rounded-3xl p-6 text-white shadow-xl md:p-8"
       style={{
-        backgroundColor: `color-mix(in oklab, ${chapter.brand.color} 70%, #1d1a16)`,
+        backgroundColor: 'var(--color-ink)',
       }}
     >
       <p className="text-xs font-semibold tracking-[0.2em] text-white/80 uppercase">

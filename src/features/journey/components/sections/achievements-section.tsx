@@ -8,7 +8,7 @@ import { SectionLabel } from '@/features/journey/components/sections/section-lab
  */
 export function AchievementsSection({ chapter }: ChapterSectionProps): ReactNode {
   const t = useTranslations('sections');
-  const accent = `color-mix(in oklab, ${chapter.brand.color} 80%, #1d1a16)`;
+  const accent = 'var(--color-ink)';
 
   return (
     <div>
@@ -22,7 +22,7 @@ export function AchievementsSection({ chapter }: ChapterSectionProps): ReactNode
             <span
               aria-hidden="true"
               className="mt-2.5 size-1.5 shrink-0 rounded-full"
-              style={{ backgroundColor: chapter.brand.color }}
+              style={{ backgroundColor: 'var(--color-beige-deep)' }}
             />
             <p>
               {achievement.metric !== undefined && (

@@ -14,6 +14,8 @@ interface MiloState {
   readonly showNavHint: boolean;
   /** La pantalla de bienvenida ya terminó. */
   readonly isSplashDone: boolean;
+  /** Música de fondo: sin ofrecer, ofrecida, sonando o en pausa. */
+  readonly music: 'idle' | 'offered' | 'playing' | 'paused' | 'declined';
 }
 
 const INITIAL: MiloState = {
@@ -22,6 +24,7 @@ const INITIAL: MiloState = {
   isLeaving: false,
   showNavHint: false,
   isSplashDone: false,
+  music: 'idle',
 };
 
 let state = INITIAL;
@@ -46,6 +49,8 @@ export function useMiloState(): MiloState {
   );
 }
 
+let audio: HTMLAudioElement | null = null;
+
 /** Acciones de Milo. */
 export const miloActions = {
   open: (): void => {
@@ -61,6 +66,25 @@ export const miloActions = {
   },
   finishSplash: (): void => {
     set({ isSplashDone: true });
+  },
+  /** Registra el reproductor de la canción y sincroniza su estado. */
+  registerAudio: (element: HTMLAudioElement | null): void => {
+    audio = element;
+  },
+  offerMusic: (): void => {
+    if (state.music === 'idle') set({ music: 'offered' });
+  },
+  declineMusic: (): void => {
+    set({ music: 'declined' });
+  },
+  /** Debe llamarse desde un clic: los navegadores solo permiten audio tras interactuar. */
+  toggleMusic: (): void => {
+    if (!audio) return;
+    if (audio.paused) void audio.play().catch(() => undefined);
+    else audio.pause();
+  },
+  syncMusic: (isPlaying: boolean): void => {
+    set({ music: isPlaying ? 'playing' : 'paused' });
   },
   hideNavHint: (): void => {
     set({ showNavHint: false });

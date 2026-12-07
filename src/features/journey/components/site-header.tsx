@@ -8,6 +8,7 @@ import { LanguageSwitcher } from '@/features/journey/components/language-switche
 import { useEscapeKey } from '@/features/journey/hooks/use-escape-key.hook';
 import { Link } from '@/i18n/navigation';
 import { CurrentDate } from '@/features/journey/components/current-date';
+import { MiloMusicToggle } from '@/features/milo/components/milo-music';
 import { MiloNavButton } from '@/features/milo/components/milo-nav-button';
 import { ProfilePhoto } from '@/shared/components/profile-photo';
 import { cn } from '@/shared/utils/cn';
@@ -82,6 +83,7 @@ export function SiteHeader({
         </a>
         <CurrentDate />
         <div className="flex items-center gap-1">
+          <MiloMusicToggle />
           <MiloNavButton />
           <LanguageSwitcher />
           <button

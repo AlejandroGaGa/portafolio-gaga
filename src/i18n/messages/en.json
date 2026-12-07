@@ -129,12 +129,43 @@
     "hideKey": "Hide key questions",
     "splashHello": "Hi, I'm Milo! 👋",
     "splashText": "Alex asked me to show you his portfolio… I'm setting it up 🛠️",
-    "splashLoading": "npm run portfolio…"
+    "splashLoading": "npm run portfolio…",
+    "musicOffer": "Hey, I love Bad Bunny 🐰🎶 Should I play a song so you don't get bored?",
+    "musicYes": "Play it! 🎧",
+    "musicNo": "Not now",
+    "musicMute": "Mute Milo's music",
+    "musicPlay": "Play the music again"
   },
   "video": {
     "play": "Play video",
     "pause": "Pause video",
     "mute": "Mute",
     "unmute": "Unmute"
+  },
+  "training": {
+    "eyebrow": "Continuous learning",
+    "title": "Companies invested in me, and it shows",
+    "text": "I've had the chance to grow thanks to the companies I've worked for: courses, certifications and events like Odoo Experience Latin America, where I saw first-hand what's new in AI agents.",
+    "belief": "I truly believe that, once trained, I can give the company 100% and more. That's why training is always worth it.",
+    "photo1": "With colleagues at Odoo Experience Latin America, Centro Citibanamex",
+    "photo2": "Talk on AI agents at Odoo Experience"
+  },
+  "callRequest": {
+    "title": "Schedule a call",
+    "text": "Interested in my profile? Leave your details and I'll reach out to talk.",
+    "name": "Name",
+    "company": "Company",
+    "email": "Email",
+    "phone": "Phone (optional)",
+    "time": "Preferred time",
+    "timeAny": "Any time",
+    "timeMorning": "Morning (9 am–1 pm)",
+    "timeAfternoon": "Afternoon (1–6 pm)",
+    "message": "Tell me about the role (optional)",
+    "submit": "Request a call",
+    "sending": "Sending…",
+    "sent": "Thanks! I got your request and will reach out soon to schedule the call.",
+    "error": "It couldn't be sent right now. Email me directly at <mail>my address</mail>.",
+    "limit": "I already got your requests (max 2 per person). I'll reach out soon; if it's urgent, email me or message me on LinkedIn."
   }
 }

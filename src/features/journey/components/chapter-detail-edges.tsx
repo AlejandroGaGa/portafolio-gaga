@@ -142,7 +142,7 @@ export function DetailPager({ chapters, index, onOpen }: DetailPagerProps): Reac
                 className="block h-1.5 rounded-full transition-all duration-500"
                 style={{
                   width: i === index ? '1.5rem' : '0.375rem',
-                  backgroundColor: i === index ? chapter.brand.color : 'rgb(29 26 22 / 0.25)',
+                  backgroundColor: i === index ? 'var(--color-ink)' : 'rgb(20 18 16 / 0.2)',
                 }}
               />
             </button>

@@ -12,9 +12,12 @@
   --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-sans);
 
-  --color-cream: #faf6ef;
-  --color-ink: #1d1a16;
-  --color-ink-soft: #5c554c;
+  /* Identidad: negro, blanco y beige. */
+  --color-cream: #fbf9f6;
+  --color-ink: #141210;
+  --color-ink-soft: #57514a;
+  --color-beige: #e6d7bf;
+  --color-beige-deep: #c8aa7f;
 
   /* Superficies de vidrio: decorativa (blur) y de lectura (opaca, contraste ≥ 4.5:1). */
   --color-glass: rgb(255 255 255 / 0.72);
@@ -24,10 +27,16 @@
 
 @layer base {
   html {
+    /* Evita que elementos animados fuera de pantalla (Milo, carruseles) ensanchen la página en móvil. */
+    overflow-x: clip;
     background-color: var(--color-cream);
     color: var(--color-ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    overflow-x: clip;
   }
 
   html.lenis,

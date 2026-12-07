@@ -130,12 +130,43 @@
     "hideKey": "Ocultar preguntas clave",
     "splashHello": "¡Hola, soy Milo! 👋",
     "splashText": "Alex me pidió mostrarte su portafolio… lo estoy montando 🛠️",
-    "splashLoading": "npm run portafolio…"
+    "splashLoading": "npm run portafolio…",
+    "musicOffer": "Oye, a mí me gusta Bad Bunny 🐰🎶 ¿Pongo una canción para que no te aburras?",
+    "musicYes": "¡Ponla! 🎧",
+    "musicNo": "Ahorita no",
+    "musicMute": "Silenciar la música de Milo",
+    "musicPlay": "Volver a poner la música"
   },
   "video": {
     "play": "Reproducir video",
     "pause": "Pausar video",
     "mute": "Silenciar",
     "unmute": "Activar sonido"
+  },
+  "training": {
+    "eyebrow": "Formación continua",
+    "title": "Las empresas invirtieron en mí, y se nota",
+    "text": "He tenido la oportunidad de formarme gracias a las empresas donde he trabajado: cursos, certificaciones y eventos como Odoo Experience América Latina, donde conocí de primera mano lo nuevo en agentes de IA.",
+    "belief": "Creo firmemente que, una vez formado, puedo dar el 100 % y más a la empresa. Por eso la capacitación siempre vale la pena.",
+    "photo1": "Con colegas en Odoo Experience América Latina, Centro Citibanamex",
+    "photo2": "Conferencia sobre agentes de IA en Odoo Experience"
+  },
+  "callRequest": {
+    "title": "Agenda una llamada",
+    "text": "¿Te interesa mi perfil? Déjame tus datos y te contacto para platicar.",
+    "name": "Nombre",
+    "company": "Empresa",
+    "email": "Correo",
+    "phone": "Teléfono (opcional)",
+    "time": "Horario preferido",
+    "timeAny": "Cualquier horario",
+    "timeMorning": "Mañana (9 a 13 h)",
+    "timeAfternoon": "Tarde (13 a 18 h)",
+    "message": "Cuéntame sobre la vacante (opcional)",
+    "submit": "Solicitar llamada",
+    "sending": "Enviando…",
+    "sent": "¡Gracias! Recibí tu solicitud y te contacto pronto para agendar la llamada.",
+    "error": "No se pudo enviar ahora. Escríbeme directo a <mail>mi correo</mail>.",
+    "limit": "Ya recibí tus solicitudes (máximo 2 por persona). Te contacto pronto; si es urgente, escríbeme por correo o LinkedIn."
   }
 }

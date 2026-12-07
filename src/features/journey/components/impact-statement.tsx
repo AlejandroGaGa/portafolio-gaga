@@ -16,7 +16,7 @@ export function ImpactStatement({ chapter, className }: ImpactStatementProps): R
   return (
     <p
       className={`font-display text-ink border-l-[3px] pl-4 text-xl leading-snug text-pretty md:text-2xl ${className ?? ''}`}
-      style={{ borderColor: chapter.brand.color }}
+      style={{ borderColor: 'var(--color-beige-deep)' }}
     >
       {chapter.impact}
     </p>

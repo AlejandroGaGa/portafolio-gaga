@@ -60,7 +60,7 @@ export function MiloSplash(): ReactNode {
           key="splash"
           role="status"
           aria-live="polite"
-          className="fixed inset-0 z-[80] flex flex-col items-center justify-center gap-6 bg-[#faf6ef] px-6 in-data-[splash=seen]:hidden"
+          className="bg-cream fixed inset-0 z-[80] flex flex-col items-center justify-center gap-6 px-6 in-data-[splash=seen]:hidden"
           exit={{ opacity: 0, scale: 1.04, transition: { duration: 0.5, ease: 'easeInOut' } }}
         >
           <motion.div
