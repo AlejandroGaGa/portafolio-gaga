@@ -166,6 +166,7 @@
     "sending": "Sending…",
     "sent": "Thanks! I got your request and will reach out soon to schedule the call.",
     "error": "It couldn't be sent right now. Email me directly at <mail>my address</mail>.",
-    "limit": "I already got your requests (max 2 per person). I'll reach out soon; if it's urgent, email me or message me on LinkedIn."
+    "limit": "I already got your requests (max 2 per person). I'll reach out soon; if it's urgent, email me or message me on LinkedIn.",
+    "consent": "I agree that Alejandro may use this information only to contact me. It isn't stored on the site or shared with anyone."
   }
 }

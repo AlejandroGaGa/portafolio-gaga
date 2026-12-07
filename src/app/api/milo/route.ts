@@ -1,6 +1,13 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { Locale } from '@/core/enums/locale.enum';
 import { buildMiloKnowledge } from '@/features/milo/services/milo-knowledge';
+import {
+  RateLimiter,
+  UPSTREAM_TIMEOUT_MS,
+  clientIp,
+  readJson,
+  rejectUnsafeRequest,
+} from '@/shared/security/api-guard';
 import { MILO_DAILY_LIMIT, MILO_MAX_QUESTION } from '@/features/milo/milo.config';
 
 /** Endpoint compatible con OpenAI de Groq. */
@@ -15,17 +22,10 @@ const DAY_MS = 24 * 60 * 60 * 1000;
  * Suficiente para un portafolio en un solo servidor. En serverless cada instancia tiene su
  * propio conteo; para un límite estricto conviene moverlo a Redis (por ejemplo, Upstash).
  */
-const usage = new Map<string, { count: number; resetAt: number }>();
-
-function consume(ip: string): number {
-  const now = Date.now();
-  const entry = usage.get(ip);
-  const current = !entry || entry.resetAt < now ? { count: 0, resetAt: now + DAY_MS } : entry;
-  if (current.count >= MILO_DAILY_LIMIT) return -1;
-  current.count += 1;
-  usage.set(ip, current);
-  return MILO_DAILY_LIMIT - current.count;
-}
+const limiter = new RateLimiter(MILO_DAILY_LIMIT, DAY_MS);
+/** Freno extra contra ráfagas: máximo 3 preguntas por minuto por IP. */
+const burst = new RateLimiter(3, 60_000);
+const MAX_BODY_BYTES = 1_000;
 
 function systemPrompt(locale: Locale): string {
   const language = locale === Locale.EN ? 'English' : 'español';
@@ -52,22 +52,28 @@ interface GroqResponse {
 }
 
 export async function POST(request: NextRequest): Promise<NextResponse> {
+  const rejected = rejectUnsafeRequest(request, MAX_BODY_BYTES);
+  if (rejected) return rejected;
+
   const apiKey = process.env.GROQ_API_KEY;
   if (!apiKey) return NextResponse.json({ error: 'unavailable' }, { status: 503 });
 
-  const body = (await request.json().catch(() => ({}))) as MiloRequest;
+  const body: MiloRequest = await readJson(request, MAX_BODY_BYTES);
   const question = typeof body.question === 'string' ? body.question.trim() : '';
   const locale = body.locale === Locale.EN ? Locale.EN : Locale.ES;
   if (!question || question.length > MILO_MAX_QUESTION) {
     return NextResponse.json({ error: 'invalid' }, { status: 400 });
   }
 
-  const ip = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? 'local';
-  const remaining = consume(ip);
-  if (remaining < 0) return NextResponse.json({ error: 'limit', remaining: 0 }, { status: 429 });
+  const ip = `ip:${clientIp(request)}`;
+  if (burst.isLimited([ip]) || limiter.isLimited([ip])) {
+    return NextResponse.json({ error: 'limit', remaining: limiter.remaining(ip) }, { status: 429 });
+  }
+  const remaining = limiter.remaining(ip);
 
   const response = await fetch(GROQ_URL, {
     method: 'POST',
+    signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
     // eslint-disable-next-line @typescript-eslint/naming-convention -- cabecera HTTP estándar
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
     body: JSON.stringify({

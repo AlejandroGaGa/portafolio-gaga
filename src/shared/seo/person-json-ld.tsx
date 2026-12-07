@@ -32,7 +32,6 @@ export function PersonJsonLd({
         name: profile.fullName,
         alternateName: 'Alejandro Gallardo',
         jobTitle: profile.headline,
-        email: `mailto:${profile.email}`,
         url,
         image: `${SITE_URL}${profile.photo?.portrait ?? '/icon.png'}`,
         sameAs: [profile.linkedinUrl, tiktok].filter(Boolean),

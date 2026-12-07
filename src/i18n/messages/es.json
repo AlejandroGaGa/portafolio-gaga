@@ -167,6 +167,7 @@
     "sending": "Enviando…",
     "sent": "¡Gracias! Recibí tu solicitud y te contacto pronto para agendar la llamada.",
     "error": "No se pudo enviar ahora. Escríbeme directo a <mail>mi correo</mail>.",
-    "limit": "Ya recibí tus solicitudes (máximo 2 por persona). Te contacto pronto; si es urgente, escríbeme por correo o LinkedIn."
+    "limit": "Ya recibí tus solicitudes (máximo 2 por persona). Te contacto pronto; si es urgente, escríbeme por correo o LinkedIn.",
+    "consent": "Acepto que Alejandro use estos datos solo para contactarme. No se guardan en el sitio ni se comparten con nadie."
   }
 }

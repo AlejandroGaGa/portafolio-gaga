@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion } from 'motion/react';
 import { useLocale, useTranslations } from 'next-intl';
-import { useState, type ReactNode } from 'react';
+import { useRef, useState, type ReactNode } from 'react';
 
 type Status = 'idle' | 'sending' | 'sent' | 'error' | 'limit';
 
@@ -68,6 +68,8 @@ export function CallRequestForm({ email }: { readonly email: string }): ReactNod
   const t = useTranslations('callRequest');
   const locale = useLocale();
   const [status, setStatus] = useState<Status>('idle');
+  /** Momento en que se mostró el formulario: los bots lo envían al instante. */
+  const startedAt = useRef(0);
 
   const onSubmit = async (form: HTMLFormElement): Promise<void> => {
     if (sentCount() >= MAX_REQUESTS) {
@@ -80,7 +82,7 @@ export function CallRequestForm({ email }: { readonly email: string }): ReactNod
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...data, locale }),
+        body: JSON.stringify({ ...data, locale, startedAt: startedAt.current }),
       });
       if (response.ok) {
         addSent();
@@ -114,6 +116,9 @@ export function CallRequestForm({ email }: { readonly email: string }): ReactNod
           <motion.form
             key="form"
             exit={{ opacity: 0 }}
+            onFocus={() => {
+              if (startedAt.current === 0) startedAt.current = Date.now();
+            }}
             onSubmit={(event) => {
               event.preventDefault();
               void onSubmit(event.currentTarget);
@@ -143,6 +148,15 @@ export function CallRequestForm({ email }: { readonly email: string }): ReactNod
                 maxLength={1000}
                 className="border-cream/20 bg-cream/5 focus:border-beige w-full min-w-0 rounded-xl border px-4 py-3 text-base text-white outline-none"
               />
+            </label>
+            <label className="text-cream/70 flex items-start gap-3 text-xs leading-relaxed sm:col-span-2">
+              <input
+                type="checkbox"
+                name="consent"
+                required
+                className="accent-beige mt-0.5 size-4 shrink-0"
+              />
+              <span>{t('consent')}</span>
             </label>
             {/* Trampa para bots: los humanos no ven este campo. */}
             <input
