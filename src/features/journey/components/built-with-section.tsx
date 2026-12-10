@@ -50,14 +50,6 @@ export function BuiltWithSection(): ReactNode {
               className="overflow-hidden"
             >
               <div className="relative mt-8 rounded-2xl bg-[#141210] p-6 text-left text-[#f4efe6] sm:p-8">
-                <motion.span
-                  initial={{ scale: 2.2, opacity: 0, rotate: -18 }}
-                  animate={{ scale: 1, opacity: 1, rotate: -8 }}
-                  transition={{ delay: 0.25, type: 'spring', stiffness: 260, damping: 14 }}
-                  className="absolute -top-3 right-4 rounded-md border-2 border-[#e05a47] bg-[#141210] px-2 py-0.5 text-[11px] font-semibold tracking-widest text-[#e05a47] uppercase"
-                >
-                  {copy.stamp}
-                </motion.span>
                 <ul className="grid gap-4 font-mono text-sm sm:grid-cols-2">
                   {copy.items.map((item, index) => (
                     <motion.li
