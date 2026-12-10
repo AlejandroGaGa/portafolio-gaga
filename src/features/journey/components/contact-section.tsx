@@ -41,6 +41,14 @@ export function ContactSection({ profile }: ContactSectionProps): ReactNode {
             >
               {t('linkedin')}
             </a>
+            <a
+              href={profile.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="border-cream/40 hover:bg-cream/10 flex min-h-12 w-full items-center justify-center rounded-full border px-6 font-medium transition sm:inline-flex sm:w-auto"
+            >
+              GitHub
+            </a>
           </div>
           <p className="text-cream/60 mt-4 text-sm break-all">{profile.email}</p>
         </div>

@@ -7,7 +7,7 @@ const BASE = {
   slug: 'alten',
   company: 'Alten México',
   stage: CareerStage.PRODUCT,
-  period: { start: { year: 2025, month: 3 }, end: { year: 2025, month: 7 } },
+  period: { start: { year: 2025, month: 2 }, end: { year: 2025, month: 6 } },
   brand: { color: '#e30713', monogram: 'AL', logoSrc: '/images/logos/alten.png' },
   client: { name: 'Volkswagen', logoSrc: '/images/logos/volkswagen.png' },
 } as const;
@@ -34,7 +34,7 @@ export const ALTEN_CHAPTER: Localized<Chapter> = {
         'Resolví casos de soporte y convertí lo que encontraba en mejoras de código.',
       ],
       result: 'Más de 30 casos de soporte resueltos y un checkout compartido más sólido.',
-      lesson: 'Subí mi nivel para documentar y argumentar decisiones técnicas.',
+      lesson: 'Aprendí a documentar y argumentar mis decisiones técnicas, no solo a tomarlas.',
     },
     role: 'Desarrollador fullstack Sr',
     context:
@@ -42,7 +42,7 @@ export const ALTEN_CHAPTER: Localized<Chapter> = {
     impact:
       'Participé en las decisiones de arquitectura del checkout de Volkswagen y resolví más de 30 casos de soporte.',
     story:
-      'En Alten trabajé para Volkswagen en un proyecto de escala global: la migración de un frontend monolítico a microfrontends con un checkout compartido. Elevé mi nivel de ingeniería, de documentación y de toma de decisiones técnicas junto a otros seniors. Confirmé que mi mayor aporte está en construir producto y liderar decisiones, así que regresé a B Life para hacerlo con mayor alcance.',
+      'En Alten trabajé para Volkswagen en un proyecto global: pasar un frontend monolítico a microfrontends con un checkout compartido. Me tocó documentar y defender decisiones técnicas junto a otros seniors, y eso me subió el nivel. Ahí confirmé que lo mío es construir producto y tomar decisiones, así que regresé a B Life para hacerlo con más alcance.',
     scope: {
       people: 0,
       systems: ['Checkout compartido', 'Microfrontends', 'Endpoints con caché'],
@@ -54,13 +54,18 @@ export const ALTEN_CHAPTER: Localized<Chapter> = {
       'Mantuve endpoints cacheables para reducir solicitudes.',
       'Ayudé a definir un proceso de programación claro para el equipo.',
       'Documenté procesos de negocio y decisiones técnicas.',
+      'Mantuve la plataforma After Sales Digital Solutions para Volkswagen, SEAT, CUPRA y Audi.',
+      'Di soporte al frontend en Ionic y en las feature apps de la plataforma.',
     ],
     stack: [
       'Microfrontends',
       'Checkout compartido',
       'Caché de endpoints',
-      'Arquitectura',
       'Documentación técnica',
+      'Ionic',
+      'React',
+      'Vue',
+      'Salesforce',
     ],
     achievements: [
       {
@@ -93,7 +98,7 @@ export const ALTEN_CHAPTER: Localized<Chapter> = {
         'I solved support cases and turned what I found into code improvements.',
       ],
       result: 'More than 30 support cases solved and a sturdier shared checkout.',
-      lesson: 'I raised my bar for documenting and defending technical decisions.',
+      lesson: 'I learned to document and argue my technical decisions, not just make them.',
     },
     role: 'Senior full-stack developer',
     context:
@@ -101,7 +106,7 @@ export const ALTEN_CHAPTER: Localized<Chapter> = {
     impact:
       'I took part in architecture decisions for the Volkswagen checkout and resolved 30+ support cases.',
     story:
-      'At Alten I worked for Volkswagen on a global-scale project: migrating a monolithic frontend to microfrontends with a shared checkout. I raised my level in engineering, documentation and technical decision-making alongside other seniors. I confirmed that my biggest contribution is building product and leading decisions, so I returned to B Life to do it with a broader scope.',
+      'At Alten I worked for Volkswagen on a global project: moving a monolithic frontend to microfrontends with a shared checkout. I had to document and defend technical decisions alongside other seniors, and that raised my game. It confirmed that my thing is building product and making decisions, so I went back to B Life to do it with a bigger scope.',
     scope: {
       people: 0,
       systems: ['Shared checkout', 'Microfrontends', 'Cached endpoints'],
@@ -113,13 +118,18 @@ export const ALTEN_CHAPTER: Localized<Chapter> = {
       'I maintained cacheable endpoints to reduce requests.',
       'I helped define a clear development process for the team.',
       'I documented business processes and technical decisions.',
+      'Maintained the After Sales Digital Solutions platform for Volkswagen, SEAT, CUPRA and Audi.',
+      "Supported the frontend in Ionic and the platform's feature apps.",
     ],
     stack: [
       'Microfrontends',
       'Shared checkout',
       'Endpoint caching',
-      'Architecture',
       'Technical docs',
+      'Ionic',
+      'React',
+      'Vue',
+      'Salesforce',
     ],
     achievements: [
       {

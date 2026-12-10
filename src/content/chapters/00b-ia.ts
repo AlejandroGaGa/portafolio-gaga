@@ -35,9 +35,9 @@ export const IA_CHAPTER: Localized<Chapter> = {
     periodLabel: 'En curso',
     context: 'La IA no reemplaza el criterio: lo multiplica cuando hay reglas claras.',
     impact:
-      'Llevé a personas que no programan, pero creaban apps con IA, a un flujo de desarrollo seguro sin que tuvieran que aprender nada técnico.',
+      'Ayudé a que gente que no programa, pero ya creaba apps con IA, trabajara en un flujo seguro sin tener que aprender nada técnico.',
     story:
-      'Uso la IA como una herramienta más del equipo, con reglas: cada una tiene un trabajo claro y todo lo que produce pasa por validación. Así ganamos velocidad sin perder seguridad ni calidad.',
+      'Para mí la IA es una integrante más del equipo, pero con reglas: cada herramienta tiene su chamba y todo lo que produce pasa por revisión. Así vamos más rápido sin sacrificar seguridad ni calidad.',
     achievements: [
       {
         description:
@@ -96,9 +96,9 @@ export const IA_CHAPTER: Localized<Chapter> = {
     periodLabel: 'Ongoing',
     context: "AI doesn't replace judgment: it multiplies it when there are clear rules.",
     impact:
-      "I brought people who don't code, but were building apps with AI, into a secure development flow without them having to learn anything technical.",
+      "I helped people who don't code, but were already building apps with AI, work inside a safe flow without having to learn anything technical.",
     story:
-      'I use AI as one more team tool, with rules: each one has a clear job and everything it produces goes through validation. We gain speed without losing security or quality.',
+      'To me, AI is one more teammate, but with rules: every tool has its job and everything it produces gets reviewed. That way we move faster without giving up security or quality.',
     achievements: [
       {
         description:

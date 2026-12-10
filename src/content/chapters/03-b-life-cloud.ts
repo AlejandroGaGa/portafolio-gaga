@@ -7,7 +7,7 @@ const BASE = {
   slug: 'b-life-cloud',
   company: 'B Life',
   stage: CareerStage.SYSTEMS,
-  period: { start: { year: 2024, month: 2 }, end: { year: 2025, month: 3 } },
+  period: { start: { year: 2024, month: 2 }, end: { year: 2025, month: 2 } },
   brand: { color: '#1c1c1c', monogram: 'BL', logoSrc: '/images/logos/b-life.png' },
 } as const;
 
@@ -33,7 +33,7 @@ export const B_LIFE_CLOUD_CHAPTER: Localized<Chapter> = {
       ],
       result:
         'La operación se mantuvo estable mientras el equipo se duplicaba, con despliegues sin pausas.',
-      lesson: 'La nube no es solo infraestructura: es darle al equipo confianza para entregar.',
+      lesson: 'La nube no es solo infraestructura: es que el equipo pueda entregar sin miedo.',
     },
     role: 'De backend developer a cloud computing',
     context:
@@ -41,7 +41,7 @@ export const B_LIFE_CLOUD_CHAPTER: Localized<Chapter> = {
     impact:
       'Llevé el e-commerce a contenedores con autoescalado, CI/CD y seguridad mientras el equipo se duplicaba.',
     story:
-      'Entré a B Life como backend developer para construir el ERP y las integraciones con Amazon. Vi la oportunidad de influir en las decisiones de plataforma y propuse mi transición al área de nube, donde sostuve la operación del e-commerce mientras el equipo crecía de 21 a 48 desarrolladores. En 2025 decidí sumar experiencia en consultoría a escala global.',
+      'Entré a B Life como backend developer para construir el ERP y las integraciones con Amazon. Vi que podía aportar en las decisiones de plataforma, así que levanté la mano para pasarme a nube, y desde ahí sostuve la operación del e-commerce mientras el equipo crecía de 21 a 48 desarrolladores. En 2025 me fui a probar la consultoría en un proyecto global.',
     scope: {
       people: 0,
       systems: [
@@ -57,6 +57,10 @@ export const B_LIFE_CLOUD_CHAPTER: Localized<Chapter> = {
       'Ya en nube, configuré DNS, backends y autoescalado para desplegar sin pausas.',
       'Monitoreé la salud de los servidores con Uptime Kuma.',
       'Documenté la arquitectura de nube para proponer mejoras.',
+      'Conecté la infraestructura local con la nube por VPN para dar accesos limitados a empresas externas de ciberseguridad.',
+      'Orquesté microservicios con Docker y Kubernetes, con autoescalado.',
+      'Desplegué hacia cada ambiente con GitHub Actions y Jenkins.',
+      'Centralicé secretos en AWS Secrets Manager y monitoreé con CloudWatch.',
     ],
     stack: [
       'NestJS',
@@ -67,6 +71,8 @@ export const B_LIFE_CLOUD_CHAPTER: Localized<Chapter> = {
       'GitHub Actions',
       'Cloudflare',
       'AWS WAF',
+      'Kubernetes',
+      'Jenkins',
     ],
     achievements: [
       { metric: '2', description: 'monolitos migrados de EC2 a ECS con autoescalado.' },
@@ -98,7 +104,7 @@ export const B_LIFE_CLOUD_CHAPTER: Localized<Chapter> = {
         'I protected the platform with WAF and Cloudflare, and documented the architecture.',
       ],
       result: 'Operations stayed stable while the team doubled, with zero-downtime deployments.',
-      lesson: "Cloud isn't just infrastructure: it's giving the team confidence to ship.",
+      lesson: "Cloud isn't just infrastructure: it's letting the team ship without fear.",
     },
     role: 'From backend developer to cloud computing',
     context:
@@ -106,7 +112,7 @@ export const B_LIFE_CLOUD_CHAPTER: Localized<Chapter> = {
     impact:
       'I moved the e-commerce to containers with autoscaling, CI/CD and security while the team doubled.',
     story:
-      'I joined B Life as a backend developer to build the ERP and the Amazon integrations. I saw the chance to shape platform decisions and proposed my move to the cloud team, where I kept the e-commerce running while the team grew from 21 to 48 developers. In 2025 I decided to add global-scale consulting experience.',
+      'I joined B Life as a backend developer to build the ERP and the Amazon integrations. I saw I could contribute to platform decisions, so I raised my hand to move into cloud, and from there I kept the e-commerce running while the team grew from 21 to 48 developers. In 2025 I left to try consulting on a global project.',
     scope: {
       people: 0,
       systems: [
@@ -122,6 +128,10 @@ export const B_LIFE_CLOUD_CHAPTER: Localized<Chapter> = {
       'Once in cloud, I set up DNS, backends and autoscaling for zero-downtime deploys.',
       'I monitored server health with Uptime Kuma.',
       'I documented the cloud architecture to propose improvements.',
+      'Connected on-premise infrastructure to the cloud over VPN to give external cybersecurity firms limited access.',
+      'Orchestrated microservices with Docker and Kubernetes, with autoscaling.',
+      'Deployed to each environment with GitHub Actions and Jenkins.',
+      'Centralized secrets in AWS Secrets Manager and monitored with CloudWatch.',
     ],
     stack: [
       'NestJS',
@@ -132,6 +142,8 @@ export const B_LIFE_CLOUD_CHAPTER: Localized<Chapter> = {
       'GitHub Actions',
       'Cloudflare',
       'AWS WAF',
+      'Kubernetes',
+      'Jenkins',
     ],
     achievements: [
       { metric: '2', description: 'monoliths migrated from EC2 to ECS with autoscaling.' },

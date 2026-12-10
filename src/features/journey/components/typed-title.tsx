@@ -1,8 +1,10 @@
 'use client';
 
 import { motion, useReducedMotion } from 'motion/react';
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { useMiloState } from '@/features/milo/milo-store';
+
+const noopSubscribe = (): (() => void) => () => undefined;
 
 /** Un instante de la animación: lo escrito de la palabra y cuánto dura en pantalla. */
 interface Frame {
@@ -64,7 +66,14 @@ export function TypedTitle({
 }): ReactNode {
   const { before, word, after } = useMemo(() => parse(source), [source]);
   const frames = useMemo(() => buildFrames(word), [word]);
-  const reduceMotion = useReducedMotion() ?? false;
+  // En el servidor no se conoce la preferencia: se aplica hasta hidratar para evitar desajustes.
+  const isHydrated = useSyncExternalStore(
+    noopSubscribe,
+    () => true,
+    () => false,
+  );
+  const prefersReduced = useReducedMotion() ?? false;
+  const reduceMotion = isHydrated && prefersReduced;
   const { isSplashDone } = useMiloState();
   const [step, setStep] = useState(-1);
 

@@ -9,7 +9,7 @@ const BASE = {
   stage: CareerStage.CODE,
   // Antes del primer empleo: lo ordena al inicio de la cronología.
   period: { start: { year: 1999, month: 1 }, end: null },
-  brand: { color: '#b45309', monogram: 'AG', logoSrc: '/images/gallery/photo-8.jpg' },
+  brand: { color: '#b45309', monogram: 'AG', logoSrc: '/images/profile-avatar.jpg' },
   scope: { people: 0, systems: [] },
   highlights: [],
   stack: [],
@@ -31,7 +31,7 @@ export const QUIEN_SOY_CHAPTER: Localized<Chapter> = {
     periodLabel: 'Antes de todo',
     context: 'Valores y pasatiempos: la persona detrás del currículum.',
     impact:
-      'Antes de hablar de trabajo, también es importante hablar de valores y pasatiempos. Así sabrás con quién vas a trabajar.',
+      'Antes de hablar de trabajo, quiero que sepas con quién vas a trabajar: lo que me importa y lo que hago fuera de la oficina.',
     story: ABOUT.es.intro,
     personal: ABOUT.es,
   },
@@ -42,7 +42,7 @@ export const QUIEN_SOY_CHAPTER: Localized<Chapter> = {
     periodLabel: 'Before it all',
     context: 'Values and hobbies: the person behind the résumé.',
     impact:
-      "Before talking about work, it's just as important to talk about values and hobbies. That way you'll know who you'll be working with.",
+      "Before we talk about work, I want you to know who you'd be working with: what matters to me and what I do outside the office.",
     story: ABOUT.en.intro,
     personal: ABOUT.en,
   },

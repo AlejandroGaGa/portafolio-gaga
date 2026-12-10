@@ -38,9 +38,9 @@
   },
   "hero": {
     "title": "Hi, I'm Alejandro Garcia Gallardo, but I like being called <em>GAGA</em>. Welcome.",
-    "subtitle": "Fullstack developer and tech lead. Today I run a team of 13, but I still code: I'm just as comfortable in the codebase as in management. Here's what I built and achieved, company by company.",
+    "subtitle": "I'm a full-stack developer and today I lead a team of 13 people, but I haven't let go of the code: I'm just as comfortable in a pull request as in a meeting. Here's what I built and what I learned along the way, company by company.",
     "start": "Start the journey",
-    "subtitleShort": "Fullstack developer and tech lead: I code and run a team of 13.",
+    "subtitleShort": "I code and lead a team of 13 people. Here's how I got here.",
     "years": "{count} years of experience",
     "lookingFor": "Looking for: Tech Lead · Cloud/DevOps · Senior fullstack",
     "mode": "On-site or relocation",
@@ -87,12 +87,12 @@
   },
   "legacy": {
     "title": "What I left behind",
-    "subtitle": "This is what kept working after each chapter.",
+    "subtitle": "What I left running when I moved on from each place.",
     "eyebrow": "Legacy"
   },
   "contact": {
     "title": "Shall we talk about the next chapter?",
-    "text": "I'm looking for teams where I can leave something that keeps growing. Drop me a line, I'll be happy to reply.",
+    "text": "I like joining teams where what I build keeps growing after I ship it. Write to me, I do reply.",
     "linkedin": "LinkedIn",
     "email": "Email me",
     "eyebrow": "Contact"
@@ -158,14 +158,14 @@
   "training": {
     "eyebrow": "Continuous learning",
     "title": "Companies invested in me, and it shows",
-    "text": "I've had the chance to grow thanks to the companies I've worked for: courses, certifications and events like Odoo Experience Latin America, where I saw first-hand what's new in AI agents.",
-    "belief": "I truly believe that, once trained, I can give the company 100% and more. That's why training is always worth it.",
+    "text": "The companies I've worked for have invested in me with courses, certifications and events like Odoo Experience Latin America, where I saw the latest in AI agents up close.",
+    "belief": "When a company invests in me, I pay it back with work. That's why I'm always up for training.",
     "photo1": "With colleagues at Odoo Experience Latin America, Centro Citibanamex",
     "photo2": "Talk on AI agents at Odoo Experience"
   },
   "callRequest": {
     "title": "Schedule a call",
-    "text": "Interested in my profile? Leave your details and I'll reach out to talk.",
+    "text": "Like my profile? Leave your details and I'll reach out to chat.",
     "name": "Name",
     "company": "Company",
     "email": "Email",
@@ -177,7 +177,7 @@
     "message": "Tell me about the role (optional)",
     "submit": "Request a call",
     "sending": "Sending…",
-    "sent": "Thanks! I got your request and will reach out soon to schedule the call.",
+    "sent": "Thanks! Your request came through; I'll reach out soon to schedule the call.",
     "error": "It couldn't be sent right now. Email me directly at <mail>my address</mail>.",
     "limit": "I already got your requests (max 2 per person). I'll reach out soon; if it's urgent, email me or message me on LinkedIn.",
     "consent": "I agree that Alejandro may use this information only to contact me. It isn't stored on the site or shared with anyone."
@@ -196,15 +196,18 @@
       "other": "More tools"
     },
     "languages": "Languages",
-    "languagesText": "Spanish (native) · Technical English (reading documentation)",
+    "languagesText": "Spanish (native) · Technical English (daily documentation)",
     "hobbies": "Beyond code",
-    "summary": "Fullstack developer and tech lead. I build end to end (mobile, web, APIs and AWS infrastructure) and today I also lead a team of 13. I adapt to both sides: I can join as a developer who ships or as a lead who sets up processes. I don't like calling myself a DevOps: I'd rather say I solve problems thanks to DevOps.",
+    "summary": "Full-stack developer and tech lead. I build end to end (mobile apps, web, APIs and AWS infrastructure) and today I also lead a team of 13 people. I can join as the developer who ships or as the lead who brings order. I don't like calling myself a DevOps person: I'd rather say I solve problems thanks to DevOps.",
     "experience": "Experience",
     "present": "present",
     "client": "client:",
     "leadership": "How I lead",
     "footer": "Resume generated from my portfolio · always up to date",
-    "generate": "Generate resume"
+    "generate": "Generate resume",
+    "education": "Education",
+    "eduDegree": "B.Eng. in Software Development and Management",
+    "eduTsu": "Associate degree (TSU)"
   },
   "hand": {
     "eyebrow": "Quick question",

@@ -15,6 +15,8 @@ export interface Profile {
   readonly email: string;
   /** URL completa del perfil de LinkedIn. */
   readonly linkedinUrl: string;
+  /** URL completa del perfil de GitHub. */
+  readonly githubUrl: string;
   /** Rutas de la foto en `/public`; si falta se muestra un espacio reservado. */
   readonly photo?: ProfilePhotoSources;
   /** Fotos extra del carrusel de la portada, después del retrato principal. */

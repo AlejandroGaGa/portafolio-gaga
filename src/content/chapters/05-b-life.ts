@@ -32,15 +32,15 @@ export const B_LIFE_CHAPTER: Localized<Chapter> = {
         'Prioricé con PMO para que la migración no compitiera con las entregas.',
       ],
       result: 'La factura bajó a unos USD 5 mil al mes (−75 %) y el equipo siguió entregando.',
-      lesson: 'Liderar es tomar decisiones difíciles sin que el equipo sienta el golpe.',
+      lesson: 'Liderar es tomar decisiones difíciles sin que el equipo cargue con el golpe.',
     },
     role: 'Gerente de desarrollo de software',
     context:
-      'E-commerce en crecimiento acelerado que necesitaba estándares, estabilidad y liderazgo técnico.',
+      'E-commerce creciendo a toda velocidad que necesitaba estándares, estabilidad y alguien que pusiera orden técnico.',
     impact:
       'Lidero a 13 personas, reduje 75 % la factura de AWS y estandaricé cómo entrega todo el equipo.',
     story:
-      'Regresé a B Life para construir con mayor alcance en un producto en el que creo. Desde nube y DevOps estandaricé el proceso de desarrollo con GitFlow, capacitación y releases cortos con QA y UX/UI. Con esos resultados, me nombraron gerente de desarrollo de software en febrero de 2026; hoy lidero un equipo de 13 personas.',
+      'Regresé a B Life porque creo en el producto y quería construir con más alcance. Desde nube y DevOps armé un proceso de desarrollo para todos: GitFlow, capacitación y releases cortos con QA y UX/UI. Por esos resultados me nombraron gerente de desarrollo de software en febrero de 2026, y hoy lidero a un equipo de 13 personas.',
     scope: {
       people: 13,
       systems: [
@@ -100,14 +100,15 @@ export const B_LIFE_CHAPTER: Localized<Chapter> = {
         'I prioritized with PMO so the migration never competed with deliveries.',
       ],
       result: 'The bill dropped to about USD 5k a month (−75%) and the team kept shipping.',
-      lesson: 'Leading means making hard calls without the team feeling the hit.',
+      lesson: 'Leading means making hard calls without the team taking the hit.',
     },
     role: 'Software development manager',
-    context: 'A fast-growing e-commerce that needed standards, stability and technical leadership.',
+    context:
+      'A fast-growing e-commerce that needed standards, stability and someone to bring technical order.',
     impact:
       'I lead 13 people, cut the AWS bill by 75% and standardized how the whole team delivers.',
     story:
-      'I returned to B Life to build with a broader scope on a product I believe in. From cloud and DevOps I standardized the development process with GitFlow, training and short releases with QA and UX/UI. Based on those results, I was appointed software development manager in February 2026; today I lead a team of 13 people.',
+      'I came back to B Life because I believe in the product and wanted to build with a bigger scope. From cloud and DevOps I set up one development process for everyone: GitFlow, training and short releases with QA and UX/UI. Those results got me named software development manager in February 2026, and today I lead a team of 13 people.',
     scope: {
       people: 13,
       systems: [

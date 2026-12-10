@@ -35,7 +35,7 @@ export function PersonJsonLd({
         jobTitle: profile.headline,
         url,
         image: `${SITE_URL}${profile.photo?.portrait ?? '/icon.png'}`,
-        sameAs: [profile.linkedinUrl, tiktok].filter(Boolean),
+        sameAs: [profile.linkedinUrl, profile.githubUrl, tiktok].filter(Boolean),
         knowsAbout,
         knowsLanguage: ['es'],
         nationality: { '@type': 'Country', name: 'México' },

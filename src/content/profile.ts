@@ -9,6 +9,7 @@ const BASE = {
   initials: 'A.G.G',
   email: 'alejandro.g.g.developer@gmail.com',
   linkedinUrl: 'https://www.linkedin.com/in/alejandro-garcia-gallardo-17b62723a/',
+  githubUrl: 'https://github.com/AlejandroGaGa',
   photo: {
     portrait: '/images/profile.jpg',
     avatar: '/images/profile-avatar.jpg',

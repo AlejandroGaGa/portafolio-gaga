@@ -33,15 +33,15 @@ export const NIKU_CHAPTER: Localized<Chapter> = {
       ],
       result:
         'La plataforma quedó operando con pagos reales, CMS de operación y un módulo financiero.',
-      lesson: 'Aprendí a hacerme responsable de un producto de punta a punta.',
+      lesson: 'Aquí aprendí a hacerme cargo de un producto de principio a fin.',
     },
     role: 'Desarrollador jr · responsable de la plataforma',
     context:
-      'Startup de movilidad en Puebla que construía desde cero una app de delivery y taxis, con un equipo de 8 desarrolladores.',
+      'Startup de movilidad en Puebla que estaba armando desde cero una app de delivery y taxis, con un equipo de 8 desarrolladores.',
     impact:
       'Diseñé y construí la plataforma completa: app móvil, pagos, CMS e infraestructura en AWS.',
     story:
-      'Me uní a Niku en 2021 para construir desde cero una plataforma de delivery y taxis. Tuve libertad para proponer la arquitectura y asumí la responsabilidad de móvil, backend, pagos e infraestructura. Cuando la empresa decidió pausar el producto, acompañé el cierre del proyecto durante 2024 en paralelo con mis siguientes retos; por eso las fechas se cruzan con Orbe y B Life.',
+      'Llegué a Niku en 2021 con ganas de construir algo desde cero, y eso fue justo lo que pasó: me dieron libertad para proponer la arquitectura y terminé respondiendo por móvil, backend, pagos e infraestructura. Cuando la empresa decidió pausar el producto, me quedé a acompañar el cierre durante 2024 mientras arrancaba mis siguientes retos; por eso las fechas se cruzan con Orbe y B Life.',
     scope: {
       people: 0,
       systems: ['App móvil de delivery y taxis', 'CMS de operación', 'Infraestructura en AWS'],
@@ -50,9 +50,12 @@ export const NIKU_CHAPTER: Localized<Chapter> = {
       'Diseñé y desarrollé la arquitectura de la app móvil de delivery y taxis.',
       'Configuré la infraestructura y los servicios web en AWS.',
       'Construí un CMS para gestionar producto, clientes, repartidores y dispersión de dinero.',
-      'Integré pasarelas de pago y las validé hasta producción.',
+      'Integré las pasarelas de pago Openpay y Conekta y las validé hasta producción.',
       'Creé un dashboard financiero de ingresos, comisiones y dispersiones.',
       'Implementé notificaciones push para repartidores.',
+      'Desarrollé una API que genera reportes semanales en PDF y los envía por correo a cada cliente.',
+      'Construí un servicio que cifra las CLABEs interbancarias de los clientes antes de que las usen los sistemas administrativos.',
+      'Concilié el pago de comisiones con un webhook en Node.js conectado al tablero financiero.',
     ],
     stack: [
       'React',
@@ -63,7 +66,8 @@ export const NIKU_CHAPTER: Localized<Chapter> = {
       'Hasura',
       'AWS EC2',
       'DynamoDB',
-      'Route 53',
+      'Next.js',
+      'PHP',
     ],
     achievements: [
       {
@@ -93,7 +97,7 @@ export const NIKU_CHAPTER: Localized<Chapter> = {
         'I integrated the payment gateways and validated them step by step up to production.',
       ],
       result: 'The platform went live with real payments, an operations CMS and a finance module.',
-      lesson: 'I learned to take ownership of a product end to end.',
+      lesson: 'This is where I learned to own a product from start to finish.',
     },
     role: 'Junior developer · owned the platform',
     context:
@@ -101,7 +105,7 @@ export const NIKU_CHAPTER: Localized<Chapter> = {
     impact:
       'I designed and built the entire platform: mobile app, payments, CMS and AWS infrastructure.',
     story:
-      'I joined Niku in 2021 to build a delivery and ride-hailing platform from scratch. I had the freedom to propose the architecture and took ownership of mobile, backend, payments and infrastructure. When the company decided to pause the product, I supported the project wrap-up during 2024 alongside my next challenges, which is why the dates overlap with Orbe and B Life.',
+      "I joined Niku in 2021 wanting to build something from scratch, and that's exactly what happened: they gave me room to propose the architecture and I ended up owning mobile, backend, payments and infrastructure. When the company decided to pause the product, I stayed on to help wind it down during 2024 while I started my next challenges; that's why the dates overlap with Orbe and B Life.",
     scope: {
       people: 0,
       systems: ['Delivery and ride-hailing mobile app', 'Operations CMS', 'AWS infrastructure'],
@@ -113,6 +117,9 @@ export const NIKU_CHAPTER: Localized<Chapter> = {
       'I integrated payment gateways and validated them all the way to production.',
       'I created a finance dashboard for revenue, commissions and payouts.',
       'I implemented push notifications for delivery drivers.',
+      'Built an API that generates weekly PDF reports and emails them to each client.',
+      "Built a service that encrypts clients' bank account numbers (CLABE) before administrative systems use them.",
+      'Reconciled commission payouts through a Node.js webhook connected to the financial dashboard.',
     ],
     stack: [
       'React',
@@ -123,7 +130,8 @@ export const NIKU_CHAPTER: Localized<Chapter> = {
       'Hasura',
       'AWS EC2',
       'DynamoDB',
-      'Route 53',
+      'Next.js',
+      'PHP',
     ],
     achievements: [
       {
@@ -132,7 +140,7 @@ export const NIKU_CHAPTER: Localized<Chapter> = {
       },
       {
         description:
-          'Integrated payment gateways and took them, validated, all the way to production.',
+          'Integrated the Openpay and Conekta payment gateways and validated them through production.',
       },
       { description: 'Implemented real-time push notifications for delivery drivers.' },
     ],

@@ -39,9 +39,9 @@
   },
   "hero": {
     "title": "Hola, soy Alejandro Garcia Gallardo, me gusta que me digan <em>GAGA</em>. Bienvenido.",
-    "subtitle": "Desarrollador fullstack y líder técnico. Hoy dirijo un equipo de 13 personas, pero sigo programando: me muevo igual de cómodo en el código que en la gestión. Aquí te cuento, empresa por empresa, qué construí y qué logré.",
+    "subtitle": "Soy desarrollador fullstack y hoy lidero un equipo de 13 personas, pero no he soltado el código: me siento igual de cómodo en un pull request que en una junta. Aquí te cuento, empresa por empresa, qué construí y qué aprendí en el camino.",
     "start": "Empezar el recorrido",
-    "subtitleShort": "Desarrollador fullstack y líder técnico: programo y dirijo un equipo de 13 personas.",
+    "subtitleShort": "Programo y lidero un equipo de 13 personas. Aquí te cuento cómo llegué.",
     "years": "{count} años de experiencia",
     "lookingFor": "Busco: Tech Lead · Cloud/DevOps · Fullstack senior",
     "mode": "Presencial o reubicación",
@@ -54,7 +54,7 @@
   },
   "gallery": {
     "label": "Capítulos",
-    "hint": "Baja para recorrer mi historia y haz clic en una empresa para ver los detalles",
+    "hint": "Baja para recorrer mi historia y dale clic a una empresa para ver el detalle",
     "open": "Abrir capítulo {index}: {company}, {role}"
   },
   "detail": {
@@ -88,12 +88,12 @@
   },
   "legacy": {
     "title": "Lo que dejé",
-    "subtitle": "Esto es lo que siguió funcionando después de cada etapa.",
+    "subtitle": "Lo que dejé funcionando cuando me fui de cada lugar.",
     "eyebrow": "Legado"
   },
   "contact": {
     "title": "¿Platicamos del siguiente capítulo?",
-    "text": "Busco equipos donde pueda dejar algo que siga creciendo. Escríbeme, con gusto te contesto.",
+    "text": "Me gusta sumarme a equipos donde lo que construyo sigue creciendo después. Escríbeme, que sí contesto.",
     "linkedin": "LinkedIn",
     "email": "Escríbeme",
     "eyebrow": "Contacto"
@@ -159,14 +159,14 @@
   "training": {
     "eyebrow": "Formación continua",
     "title": "Las empresas invirtieron en mí, y se nota",
-    "text": "He tenido la oportunidad de formarme gracias a las empresas donde he trabajado: cursos, certificaciones y eventos como Odoo Experience América Latina, donde conocí de primera mano lo nuevo en agentes de IA.",
-    "belief": "Creo firmemente que, una vez formado, puedo dar el 100 % y más a la empresa. Por eso la capacitación siempre vale la pena.",
+    "text": "Las empresas donde he trabajado me han apostado con cursos, certificaciones y eventos como Odoo Experience América Latina, donde vi de cerca lo nuevo en agentes de IA.",
+    "belief": "Cuando una empresa invierte en mí, se lo regreso con trabajo. Por eso a capacitarme siempre le entro.",
     "photo1": "Con colegas en Odoo Experience América Latina, Centro Citibanamex",
     "photo2": "Conferencia sobre agentes de IA en Odoo Experience"
   },
   "callRequest": {
     "title": "Agenda una llamada",
-    "text": "¿Te interesa mi perfil? Déjame tus datos y te contacto para platicar.",
+    "text": "¿Te late mi perfil? Déjame tus datos y te busco para platicar.",
     "name": "Nombre",
     "company": "Empresa",
     "email": "Correo",
@@ -178,7 +178,7 @@
     "message": "Cuéntame sobre la vacante (opcional)",
     "submit": "Solicitar llamada",
     "sending": "Enviando…",
-    "sent": "¡Gracias! Recibí tu solicitud y te contacto pronto para agendar la llamada.",
+    "sent": "¡Gracias! Ya me llegó tu solicitud; te busco pronto para agendar la llamada.",
     "error": "No se pudo enviar ahora. Escríbeme directo a <mail>mi correo</mail>.",
     "limit": "Ya recibí tus solicitudes (máximo 2 por persona). Te contacto pronto; si es urgente, escríbeme por correo o LinkedIn.",
     "consent": "Acepto que Alejandro use estos datos solo para contactarme. No se guardan en el sitio ni se comparten con nadie."
@@ -197,15 +197,18 @@
       "other": "Más herramientas"
     },
     "languages": "Idiomas",
-    "languagesText": "Español nativo · Inglés técnico (lectura de documentación)",
+    "languagesText": "Español nativo · Inglés técnico (documentación diaria)",
     "hobbies": "Fuera del código",
-    "summary": "Desarrollador fullstack y líder técnico. Construyo de punta a punta (apps móviles, web, APIs e infraestructura en AWS) y hoy también dirijo un equipo de 13 personas. Me adapto a las dos caras: puedo sumarme como desarrollador que entrega o como líder que ordena procesos. No me gusta decir que soy DevOps: prefiero decir que resuelvo problemas gracias a DevOps.",
+    "summary": "Desarrollador fullstack y líder técnico. Construyo de punta a punta (apps móviles, web, APIs e infraestructura en AWS) y hoy también lidero un equipo de 13 personas. Puedo sumarme como el desarrollador que entrega o como el líder que pone orden. No me gusta decir que soy DevOps: prefiero decir que resuelvo problemas gracias a DevOps.",
     "experience": "Experiencia",
     "present": "hoy",
     "client": "cliente:",
     "leadership": "Cómo lidero",
     "footer": "CV generado desde mi portafolio · siempre actualizado",
-    "generate": "Generar CV"
+    "generate": "Generar CV",
+    "education": "Formación",
+    "eduDegree": "Ingeniería en Desarrollo y Gestión de Software",
+    "eduTsu": "Técnico Superior Universitario"
   },
   "hand": {
     "eyebrow": "Una pregunta rápida",

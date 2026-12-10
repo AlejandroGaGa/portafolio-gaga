@@ -31,6 +31,8 @@ const SKILL_GROUPS: readonly (readonly [Exclude<SkillGroup, 'other'>, readonly s
       'CI/CD',
       'GitFlow',
       'DevOps',
+      'Kubernetes',
+      'Jenkins',
     ],
   ],
   [
@@ -99,6 +101,7 @@ export default async function CvPage(): Promise<ReactNode> {
             <ul className="flex flex-col gap-1.5 text-[9pt] [overflow-wrap:anywhere]">
               <li>{profile.email}</li>
               <li>{linkedin}</li>
+              <li>{profile.githubUrl.replace(/^https?:\/\//, '')}</li>
               <li>{t('location')}</li>
             </ul>
           </CvBlock>
@@ -115,6 +118,20 @@ export default async function CvPage(): Promise<ReactNode> {
                 </ul>
               </CvBlock>
             ))}
+          <CvBlock title={t('education')}>
+            <ul className="grid gap-2 text-[9pt] leading-snug">
+              <li>
+                <b>{t('eduDegree')}</b>
+                <br />
+                Universidad Tecnológica de Puebla · 2020–2022
+              </li>
+              <li>
+                <b>{t('eduTsu')}</b>
+                <br />
+                Universidad Tecnológica de Puebla · 2018–2020
+              </li>
+            </ul>
+          </CvBlock>
           <CvBlock title={t('languages')}>
             <p className="text-[9.5pt] leading-snug">{t('languagesText')}</p>
           </CvBlock>
