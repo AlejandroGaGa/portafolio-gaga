@@ -16,7 +16,7 @@ export function HobbyBlock({ hobby }: { readonly hobby: Hobby }): ReactNode {
         </span>
         <div>
           <h3 className="font-display text-ink text-2xl">{hobby.title}</h3>
-          <p className="text-ink-soft mt-1 max-w-2xl text-justify leading-relaxed hyphens-auto">
+          <p className="text-ink-soft mt-1 max-w-2xl leading-relaxed hyphens-auto md:text-justify">
             {hobby.description}
           </p>
         </div>

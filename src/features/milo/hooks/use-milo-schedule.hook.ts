@@ -42,14 +42,29 @@ export function useMiloSchedule(enabled: boolean, greetings: number): MiloPeek |
         side: Math.random() < 0.5 ? 'left' : 'right',
         greeting: Math.floor(Math.random() * greetings),
       });
+      startY = window.scrollY;
+      isShowing = true;
       timer = window.setTimeout(hide, PEEK_DURATION);
     };
     const hide = (): void => {
+      isShowing = false;
       setPeek(null);
       timer = window.setTimeout(show, between(NEXT_DELAY));
     };
+    // Si la persona está leyendo (hace scroll), Milo se esconde para no tapar el contenido.
+    let startY = 0;
+    let isShowing = false;
+    const onScroll = (): void => {
+      if (isShowing && Math.abs(window.scrollY - startY) > 80) {
+        window.clearTimeout(timer);
+        isShowing = false;
+        hide();
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
     timer = window.setTimeout(show, between(FIRST_DELAY));
     return () => {
+      window.removeEventListener('scroll', onScroll);
       window.clearTimeout(timer);
       setPeek(null);
     };

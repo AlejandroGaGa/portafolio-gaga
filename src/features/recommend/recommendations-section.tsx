@@ -136,7 +136,6 @@ export function RecommendationsSection(): ReactNode {
         <div
           ref={trackRef}
           data-scroll-x=""
-          data-lenis-prevent=""
           className="recs-viewport -mx-6 mt-12 cursor-grab [scrollbar-width:none] overflow-x-auto overscroll-x-contain py-2 select-none sm:-mx-8 md:mx-0 [&::-webkit-scrollbar]:hidden"
         >
           <ul className="flex w-max gap-4 pr-4">

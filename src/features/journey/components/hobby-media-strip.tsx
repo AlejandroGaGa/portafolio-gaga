@@ -1,6 +1,6 @@
 'use client';
 
-import Image from '@/shared/components/skeleton-image';
+import Image from '@/shared/components/loading-image';
 import { useTranslations } from 'next-intl';
 import { useRef, useState, type ReactNode } from 'react';
 import { HobbyMediaKind } from '@/core/enums/hobby-media-kind.enum';
@@ -140,7 +140,7 @@ export function HobbyMediaStrip({ media }: { readonly media: readonly HobbyMedia
                 onClick={() => {
                   goTo(index);
                 }}
-                className="grid h-6 place-items-center px-0.5"
+                className="tap-area grid h-6 place-items-center px-0.5"
               >
                 <span
                   className={cn(
@@ -179,6 +179,7 @@ function Slide({
           fill
           sizes="64px"
           aria-hidden="true"
+          loaderClassName="hidden"
           className="scale-110 object-cover opacity-60 blur-2xl"
         />
       )}
@@ -191,6 +192,7 @@ function Slide({
           fill
           loading={isNear ? 'eager' : 'lazy'}
           sizes="(min-width: 768px) 440px, 100vw"
+          loaderClassName="text-white"
           className="object-contain"
         />
       )}

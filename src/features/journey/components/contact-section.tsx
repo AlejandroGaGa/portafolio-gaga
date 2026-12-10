@@ -17,7 +17,7 @@ export function ContactSection({ profile }: ContactSectionProps): ReactNode {
   const t = useTranslations('contact');
 
   return (
-    <section id="contact" aria-labelledby="contact-title" className="section-shell pb-40 lg:pb-32">
+    <section id="contact" aria-labelledby="contact-title" className="section-shell">
       <div className="bg-ink text-cream grid grid-cols-1 gap-12 rounded-[2rem] p-6 sm:p-10 md:p-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-start">
         <div>
           <p className="eyebrow text-cream/60">{t('eyebrow')}</p>

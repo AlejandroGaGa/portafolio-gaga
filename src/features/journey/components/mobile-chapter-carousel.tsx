@@ -159,7 +159,7 @@ export function MobileChapterCarousel({
               onClick={() => {
                 goTo(index);
               }}
-              className="grid h-6 place-items-center"
+              className="tap-area grid h-6 place-items-center"
             >
               <span
                 className={cn(

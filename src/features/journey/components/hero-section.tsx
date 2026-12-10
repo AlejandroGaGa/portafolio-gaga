@@ -42,7 +42,7 @@ export function HeroSection({ profile, onStart, onReviews }: HeroSectionProps): 
           source={t.raw('hero.title') as string}
           className="font-display mt-5 max-w-4xl text-[clamp(2rem,min(5.2vw,7dvh),3.5rem)] leading-[1.1] leading-[1.04] tracking-tight text-balance"
         />
-        <p className="text-ink-soft mt-6 max-w-xl text-justify text-base leading-relaxed hyphens-auto sm:text-lg">
+        <p className="text-ink-soft mt-6 max-w-xl text-base leading-relaxed hyphens-auto sm:text-lg md:text-justify">
           <span className="sm:hidden">{t('hero.subtitleShort')}</span>
           <span className="hidden sm:inline">{t('hero.subtitle')}</span>
         </p>

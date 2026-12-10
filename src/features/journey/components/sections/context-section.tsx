@@ -18,7 +18,7 @@ export function ContextSection({ chapter }: ChapterSectionProps): ReactNode {
         {chapter.context}
       </p>
       <ShowMore collapsedClass="max-h-28">
-        <p className="text-ink-soft mt-5 text-justify text-lg leading-relaxed hyphens-auto">
+        <p className="text-ink-soft mt-5 text-lg leading-relaxed hyphens-auto md:text-justify">
           {chapter.story}
         </p>
       </ShowMore>

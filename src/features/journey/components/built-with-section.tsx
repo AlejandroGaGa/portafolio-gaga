@@ -16,7 +16,10 @@ export function BuiltWithSection(): ReactNode {
   const panelId = useId();
 
   return (
-    <section aria-labelledby={`${panelId}-title`} className="mx-auto max-w-3xl px-6 pb-24 sm:px-8">
+    <section
+      aria-labelledby={`${panelId}-title`}
+      className="mx-auto max-w-3xl px-6 pb-40 sm:px-8 lg:pb-32"
+    >
       <div className="border-ink/20 rounded-3xl border-2 border-dashed p-6 text-center sm:p-8">
         <p className="eyebrow justify-center">{copy.eyebrow}</p>
         <h2 id={`${panelId}-title`} className="text-ink mt-3 text-2xl font-medium sm:text-3xl">
@@ -50,6 +53,14 @@ export function BuiltWithSection(): ReactNode {
               className="overflow-hidden"
             >
               <div className="relative mt-8 rounded-2xl bg-[#141210] p-6 text-left text-[#f4efe6] sm:p-8">
+                <motion.span
+                  initial={{ scale: 2.2, opacity: 0, rotate: -18 }}
+                  animate={{ scale: 1, opacity: 1, rotate: -8 }}
+                  transition={{ delay: 0.25, type: 'spring', stiffness: 260, damping: 14 }}
+                  className="absolute -top-3 right-4 rounded-md border-2 border-[#e05a47] bg-[#141210] px-2 py-0.5 text-[11px] font-semibold tracking-widest text-[#e05a47] uppercase"
+                >
+                  {copy.stamp}
+                </motion.span>
                 <ul className="grid gap-4 font-mono text-sm sm:grid-cols-2">
                   {copy.items.map((item, index) => (
                     <motion.li

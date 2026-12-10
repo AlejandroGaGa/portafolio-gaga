@@ -2,13 +2,19 @@
 
 import NextImage, { type ImageProps } from 'next/image';
 import { useState, type ReactNode } from 'react';
+import { Loader } from '@/shared/components/loader';
 import { cn } from '@/shared/utils/cn';
 
 /**
- * `next/image` con skeleton: mientras la imagen carga se ve un bloque animado del mismo
- * tamaño (ocupa su contenedor en imágenes `fill`) y la foto aparece con un fundido.
+ * `next/image` con loader: mientras la imagen carga se ve un loader centrado en su
+ * contenedor (imágenes `fill`) y la foto aparece con un fundido.
  */
-export default function SkeletonImage({ className, onLoad, ...props }: ImageProps): ReactNode {
+export default function LoadingImage({
+  className,
+  onLoad,
+  loaderClassName,
+  ...props
+}: ImageProps & { readonly loaderClassName?: string }): ReactNode {
   const [isLoaded, setLoaded] = useState(false);
   const image = (
     <NextImage
@@ -27,7 +33,7 @@ export default function SkeletonImage({ className, onLoad, ...props }: ImageProp
   if (!props.fill) return image;
   return (
     <>
-      {!isLoaded && <span aria-hidden="true" className="skeleton absolute inset-0" />}
+      {!isLoaded && <Loader className={loaderClassName} />}
       {image}
     </>
   );

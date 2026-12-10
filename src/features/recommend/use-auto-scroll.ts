@@ -78,6 +78,13 @@ export function useAutoScroll<T extends HTMLElement>(): RefObject<T | null> {
       event.preventDefault();
       event.stopPropagation();
     };
+    // El scroll vertical sigue de largo hacia la página (Lenis); solo el gesto
+    // horizontal del trackpad mueve el carrusel.
+    const onWheel = (event: WheelEvent): void => {
+      if (Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
+      event.stopPropagation();
+      pause();
+    };
     const onScroll = (): void => {
       if (drag || performance.now() < pausedUntil) wrap();
     };
@@ -96,7 +103,7 @@ export function useAutoScroll<T extends HTMLElement>(): RefObject<T | null> {
     el.addEventListener('pointerup', onUp);
     el.addEventListener('pointercancel', onUp);
     el.addEventListener('touchstart', pause, { passive: true });
-    el.addEventListener('wheel', pause, { passive: true });
+    el.addEventListener('wheel', onWheel, { passive: true });
     el.addEventListener('scroll', onScroll, { passive: true });
     el.addEventListener('mouseenter', onEnter);
     el.addEventListener('mouseleave', onLeave);
@@ -109,7 +116,7 @@ export function useAutoScroll<T extends HTMLElement>(): RefObject<T | null> {
       el.removeEventListener('pointerup', onUp);
       el.removeEventListener('pointercancel', onUp);
       el.removeEventListener('touchstart', pause);
-      el.removeEventListener('wheel', pause);
+      el.removeEventListener('wheel', onWheel);
       el.removeEventListener('scroll', onScroll);
       el.removeEventListener('mouseenter', onEnter);
       el.removeEventListener('mouseleave', onLeave);

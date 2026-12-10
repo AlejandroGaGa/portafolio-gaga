@@ -110,7 +110,7 @@ export function ChapterDetailPanel(props: ChapterDetailPanelProps): ReactNode {
           </div>
           <ImpactStatement chapter={chapter} />
           {chapter.personal ? (
-            <p className="text-ink-soft max-w-xl text-justify text-lg leading-relaxed hyphens-auto">
+            <p className="text-ink-soft max-w-xl text-lg leading-relaxed hyphens-auto md:text-justify">
               {chapter.story}
             </p>
           ) : (

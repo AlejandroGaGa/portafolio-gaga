@@ -5,6 +5,7 @@ import { useState, type ReactNode } from 'react';
 import type { TiktokProfile } from '@/core/interfaces/tiktok-profile.interface';
 import { SCROLL_X_ATTRIBUTE } from '@/features/journey/components/hobby-media-strip';
 import { TIKTOK_PLAYER_ATTRIBUTE } from '@/shared/hooks/use-exclusive-media.hook';
+import { Loader } from '@/shared/components/loader';
 
 /**
  * Videos de TikTok incrustados con el reproductor oficial, más el enlace al perfil.
@@ -50,7 +51,7 @@ export function TiktokFeed({ profile }: { readonly profile: TiktokProfile }): Re
   );
 }
 
-/** Reproductor de TikTok con skeleton del mismo tamaño mientras carga. */
+/** Reproductor de TikTok con un loader mientras carga. */
 function TiktokFrame({
   playerAttributes,
   src,
@@ -67,7 +68,7 @@ function TiktokFrame({
   const [isLoaded, setLoaded] = useState(false);
   return (
     <>
-      {!isLoaded && <span aria-hidden="true" className="skeleton absolute inset-0" />}
+      {!isLoaded && <Loader />}
       <iframe
         {...playerAttributes}
         src={src}

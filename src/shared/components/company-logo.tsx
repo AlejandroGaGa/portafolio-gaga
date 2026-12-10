@@ -1,4 +1,4 @@
-import Image from '@/shared/components/skeleton-image';
+import Image from '@/shared/components/loading-image';
 import type { ReactNode } from 'react';
 import type { ChapterBrand } from '@/core/interfaces/chapter-brand.interface';
 

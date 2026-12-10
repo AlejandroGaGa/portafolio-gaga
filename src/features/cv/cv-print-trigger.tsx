@@ -20,19 +20,24 @@ export function CvPrintTrigger({ backHref }: { readonly backHref: string }): Rea
   }, []);
 
   return (
-    <div className="bg-ink text-cream sticky top-0 z-10 flex flex-wrap items-center justify-center gap-3 px-4 py-3 text-sm print:hidden">
-      <span className="text-cream/80">{t('hint')}</span>
+    <div className="bg-ink text-cream sticky top-0 z-10 flex items-center justify-center gap-2 px-3 py-2.5 text-sm sm:gap-3 sm:px-4 sm:py-3 print:hidden">
+      <span className="text-cream/80 hidden sm:inline">{t('hint')}</span>
       <button
         type="button"
         onClick={() => {
           window.print();
         }}
-        className="bg-cream text-ink min-h-10 rounded-full px-5 font-medium"
+        className="bg-cream text-ink min-h-10 rounded-full px-4 font-medium whitespace-nowrap sm:px-5"
       >
-        {t('print')}
+        <span className="sm:hidden">{t('printShort')}</span>
+        <span className="hidden sm:inline">{t('print')}</span>
       </button>
-      <a href={backHref} className="border-cream/40 min-h-10 rounded-full border px-5 leading-10">
-        {t('back')}
+      <a
+        href={backHref}
+        className="border-cream/40 min-h-10 rounded-full border px-4 leading-10 whitespace-nowrap sm:px-5"
+      >
+        <span className="sm:hidden">{t('backShort')}</span>
+        <span className="hidden sm:inline">{t('back')}</span>
       </a>
     </div>
   );

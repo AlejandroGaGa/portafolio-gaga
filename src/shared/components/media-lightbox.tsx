@@ -1,6 +1,6 @@
 'use client';
 
-import Image from '@/shared/components/skeleton-image';
+import Image from '@/shared/components/loading-image';
 import {
   AnimatePresence,
   animate,
@@ -206,6 +206,7 @@ function LightboxPortal(props: LightboxPortalProps): ReactNode {
                     alt={item.alt}
                     fill
                     sizes="100vw"
+                    loaderClassName="text-white"
                     draggable={false}
                     onClick={(event) => {
                       event.stopPropagation();

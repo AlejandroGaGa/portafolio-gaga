@@ -43,7 +43,7 @@
     "subtitleShort": "I code and lead a team of 13 people. Here's how I got here.",
     "years": "{count} years of experience",
     "lookingFor": "Looking for: Tech Lead · Cloud/DevOps · Senior fullstack",
-    "mode": "On-site, remote or relocation",
+    "mode": "On-site or relocation",
     "reviews": "See Alejandro's reviews"
   },
   "timeline": {
@@ -207,7 +207,9 @@
     "generate": "Generate resume",
     "education": "Education",
     "eduDegree": "B.Eng. in Software Development and Management",
-    "eduTsu": "Associate degree (TSU)"
+    "eduTsu": "Associate degree (TSU)",
+    "printShort": "Save PDF",
+    "backShort": "← Portfolio"
   },
   "hand": {
     "eyebrow": "Quick question",

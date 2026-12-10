@@ -1,4 +1,4 @@
-import Image from '@/shared/components/skeleton-image';
+import Image from '@/shared/components/loading-image';
 import { useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
 import type { ChapterClient } from '@/core/interfaces/chapter-client.interface';

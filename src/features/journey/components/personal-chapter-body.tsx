@@ -33,7 +33,9 @@ export function PersonalChapterBody({ about }: { readonly about: About }): React
         <p className="text-cream/70 text-xs font-semibold tracking-[0.2em] uppercase">
           {t('nextTitle')}
         </p>
-        <p className="mt-3 text-justify text-lg leading-relaxed hyphens-auto">{about.nextGoal}</p>
+        <p className="mt-3 text-lg leading-relaxed hyphens-auto md:text-justify">
+          {about.nextGoal}
+        </p>
       </aside>
     </div>
   );

@@ -104,6 +104,8 @@ export function ChapterDetail({ chapters, index, onOpen, onClose }: ChapterDetai
             onOpen={onOpen}
             onClose={onClose}
           />
+          {/* Espacio para que el final no quede bajo los controles fijos del celular. */}
+          <div aria-hidden="true" className="h-36 lg:hidden" />
         </motion.div>
       </AnimatePresence>
 

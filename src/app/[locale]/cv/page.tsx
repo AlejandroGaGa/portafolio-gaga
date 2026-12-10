@@ -87,7 +87,7 @@ export default async function CvPage(): Promise<ReactNode> {
   return (
     <>
       <CvPrintTrigger backHref={localizedPath(locale)} />
-      <main className="cv-sheet text-ink mx-auto my-8 grid w-[210mm] max-w-full grid-cols-[66mm_1fr] bg-white shadow-2xl print:my-0 print:shadow-none">
+      <main className="cv-sheet text-ink mx-auto grid w-[210mm] max-w-full grid-cols-1 bg-white shadow-2xl sm:my-8 sm:grid-cols-[66mm_1fr] print:my-0 print:grid-cols-[66mm_1fr] print:shadow-none">
         <aside className="bg-beige/70 flex flex-col gap-5 px-7 py-9">
           {profile.photo && (
             // eslint-disable-next-line @next/next/no-img-element -- imagen fija para impresión

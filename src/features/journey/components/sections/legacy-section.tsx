@@ -20,7 +20,7 @@ export function LegacySection({ chapter }: ChapterSectionProps): ReactNode {
       <h4 className="font-display mt-3 text-3xl leading-tight md:text-4xl">
         {chapter.legacy.title}
       </h4>
-      <p className="text-cream/90 mt-3 max-w-prose text-justify leading-relaxed hyphens-auto">
+      <p className="text-cream/90 mt-3 max-w-prose leading-relaxed hyphens-auto md:text-justify">
         {chapter.legacy.description}
       </p>
     </aside>
