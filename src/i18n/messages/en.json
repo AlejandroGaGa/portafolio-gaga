@@ -234,5 +234,11 @@
     "solution": "What I built",
     "team": "How I use it with my team",
     "outcome": "The result"
+  },
+  "recommendations": {
+    "locale": "en",
+    "eyebrow": "Recommendations",
+    "title": "What my team says",
+    "count": "{count, plural, one {# review} other {# reviews}}"
   }
 }

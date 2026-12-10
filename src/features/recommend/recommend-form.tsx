@@ -28,6 +28,22 @@ const QUICK_PHRASES = [
   'Lo volvería a elegir para trabajar en equipo.',
 ] as const;
 
+/** Frases intermedias: reconocen lo bueno y señalan algo por mejorar. */
+const MIDDLE_PHRASES = [
+  'Buen compañero, aunque a veces podía delegar más.',
+  'Técnicamente sólido; la comunicación podía ser más frecuente.',
+  'Cumple, aunque en ocasiones se carga de demasiado trabajo.',
+  'Es directo; a veces convenía suavizar un poco el mensaje.',
+  'Trabajamos poco tiempo juntos, pero la experiencia fue positiva.',
+  'Buen líder en lo técnico; puede crecer en documentar decisiones.',
+  'Correcto en general, sin nada negativo que destacar.',
+] as const;
+
+const PHRASE_GROUPS = [
+  { title: 'Lo que destacarías', phrases: QUICK_PHRASES },
+  { title: 'Respuestas intermedias', phrases: MIDDLE_PHRASES },
+] as const;
+
 type Status = 'idle' | 'sending' | 'sent' | 'error' | 'limit';
 
 /** TEMPORAL: formulario de recomendación (sin cuenta; se envía por correo). */
@@ -151,35 +167,42 @@ export function RecommendForm(): ReactNode {
           className={inputClass}
         />
       </label>
-      <div className="grid gap-2">
+      <div className="grid gap-4">
         <p className="text-ink text-sm font-medium">
           Toca las frases que apliquen{' '}
           <span className="text-ink-soft font-normal">(puedes editarlas)</span>
         </p>
-        <div className="flex flex-wrap gap-2">
-          {QUICK_PHRASES.map((phrase) => {
-            const isOn = body.includes(phrase);
-            return (
-              <button
-                key={phrase}
-                type="button"
-                aria-pressed={isOn}
-                onClick={() => {
-                  togglePhrase(phrase);
-                }}
-                className={cn(
-                  'rounded-full border px-3.5 py-2 text-left text-[13px] transition-colors',
-                  isOn
-                    ? 'bg-ink text-surface border-ink'
-                    : 'border-ink/15 text-ink hover:border-ink/40',
-                )}
-              >
-                {isOn ? '✓ ' : '+ '}
-                {phrase}
-              </button>
-            );
-          })}
-        </div>
+        {PHRASE_GROUPS.map((group) => (
+          <div key={group.title} className="grid gap-2">
+            <p className="text-ink-soft text-xs font-semibold tracking-[0.18em] uppercase">
+              {group.title}
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {group.phrases.map((phrase) => {
+                const isOn = body.includes(phrase);
+                return (
+                  <button
+                    key={phrase}
+                    type="button"
+                    aria-pressed={isOn}
+                    onClick={() => {
+                      togglePhrase(phrase);
+                    }}
+                    className={cn(
+                      'rounded-full border px-3.5 py-2 text-left text-[13px] transition-colors',
+                      isOn
+                        ? 'bg-ink text-surface border-ink'
+                        : 'border-ink/15 text-ink hover:border-ink/40',
+                    )}
+                  >
+                    {isOn ? '✓ ' : '+ '}
+                    {phrase}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        ))}
       </div>
       <label className="text-ink grid gap-1.5 text-sm font-medium">
         Tu recomendación

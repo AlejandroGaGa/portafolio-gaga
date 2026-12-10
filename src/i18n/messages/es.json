@@ -235,5 +235,11 @@
     "solution": "Lo que construí",
     "team": "Cómo la uso con mi equipo",
     "outcome": "El resultado"
+  },
+  "recommendations": {
+    "locale": "es",
+    "eyebrow": "Recomendaciones",
+    "title": "Lo que dice mi equipo",
+    "count": "{count, plural, one {# opinión} other {# opiniones}}"
   }
 }
