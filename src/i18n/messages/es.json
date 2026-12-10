@@ -247,6 +247,7 @@
     "count": "{count, plural, one {# opinión} other {# opiniones}}",
     "stars": "{count} de 5 estrellas",
     "showAll": "Ver todas ({count})",
-    "showLess": "Ver menos"
+    "showLess": "Ver menos",
+    "linkedin": "Ver su LinkedIn"
   }
 }

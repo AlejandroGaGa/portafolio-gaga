@@ -246,6 +246,7 @@
     "count": "{count, plural, one {# review} other {# reviews}}",
     "stars": "{count} out of 5 stars",
     "showAll": "See all ({count})",
-    "showLess": "Show less"
+    "showLess": "Show less",
+    "linkedin": "View LinkedIn"
   }
 }

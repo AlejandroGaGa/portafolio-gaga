@@ -21,6 +21,7 @@ export function useAutoScroll<T extends HTMLElement>(): RefObject<T | null> {
     let pausedUntil = 0;
     let isHover = false;
     let drag: { x: number; left: number } | null = null;
+    let dragged = false;
     let last = performance.now();
     let carry = 0;
     let frame = 0;
@@ -53,11 +54,15 @@ export function useAutoScroll<T extends HTMLElement>(): RefObject<T | null> {
       pause();
       if (event.pointerType !== 'mouse') return;
       drag = { x: event.clientX, left: el.scrollLeft };
-      el.setPointerCapture(event.pointerId);
+      dragged = false;
       el.style.cursor = 'grabbing';
     };
     const onMove = (event: PointerEvent): void => {
       if (!drag) return;
+      if (!dragged && Math.abs(event.clientX - drag.x) > 5) {
+        dragged = true;
+        el.setPointerCapture(event.pointerId);
+      }
       el.scrollLeft = drag.left - (event.clientX - drag.x);
     };
     const onUp = (): void => {
@@ -65,6 +70,13 @@ export function useAutoScroll<T extends HTMLElement>(): RefObject<T | null> {
       drag = null;
       el.style.cursor = '';
       pause();
+    };
+    // Si fue un arrastre, no abre el enlace que quedó bajo el cursor.
+    const onClick = (event: MouseEvent): void => {
+      if (!dragged) return;
+      dragged = false;
+      event.preventDefault();
+      event.stopPropagation();
     };
     const onScroll = (): void => {
       if (drag || performance.now() < pausedUntil) wrap();
@@ -79,6 +91,7 @@ export function useAutoScroll<T extends HTMLElement>(): RefObject<T | null> {
 
     el.scrollLeft = 1;
     el.addEventListener('pointerdown', onDown);
+    el.addEventListener('click', onClick, true);
     el.addEventListener('pointermove', onMove);
     el.addEventListener('pointerup', onUp);
     el.addEventListener('pointercancel', onUp);
@@ -91,6 +104,7 @@ export function useAutoScroll<T extends HTMLElement>(): RefObject<T | null> {
     return () => {
       cancelAnimationFrame(frame);
       el.removeEventListener('pointerdown', onDown);
+      el.removeEventListener('click', onClick, true);
       el.removeEventListener('pointermove', onMove);
       el.removeEventListener('pointerup', onUp);
       el.removeEventListener('pointercancel', onUp);
