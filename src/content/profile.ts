@@ -18,7 +18,6 @@ const BASE = {
 
 /** Fotos del carrusel de la portada: [archivo, alt en español, alt en inglés]. */
 const GALLERY: readonly (readonly [number, string, string])[] = [
-  [1, 'Retrato en la oficina', 'Portrait at the office'],
   [2, 'En mi lugar de trabajo en B Life', 'At my desk at B Life'],
   [3, 'Frente al logo de B Life', 'Next to the B Life logo'],
   [4, 'Con mi equipo y nuestras tazas', 'With my team and our mugs'],
