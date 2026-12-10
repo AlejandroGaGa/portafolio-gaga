@@ -65,7 +65,8 @@ export function ChapterObject({
       aria-hidden="true"
     >
       {chapter.brand.effect === 'ai' && <AiAura />}
-      {chapter.brand.effect !== 'ai' &&
+      {chapter.brand.effect === 'game' && <GameCover />}
+      {chapter.brand.effect === undefined &&
         (asCover ? (
           <>
             {/* Copia difuminada al fondo: rellena la carátula con los colores del logo. */}
@@ -110,6 +111,46 @@ function AiAura(): ReactNode {
           d="M12 1.5c.6 4.9 2.6 7.9 7.5 8.6v.6c-4.9.7-6.9 3.7-7.5 8.6h-.6C10.8 14.4 8.8 11.4 3.9 10.7v-.6c4.9-.7 6.9-3.7 7.5-8.6z"
           className="fill-current"
         />
+      </svg>
+    </>
+  );
+}
+
+/**
+ * Portada del capítulo del reto: capas de infraestructura apiladas que flotan sobre una
+ * cuadrícula, como un tablero de arquitectura.
+ */
+function GameCover(): ReactNode {
+  const layers = ['#e6d7bf', '#c8aa7f', '#a7855a', '#7d6243'];
+  return (
+    <>
+      <span className="game-grid absolute inset-0 opacity-40" />
+      <svg viewBox="0 0 100 100" className="game-stack relative h-[62%] w-auto" aria-hidden="true">
+        {layers.map((color, index) => {
+          const y = 22 + index * 14;
+          return (
+            <g
+              key={color}
+              className="game-layer"
+              style={{ animationDelay: `${String(index * 0.15)}s` }}
+            >
+              <path
+                d={`M50 ${String(y)} L82 ${String(y + 10)} L50 ${String(y + 20)} L18 ${String(y + 10)} Z`}
+                fill={color}
+              />
+              <path
+                d={`M18 ${String(y + 10)} L50 ${String(y + 20)} L50 ${String(y + 24)} L18 ${String(y + 14)} Z`}
+                fill={color}
+                opacity="0.7"
+              />
+              <path
+                d={`M82 ${String(y + 10)} L50 ${String(y + 20)} L50 ${String(y + 24)} L82 ${String(y + 14)} Z`}
+                fill={color}
+                opacity="0.5"
+              />
+            </g>
+          );
+        })}
       </svg>
     </>
   );

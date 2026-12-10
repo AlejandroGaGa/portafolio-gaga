@@ -263,6 +263,30 @@
   }
 }
 
+/* Portada del reto: cuadrícula y capas que flotan. */
+.game-grid {
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.08) 1px, transparent 1px);
+  background-size: 12% 12%;
+}
+
+.game-layer {
+  animation: game-float 3.2s ease-in-out infinite;
+}
+
+@keyframes game-float {
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game-layer {
+    animation: none;
+  }
+}
+
 /* Área táctil mínima (28 px) para controles visualmente pequeños, como los puntos. */
 .tap-area {
   position: relative;

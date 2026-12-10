@@ -3,7 +3,6 @@
 import { useTranslations } from 'next-intl';
 import type { ReactNode, RefObject } from 'react';
 import type { Chapter } from '@/core/interfaces/chapter.interface';
-import { chapterNumbering } from '@/shared/utils/chapter-numbering';
 import { CompanyLogo } from '@/shared/components/company-logo';
 
 /**
@@ -135,7 +134,7 @@ export function DetailPager({ chapters, index, onOpen }: DetailPagerProps): Reac
       />
       <ol className="bg-surface/95 flex h-14 max-w-full items-center gap-0.5 rounded-full px-2 shadow-md backdrop-blur-md sm:gap-1 lg:h-auto lg:py-1">
         {chapters.map((chapter, i) => (
-          <li key={chapter.slug}>
+          <li key={chapter.slug} className="max-[24rem]:hidden">
             <button
               type="button"
               aria-label={chapter.company}
@@ -156,8 +155,7 @@ export function DetailPager({ chapters, index, onOpen }: DetailPagerProps): Reac
           </li>
         ))}
         <li className="text-ink-soft pr-2 pl-1 text-xs tabular-nums">
-          {Math.max(0, chapterNumbering(chapters, index).number)}/
-          {chapterNumbering(chapters, index).total}
+          {index + 1}/{chapters.length}
         </li>
       </ol>
     </nav>

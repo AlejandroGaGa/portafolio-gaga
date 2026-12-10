@@ -1,0 +1,11 @@
+Logos oficiales opcionales para el reto de arquitectura.
+
+1. Descarga el logo desde el kit de prensa oficial de cada marca (SVG o PNG cuadrado).
+2. Guárdalo aquí con el nombre del servicio, por ejemplo lambda.svg o cloudflare.svg.
+3. Agrega la ruta en src/features/arch-game/arch-services.ts, en SERVICE_LOGOS:
+   lambda: "/images/services/lambda.svg",
+
+Nombres disponibles: cloudflare, cloudfront, awsWaf, cloudflareWaf, containers, spot, lambda,
+balancer, cache, replica, dbSmall, dbMedium, dbLarge, sqs, kafka.
+
+Revisa las reglas de uso de marca de cada empresa antes de publicarlos.

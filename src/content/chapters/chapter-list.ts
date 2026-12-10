@@ -7,6 +7,7 @@ import { ORBE_CHAPTER } from '@/content/chapters/02-orbe';
 import { B_LIFE_CLOUD_CHAPTER } from '@/content/chapters/03-b-life-cloud';
 import { ALTEN_CHAPTER } from '@/content/chapters/04-alten';
 import { B_LIFE_CHAPTER } from '@/content/chapters/05-b-life';
+import { RETO_CHAPTER } from '@/content/chapters/06-reto';
 
 /**
  * Capítulos del recorrido en orden cronológico, en todos los idiomas.
@@ -19,4 +20,5 @@ export const CHAPTERS: readonly Localized<Chapter>[] = [
   B_LIFE_CLOUD_CHAPTER,
   ALTEN_CHAPTER,
   B_LIFE_CHAPTER,
+  RETO_CHAPTER,
 ];

@@ -49,6 +49,8 @@ export interface Chapter {
   readonly challenge?: ChapterChallenge;
   /** Capítulo especial sobre cómo uso la IA. */
   readonly aiStory?: AiStory;
+  /** Capítulo interactivo: el reto de arquitectura para devs. */
+  readonly game?: boolean;
   /** Aclaración corta junto al puesto (por ejemplo, "Proyecto de consultoría"). */
   readonly tag?: string;
 }

@@ -11,6 +11,7 @@ import {
 import { ChapterObject } from '@/features/journey/components/chapter-object';
 import { ChapterTag } from '@/features/journey/components/chapter-tag';
 import { ClientBadge } from '@/features/journey/components/client-badge';
+import { ArchitectureGame } from '@/features/arch-game/architecture-game';
 import { AiChapterBody } from '@/features/journey/components/ai-chapter-body';
 import { PersonalChapterBody } from '@/features/journey/components/personal-chapter-body';
 import { ImpactStatement } from '@/features/journey/components/impact-statement';
@@ -109,7 +110,7 @@ export function ChapterDetailPanel(props: ChapterDetailPanelProps): ReactNode {
             )}
           </div>
           <ImpactStatement chapter={chapter} />
-          {chapter.personal ? (
+          {chapter.personal || chapter.game ? (
             <p className="text-ink-soft max-w-xl text-lg leading-relaxed hyphens-auto md:text-justify">
               {chapter.story}
             </p>
@@ -129,7 +130,9 @@ export function ChapterDetailPanel(props: ChapterDetailPanelProps): ReactNode {
         {...FADE_IN}
         className="detail-justify mx-auto flex max-w-4xl flex-col gap-16 px-6 pb-8 sm:px-8"
       >
-        {chapter.aiStory ? (
+        {chapter.game ? (
+          <ArchitectureGame onOpenChapter={onOpen} />
+        ) : chapter.aiStory ? (
           <AiChapterBody story={chapter.aiStory} />
         ) : chapter.personal ? (
           <PersonalChapterBody about={chapter.personal} />
