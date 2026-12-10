@@ -44,7 +44,7 @@
     "subtitleShort": "Programo y lidero un equipo de 13 personas. Aquí te cuento cómo llegué.",
     "years": "{count} años de experiencia",
     "lookingFor": "Busco: Tech Lead · Cloud/DevOps · Fullstack senior",
-    "mode": "Presencial o reubicación",
+    "mode": "Presencial, remoto o reubicación",
     "reviews": "Ver las reseñas de Alejandro"
   },
   "timeline": {
@@ -189,7 +189,7 @@
     "print": "Imprimir / Guardar PDF",
     "back": "Volver al portafolio",
     "contact": "Contacto",
-    "location": "México · Presencial (abierto a reubicación)",
+    "location": "México · Presencial, remoto o reubicación",
     "skills": {
       "cloud": "Nube y DevOps",
       "dev": "Desarrollo",
