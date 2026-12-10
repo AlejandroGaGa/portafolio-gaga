@@ -248,6 +248,7 @@
     "stars": "{count} de 5 estrellas",
     "showAll": "Ver todas ({count})",
     "showLess": "Ver menos",
-    "linkedin": "Ver su LinkedIn"
+    "linkedin": "Ver su LinkedIn",
+    "disclaimer": "Cada persona la escribió en un formulario: podía tocar frases predefinidas, elegir sus estrellas y escribir lo que quisiera. Si varias se parecen es porque opinan parecido, no porque estén hardcodeadas :("
   }
 }

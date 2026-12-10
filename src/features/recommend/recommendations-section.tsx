@@ -124,6 +124,7 @@ export function RecommendationsSection(): ReactNode {
           <span className="text-[#b8955a]">★</span> {average.toFixed(1)} ·{' '}
           {t('count', { count: items.length })}
         </p>
+        <p className="text-ink-soft mt-3 max-w-2xl text-sm leading-relaxed">{t('disclaimer')}</p>
       </Reveal>
       {showAll ? (
         <ul className="mt-12 grid gap-4 md:grid-cols-2">

@@ -247,6 +247,7 @@
     "stars": "{count} out of 5 stars",
     "showAll": "See all ({count})",
     "showLess": "Show less",
-    "linkedin": "View LinkedIn"
+    "linkedin": "View LinkedIn",
+    "disclaimer": "Each person wrote theirs in a form: they could tap predefined phrases, pick their stars and write whatever they wanted. If some look alike, it's because they think alike, not because they're hardcoded :("
   }
 }
