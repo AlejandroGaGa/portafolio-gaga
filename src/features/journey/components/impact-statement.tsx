@@ -15,7 +15,7 @@ interface ImpactStatementProps {
 export function ImpactStatement({ chapter, className }: ImpactStatementProps): ReactNode {
   return (
     <p
-      className={`font-display text-ink border-l-[3px] pl-4 text-xl leading-snug text-pretty md:text-2xl ${className ?? ''}`}
+      className={`font-display text-ink border-l-2 pl-5 text-2xl leading-[1.25] font-light tracking-tight text-pretty md:text-3xl ${className ?? ''}`}
       style={{ borderColor: 'var(--color-beige-deep)' }}
     >
       {chapter.impact}

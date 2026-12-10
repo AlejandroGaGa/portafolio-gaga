@@ -60,6 +60,7 @@ export function ChapterDetail({ chapters, index, onOpen, onClose }: ChapterDetai
           onOpen(previous.slug);
         }
       : undefined,
+    startAtEnd: direction < 0,
   });
   if (!chapter) return null;
 

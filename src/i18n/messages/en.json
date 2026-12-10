@@ -25,7 +25,9 @@
     "photoAlt": "Photo of {name}",
     "photoPlaceholder": "Placeholder for {name}'s photo",
     "client": "Client: {client}",
-    "chapterZero": "Chapter 0"
+    "chapterZero": "Chapter 0",
+    "showMore": "Read more",
+    "showLess": "Read less"
   },
   "header": {
     "openMenu": "Open menu",
@@ -35,13 +37,15 @@
     "languageShort": "ES"
   },
   "hero": {
-    "title": "I write the code and <em>lead</em> the team that builds it.",
-    "subtitle": "I'm Alejandro, a fullstack developer and tech lead. Today I run a team of 13, but I still code: I'm just as comfortable in the codebase as in management. Here's what I built and achieved, company by company.",
-    "start": "Start the journey"
+    "title": "Hi, I'm Alejandro Garcia Gallardo, but I like being called <em>GAGA</em>. Welcome.",
+    "subtitle": "Fullstack developer and tech lead. Today I run a team of 13, but I still code: I'm just as comfortable in the codebase as in management. Here's what I built and achieved, company by company.",
+    "start": "Start the journey",
+    "subtitleShort": "Fullstack developer and tech lead: I code and run a team of 13."
   },
   "timeline": {
     "title": "The journey",
-    "hint": "Tap a company to see what I did there."
+    "hint": "Tap a company to see what I did there.",
+    "mobileHint": "Swipe · tap to open"
   },
   "gallery": {
     "label": "Chapters",
@@ -78,20 +82,23 @@
   },
   "legacy": {
     "title": "What I left behind",
-    "subtitle": "This is what kept working after each chapter."
+    "subtitle": "This is what kept working after each chapter.",
+    "eyebrow": "Legacy"
   },
   "contact": {
     "title": "Shall we talk about the next chapter?",
     "text": "I'm looking for teams where I can leave something that keeps growing. Drop me a line, I'll be happy to reply.",
     "linkedin": "LinkedIn",
-    "email": "Email me"
+    "email": "Email me",
+    "eyebrow": "Contact"
   },
   "about": {
     "valuesTitle": "How I work",
     "nextTitle": "What's next",
     "hobbiesTitle": "Hobbies",
     "tiktokFollow": "See @{handle} on TikTok",
-    "tiktokVideo": "TikTok video by @{handle}"
+    "tiktokVideo": "TikTok video by @{handle}",
+    "nextHobby": "Next hobby"
   },
   "lightbox": {
     "label": "Photo gallery",

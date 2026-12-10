@@ -9,7 +9,7 @@ import { ChapterDetail } from '@/features/journey/components/chapter-detail';
 import { ChapterGallery } from '@/features/journey/components/chapter-gallery';
 import { ContactSection } from '@/features/journey/components/contact-section';
 import { HERO_PHOTO_ID, HeroSection } from '@/features/journey/components/hero-section';
-import { JourneyTimeline } from '@/features/journey/components/journey-timeline';
+import { MobileChapterCarousel } from '@/features/journey/components/mobile-chapter-carousel';
 import { LegacySynthesis } from '@/features/journey/components/legacy-synthesis';
 import { SiteHeader } from '@/features/journey/components/site-header';
 import { useChapterDetail } from '@/features/journey/hooks/use-chapter-detail.hook';
@@ -98,7 +98,11 @@ export function JourneyShell({ profile, chapters, initialSlug }: JourneyShellPro
               onFocusIndex={gallery.scrollToIndex}
             />
             <div className="lg:hidden">
-              <JourneyTimeline chapters={chapters} onNavigate={detail.open} />
+              <MobileChapterCarousel
+                chapters={chapters}
+                openIndex={detail.index}
+                onOpen={detail.open}
+              />
             </div>
             <LegacySynthesis chapters={chapters} />
             <TrainingSection />

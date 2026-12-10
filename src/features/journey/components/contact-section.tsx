@@ -17,17 +17,14 @@ export function ContactSection({ profile }: ContactSectionProps): ReactNode {
   const t = useTranslations('contact');
 
   return (
-    <section
-      id="contact"
-      aria-labelledby="contact-title"
-      className="mx-auto max-w-6xl px-5 pt-16 pb-40 md:px-10 lg:pb-24"
-    >
-      <div className="bg-ink text-cream grid grid-cols-1 gap-10 rounded-3xl p-6 sm:p-8 md:p-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-start">
+    <section id="contact" aria-labelledby="contact-title" className="section-shell pb-40 lg:pb-32">
+      <div className="bg-ink text-cream grid grid-cols-1 gap-12 rounded-[2rem] p-6 sm:p-10 md:p-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-start">
         <div>
-          <h2 id="contact-title" className="font-display text-4xl tracking-tight md:text-5xl">
+          <p className="eyebrow text-cream/60">{t('eyebrow')}</p>
+          <h2 id="contact-title" className="section-title">
             {t('title')}
           </h2>
-          <p className="text-cream/80 mt-4 max-w-lg text-justify hyphens-auto">{t('text')}</p>
+          <p className="section-lead text-cream/75">{t('text')}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a
               href={`mailto:${profile.email}`}

@@ -8,7 +8,7 @@ const BASE = {
   company: 'Niku Tecnología',
   stage: CareerStage.CODE,
   period: { start: { year: 2021, month: 2 }, end: { year: 2024, month: 11 } },
-  brand: { color: '#e85b13', monogram: 'NK', logoSrc: '/images/logos/niku.jpg' },
+  brand: { color: '#e85b13', monogram: 'NK', logoSrc: '/images/logos/niku.png' },
 } as const;
 
 /**

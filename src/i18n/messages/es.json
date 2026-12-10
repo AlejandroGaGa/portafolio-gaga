@@ -26,7 +26,9 @@
     "photoAlt": "Foto de {name}",
     "photoPlaceholder": "Espacio para la foto de {name}",
     "client": "Cliente: {client}",
-    "chapterZero": "Capítulo 0"
+    "chapterZero": "Capítulo 0",
+    "showMore": "Leer más",
+    "showLess": "Leer menos"
   },
   "header": {
     "openMenu": "Abrir menú",
@@ -36,13 +38,15 @@
     "languageShort": "EN"
   },
   "hero": {
-    "title": "Escribo el código y <em>lidero</em> al equipo que lo construye.",
-    "subtitle": "Soy Alejandro, desarrollador fullstack y líder técnico. Hoy dirijo un equipo de 13 personas, pero sigo programando: me muevo igual de cómodo en el código que en la gestión. Aquí te cuento, empresa por empresa, qué construí y qué logré.",
-    "start": "Empezar el recorrido"
+    "title": "Hola, soy Alejandro Garcia Gallardo, me gusta que me digan <em>GAGA</em>. Bienvenido.",
+    "subtitle": "Desarrollador fullstack y líder técnico. Hoy dirijo un equipo de 13 personas, pero sigo programando: me muevo igual de cómodo en el código que en la gestión. Aquí te cuento, empresa por empresa, qué construí y qué logré.",
+    "start": "Empezar el recorrido",
+    "subtitleShort": "Desarrollador fullstack y líder técnico: programo y dirijo un equipo de 13 personas."
   },
   "timeline": {
     "title": "El recorrido",
-    "hint": "Toca una empresa para ver qué hice ahí."
+    "hint": "Toca una empresa para ver qué hice ahí.",
+    "mobileHint": "Desliza · toca para abrir"
   },
   "gallery": {
     "label": "Capítulos",
@@ -79,20 +83,23 @@
   },
   "legacy": {
     "title": "Lo que dejé",
-    "subtitle": "Esto es lo que siguió funcionando después de cada etapa."
+    "subtitle": "Esto es lo que siguió funcionando después de cada etapa.",
+    "eyebrow": "Legado"
   },
   "contact": {
     "title": "¿Platicamos del siguiente capítulo?",
     "text": "Busco equipos donde pueda dejar algo que siga creciendo. Escríbeme, con gusto te contesto.",
     "linkedin": "LinkedIn",
-    "email": "Escríbeme"
+    "email": "Escríbeme",
+    "eyebrow": "Contacto"
   },
   "about": {
     "valuesTitle": "Cómo trabajo",
     "nextTitle": "Lo que sigue",
     "hobbiesTitle": "Pasatiempos",
     "tiktokFollow": "Ver @{handle} en TikTok",
-    "tiktokVideo": "Video de TikTok de @{handle}"
+    "tiktokVideo": "Video de TikTok de @{handle}",
+    "nextHobby": "Siguiente pasatiempo"
   },
   "lightbox": {
     "label": "Galería de fotos",

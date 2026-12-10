@@ -26,8 +26,10 @@ export function Milo(): ReactNode {
   const t = useTranslations('milo');
   const greetings = t.raw('greetings') as readonly string[];
   const farewells = t.raw('farewell') as readonly string[];
-  const { isOpen, home, isLeaving } = useMiloState();
-  const peek = useMiloSchedule(!isOpen && !isLeaving && home === 'roaming', greetings.length);
+  const { isOpen, home, isLeaving, music } = useMiloState();
+  /** No se asoma mientras ofrece la música, para no encimar dos mensajes. */
+  const isBusy = isOpen || isLeaving || music === 'offered';
+  const peek = useMiloSchedule(!isBusy && home === 'roaming', greetings.length);
   const [farewell] = useState(() => Math.floor(Math.random() * farewells.length));
 
   return (

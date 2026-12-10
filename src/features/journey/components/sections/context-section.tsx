@@ -1,4 +1,5 @@
 import { useTranslations } from 'next-intl';
+import { ShowMore } from '@/shared/components/show-more';
 import type { ReactNode } from 'react';
 import type { ChapterSectionProps } from '@/core/interfaces/chapter-section-props.interface';
 import { SectionLabel } from '@/features/journey/components/sections/section-label';
@@ -16,9 +17,11 @@ export function ContextSection({ chapter }: ChapterSectionProps): ReactNode {
       <p className="font-display text-ink text-2xl leading-snug text-balance md:text-3xl">
         {chapter.context}
       </p>
-      <p className="text-ink-soft mt-5 text-justify text-lg leading-relaxed hyphens-auto">
-        {chapter.story}
-      </p>
+      <ShowMore collapsedClass="max-h-28">
+        <p className="text-ink-soft mt-5 text-justify text-lg leading-relaxed hyphens-auto">
+          {chapter.story}
+        </p>
+      </ShowMore>
     </div>
   );
 }

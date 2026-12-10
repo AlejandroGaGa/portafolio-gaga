@@ -123,3 +123,64 @@
     break-inside: avoid;
   }
 }
+
+/* Ritmo homogéneo del sitio: mismo ancho, márgenes y jerarquía en todas las secciones. */
+@utility section-shell {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 72rem;
+  padding-inline: 1.5rem;
+  padding-block: 6rem;
+
+  @media (width >= 40rem) {
+    padding-inline: 2rem;
+  }
+
+  @media (width >= 48rem) {
+    padding-inline: 3rem;
+    padding-block: 8rem;
+  }
+}
+
+@utility eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
+
+  &::before {
+    content: '';
+    width: 1.5rem;
+    height: 1px;
+    background: var(--color-beige-deep);
+  }
+}
+
+@utility section-title {
+  margin-top: 1rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 6vw, 3.75rem);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+@utility section-lead {
+  margin-top: 1.25rem;
+  max-width: 36rem;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--color-ink-soft);
+}
+
+/* Foco visible coherente con la identidad (en lugar del color por defecto del navegador). */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+}

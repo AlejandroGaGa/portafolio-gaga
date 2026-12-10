@@ -6,6 +6,8 @@ import { useEffect, useEffectEvent, useRef, type RefObject } from 'react';
 const COOLDOWN_MS = 900;
 /** Desplazamiento acumulado (rueda o gesto) necesario para cambiar de capítulo. */
 const SWIPE_THRESHOLD = 140;
+/** Distancia (px) sobre el aviso del siguiente capítulo al regresar desde él. */
+const END_MARGIN = 48;
 
 /**
  * Opciones de {@link useDetailScrollNavigation}.
@@ -17,6 +19,11 @@ export interface DetailScrollNavigationOptions {
   readonly onNext: (() => void) | undefined;
   /** Abre el capítulo anterior; `undefined` en el primero. */
   readonly onPrevious: (() => void) | undefined;
+  /**
+   * Al volver al capítulo anterior, empieza al final de su lectura (justo antes del aviso
+   * del siguiente), como si se regresara por el mismo camino.
+   */
+  readonly startAtEnd?: boolean;
 }
 
 /**
@@ -41,6 +48,7 @@ export function useDetailScrollNavigation({
   key,
   onNext,
   onPrevious,
+  startAtEnd = false,
 }: DetailScrollNavigationOptions): DetailScrollNavigationRefs {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const sentinelRef = useRef<HTMLDivElement | null>(null);
@@ -57,6 +65,13 @@ export function useDetailScrollNavigation({
     const container = containerRef.current;
     const sentinel = sentinelRef.current;
     if (!container) return undefined;
+    if (startAtEnd && sentinel) {
+      const sentinelTop =
+        sentinel.getBoundingClientRect().top -
+        container.getBoundingClientRect().top +
+        container.scrollTop;
+      container.scrollTop = Math.max(0, sentinelTop - container.clientHeight - END_MARGIN);
+    }
 
     const observer = new IntersectionObserver(
       ([entry]) => {

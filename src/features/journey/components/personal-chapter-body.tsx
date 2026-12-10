@@ -1,7 +1,7 @@
 import { useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
 import type { About } from '@/core/interfaces/about.interface';
-import { HobbyBlock } from '@/features/journey/components/hobby-block';
+import { HobbyExplorer } from '@/features/journey/components/hobby-explorer';
 import { SectionLabel } from '@/features/journey/components/sections/section-label';
 
 /**
@@ -14,24 +14,16 @@ export function PersonalChapterBody({ about }: { readonly about: About }): React
     <div className="flex flex-col gap-14">
       <div>
         <SectionLabel>{t('hobbiesTitle')}</SectionLabel>
-        <ul className="flex flex-col gap-12">
-          {about.hobbies.map((hobby) => (
-            <li key={hobby.id}>
-              <HobbyBlock hobby={hobby} />
-            </li>
-          ))}
-        </ul>
+        <HobbyExplorer hobbies={about.hobbies} />
       </div>
 
       <div>
         <SectionLabel>{t('valuesTitle')}</SectionLabel>
-        <dl className="divide-ink/10 divide-y">
+        <dl className="grid gap-x-10 gap-y-6 sm:grid-cols-2">
           {about.values.map((value) => (
-            <div key={value.title} className="py-4 first:pt-1">
+            <div key={value.title} className="border-ink/15 border-t pt-4">
               <dt className="text-ink font-medium">{value.title}</dt>
-              <dd className="text-ink-soft mt-1 text-justify leading-relaxed hyphens-auto">
-                {value.description}
-              </dd>
+              <dd className="text-ink-soft mt-1.5 leading-relaxed">{value.description}</dd>
             </div>
           ))}
         </dl>

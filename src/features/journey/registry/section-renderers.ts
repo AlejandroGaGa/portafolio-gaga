@@ -26,11 +26,13 @@ export const SECTION_RENDERERS: Readonly<
 };
 
 /** Orden de pintado de las secciones, derivado del enum. */
-export const SECTION_ORDER: readonly ChapterSectionType[] = Object.values(ChapterSectionType);
+/** Orden de lectura del detalle (el alcance no se muestra: lo cuentan los logros). */
+export const SECTION_ORDER: readonly ChapterSectionType[] = Object.values(
+  ChapterSectionType,
+).filter((type) => type !== ChapterSectionType.SCOPE);
 
 /** Secciones que se leen primero: en el detalle van junto a la portada del capítulo. */
 export const LEAD_SECTIONS: ReadonlySet<ChapterSectionType> = new Set([
-  ChapterSectionType.SCOPE,
   ChapterSectionType.ACHIEVEMENTS,
   ChapterSectionType.STACK,
 ]);

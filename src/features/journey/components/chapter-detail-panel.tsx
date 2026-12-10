@@ -17,6 +17,7 @@ import {
   SECTION_ORDER,
   SECTION_RENDERERS,
 } from '@/features/journey/registry/section-renderers';
+import { Reveal } from '@/shared/components/reveal';
 import { useChapterLabel } from '@/features/journey/hooks/use-chapter-label.hook';
 import { chapterPeriodText } from '@/shared/utils/format-period';
 
@@ -56,26 +57,28 @@ export function ChapterDetailPanel(props: ChapterDetailPanelProps): ReactNode {
   if (!chapter) return null;
   const renderSection = (type: (typeof SECTION_ORDER)[number]): ReactNode => {
     const Section = SECTION_RENDERERS[type];
-    return <Section key={type} chapter={chapter} />;
+    return (
+      <Reveal key={type}>
+        <Section chapter={chapter} />
+      </Reveal>
+    );
   };
 
   return (
     <>
       <DetailPreviousLink chapter={chapters[index - 1]} onOpen={onOpen} />
 
-      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 px-5 pt-4 pb-14 sm:px-8 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:gap-12 md:px-[6vw] md:pb-20">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-6 pt-4 pb-14 sm:px-8 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:gap-12 md:px-[6vw] md:pb-20">
         <motion.div {...FADE_IN} className="flex flex-col gap-7">
           <div>
-            <p className="text-ink-soft text-xs font-semibold tracking-[0.2em] uppercase">
-              {chapterLabel(index)}
-            </p>
+            <p className="eyebrow">{chapterLabel(index)}</p>
             <h2
               id="chapter-detail-title"
-              className="font-display mt-3 text-3xl leading-tight tracking-tight sm:text-4xl xl:text-5xl"
+              className="font-display mt-4 text-[2.75rem] leading-[1.02] tracking-tight sm:text-5xl xl:text-6xl"
             >
               {chapter.company}
             </h2>
-            <p className="text-ink mt-2 text-lg">
+            <p className="text-ink-soft mt-3 text-base md:text-lg">
               {chapter.role}
               <span className="text-ink-soft tabular-nums">
                 {' · '}
@@ -99,7 +102,7 @@ export function ChapterDetailPanel(props: ChapterDetailPanelProps): ReactNode {
         </div>
       </div>
 
-      <motion.div {...FADE_IN} className="mx-auto flex max-w-4xl flex-col gap-14 px-5 pb-8 sm:px-8">
+      <motion.div {...FADE_IN} className="mx-auto flex max-w-4xl flex-col gap-16 px-6 pb-8 sm:px-8">
         {chapter.personal ? (
           <PersonalChapterBody about={chapter.personal} />
         ) : (
