@@ -57,10 +57,6 @@ export const BUILT_WITH: Localized<BuiltWith> = {
         name: 'ESLint + Prettier + Husky',
         note: 'Si el código no pasa el lint, no hay commit. Así de simple.',
       },
-      {
-        name: 'Claude (IA)',
-        note: 'Mi copiloto para construirlo: yo decidí qué y cómo; la IA tecleó rápido.',
-      },
     ],
     signoff: 'Hecho en Puebla, con café y Bad Bunny de fondo 🎧',
   },
