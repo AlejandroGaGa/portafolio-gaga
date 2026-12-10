@@ -22,6 +22,7 @@ import { localePrefix } from '@/i18n/locale';
 import { AmbientBackground } from '@/shared/components/ambient-background';
 import { Milo } from '@/features/milo/components/milo';
 import { ChallengeDialog } from '@/features/journey/components/challenge-dialog';
+import { BuiltWithSection } from '@/features/journey/components/built-with-section';
 import { RecommendationsSection } from '@/features/recommend/recommendations-section';
 import { HandednessPrompt } from '@/shared/handedness/handedness-prompt';
 import { MiloMusic } from '@/features/milo/components/milo-music';
@@ -114,6 +115,7 @@ export function JourneyShell({ profile, chapters, initialSlug }: JourneyShellPro
             <RecommendationsSection />
             <TrainingSection />
             <ContactSection profile={profile} />
+            <BuiltWithSection />
           </main>
         </div>
 
