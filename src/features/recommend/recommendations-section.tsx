@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl';
 import { useEffect, useState, type ReactNode } from 'react';
 import type { Recommendation } from '@/content/recommendations';
 import { cn } from '@/shared/utils/cn';
+import { useAutoScroll } from '@/features/recommend/use-auto-scroll';
 import { Reveal } from '@/shared/components/reveal';
 
 const RELATION_EN: Readonly<Record<string, string>> = {
@@ -64,6 +65,7 @@ export function RecommendationsSection(): ReactNode {
   const t = useTranslations('recommendations');
   const [items, setItems] = useState<readonly Recommendation[]>([]);
   const [showAll, setShowAll] = useState(false);
+  const trackRef = useAutoScroll<HTMLDivElement>();
   useEffect(() => {
     const controller = new AbortController();
     fetch('/api/recommend', { signal: controller.signal })
@@ -107,11 +109,13 @@ export function RecommendationsSection(): ReactNode {
           ))}
         </ul>
       ) : (
-        <div className="recs-viewport -mx-6 mt-12 overflow-hidden py-2 sm:-mx-8 md:mx-0">
-          <ul
-            className="recs-track flex w-max gap-4"
-            style={{ ['--recs-duration' as string]: `${String(Math.max(30, items.length * 14))}s` }}
-          >
+        <div
+          ref={trackRef}
+          data-scroll-x=""
+          data-lenis-prevent=""
+          className="recs-viewport -mx-6 mt-12 cursor-grab [scrollbar-width:none] overflow-x-auto overscroll-x-contain py-2 select-none sm:-mx-8 md:mx-0 [&::-webkit-scrollbar]:hidden"
+        >
+          <ul className="flex w-max gap-4 pr-4">
             {[...items, ...items].map((rec, index) => (
               <RecCard
                 key={`${String(index)}-${rec.name}`}
