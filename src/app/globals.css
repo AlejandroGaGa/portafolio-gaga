@@ -335,3 +335,29 @@
     animation: none;
   }
 }
+
+/* Carrusel automático de recomendaciones: se pausa con el cursor o al tocar. */
+@keyframes recs-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.recs-track {
+  animation: recs-marquee var(--recs-duration, 60s) linear infinite;
+}
+.recs-viewport:hover .recs-track,
+.recs-viewport:active .recs-track,
+.recs-viewport:focus-within .recs-track {
+  animation-play-state: paused;
+}
+.recs-viewport {
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .recs-track {
+    animation: none;
+  }
+  .recs-viewport {
+    overflow-x: auto;
+  }
+}

@@ -3,6 +3,7 @@
 import { useTranslations } from 'next-intl';
 import { useEffect, useState, type ReactNode } from 'react';
 import type { Recommendation } from '@/content/recommendations';
+import { cn } from '@/shared/utils/cn';
 import { Reveal } from '@/shared/components/reveal';
 
 const RELATION_EN: Readonly<Record<string, string>> = {
@@ -13,6 +14,48 @@ const RELATION_EN: Readonly<Record<string, string>> = {
   'Cliente o colaborador externo': 'Client or external collaborator',
 };
 
+interface RecCardProps {
+  readonly rec: Recommendation;
+  readonly relation: string | undefined;
+  readonly label: string;
+  readonly isCopy?: boolean;
+  readonly full?: boolean;
+}
+
+function RecCard({ rec, relation, label, isCopy = false, full = false }: RecCardProps): ReactNode {
+  return (
+    <li
+      aria-hidden={isCopy || undefined}
+      className={cn(
+        'glass-strong border-surface/70 flex flex-col gap-3 rounded-3xl border p-6 shadow-sm',
+        full ? 'w-full' : 'w-[80vw] max-w-[380px] shrink-0 sm:w-[380px]',
+      )}
+    >
+      <div>
+        {rec.linkedin ? (
+          <a
+            href={rec.linkedin.startsWith('http') ? rec.linkedin : `https://${rec.linkedin}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            tabIndex={isCopy ? -1 : undefined}
+            className="text-ink font-semibold underline-offset-4 hover:underline"
+          >
+            {rec.name}
+          </a>
+        ) : (
+          <span className="text-ink font-semibold">{rec.name}</span>
+        )}
+        {rec.role && <span className="text-ink block text-sm font-semibold">{rec.role}</span>}
+        {relation && <span className="text-ink-soft block text-xs">{relation}</span>}
+      </div>
+      <p className="text-sm font-medium text-[#b8955a]">★ {label}</p>
+      <p className={cn('text-ink-soft text-sm leading-relaxed', !full && 'line-clamp-6')}>
+        “{rec.text}”
+      </p>
+    </li>
+  );
+}
+
 /**
  * "Lo que dice mi equipo": recomendaciones reales, con promedio de calificación.
  * No se muestra si todavía no hay ninguna.
@@ -20,6 +63,7 @@ const RELATION_EN: Readonly<Record<string, string>> = {
 export function RecommendationsSection(): ReactNode {
   const t = useTranslations('recommendations');
   const [items, setItems] = useState<readonly Recommendation[]>([]);
+  const [showAll, setShowAll] = useState(false);
   useEffect(() => {
     const controller = new AbortController();
     fetch('/api/recommend', { signal: controller.signal })
@@ -35,6 +79,12 @@ export function RecommendationsSection(): ReactNode {
     };
   }, []);
   if (items.length === 0) return null;
+  const cardProps = (rec: Recommendation): Omit<RecCardProps, 'isCopy' | 'full'> => {
+    const relation =
+      rec.relation && isEnglish ? (RELATION_EN[rec.relation] ?? rec.relation) : rec.relation;
+    const stars = Math.max(1, Math.min(5, Math.round(rec.rating)));
+    return { rec, relation, label: t('stars', { count: stars }) };
+  };
   const isEnglish = t('locale') === 'en';
   const average = items.reduce((sum, rec) => sum + rec.rating, 0) / items.length;
 
@@ -50,46 +100,40 @@ export function RecommendationsSection(): ReactNode {
           {t('count', { count: items.length })}
         </p>
       </Reveal>
-      <ul
-        data-scroll-x=""
-        className="-mx-6 mt-12 flex snap-x snap-mandatory [scrollbar-width:none] gap-3 overflow-x-auto px-6 pb-3 sm:-mx-8 sm:px-8 md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:px-0 [&::-webkit-scrollbar]:hidden"
-      >
-        {items.map((rec) => {
-          const stars = Math.max(1, Math.min(5, Math.round(rec.rating)));
-          const relation =
-            rec.relation && isEnglish ? (RELATION_EN[rec.relation] ?? rec.relation) : rec.relation;
-          const meta = [rec.role, relation].filter(Boolean).join(' · ');
-          return (
-            <li
-              key={`${rec.name}-${rec.text.slice(0, 20)}`}
-              className="glass-strong border-surface/70 flex w-[82vw] max-w-sm shrink-0 snap-center flex-col gap-3 rounded-3xl border p-6 shadow-sm md:w-auto md:max-w-none"
-            >
-              <span className="tracking-[0.15em] text-[#b8955a]" aria-label={`${String(stars)}/5`}>
-                {'★'.repeat(stars)}
-                <span className="text-ink/15">{'★'.repeat(5 - stars)}</span>
-              </span>
-              <p className="text-ink leading-relaxed">“{rec.text}”</p>
-              <div className="mt-auto pt-2">
-                {rec.linkedin ? (
-                  <a
-                    href={
-                      rec.linkedin.startsWith('http') ? rec.linkedin : `https://${rec.linkedin}`
-                    }
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-ink font-medium underline-offset-4 hover:underline"
-                  >
-                    {rec.name}
-                  </a>
-                ) : (
-                  <span className="text-ink font-medium">{rec.name}</span>
-                )}
-                {meta && <span className="text-ink-soft block text-sm">{meta}</span>}
-              </div>
-            </li>
-          );
-        })}
-      </ul>
+      {showAll ? (
+        <ul className="mt-12 grid gap-4 md:grid-cols-2">
+          {items.map((rec, index) => (
+            <RecCard key={`${String(index)}-${rec.name}`} full {...cardProps(rec)} />
+          ))}
+        </ul>
+      ) : (
+        <div className="recs-viewport -mx-6 mt-12 overflow-hidden py-2 sm:-mx-8 md:mx-0">
+          <ul
+            className="recs-track flex w-max gap-4"
+            style={{ ['--recs-duration' as string]: `${String(Math.max(30, items.length * 14))}s` }}
+          >
+            {[...items, ...items].map((rec, index) => (
+              <RecCard
+                key={`${String(index)}-${rec.name}`}
+                isCopy={index >= items.length}
+                {...cardProps(rec)}
+              />
+            ))}
+          </ul>
+        </div>
+      )}
+      <div className="mt-8 flex justify-center">
+        <button
+          type="button"
+          aria-expanded={showAll}
+          onClick={() => {
+            setShowAll((value) => !value);
+          }}
+          className="border-ink/15 text-ink hover:border-ink/40 rounded-full border px-6 py-2.5 text-sm font-medium"
+        >
+          {showAll ? t('showLess') : t('showAll', { count: items.length })}
+        </button>
+      </div>
     </section>
   );
 }

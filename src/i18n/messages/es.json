@@ -44,7 +44,8 @@
     "subtitleShort": "Desarrollador fullstack y líder técnico: programo y dirijo un equipo de 13 personas.",
     "years": "{count} años de experiencia",
     "lookingFor": "Busco: Tech Lead · Cloud/DevOps · Fullstack senior",
-    "mode": "Presencial o reubicación"
+    "mode": "Presencial o reubicación",
+    "reviews": "Ver las reseñas de Alejandro"
   },
   "timeline": {
     "title": "El recorrido",
@@ -240,6 +241,9 @@
     "locale": "es",
     "eyebrow": "Recomendaciones",
     "title": "Lo que dice mi equipo",
-    "count": "{count, plural, one {# opinión} other {# opiniones}}"
+    "count": "{count, plural, one {# opinión} other {# opiniones}}",
+    "stars": "{count} de 5 estrellas",
+    "showAll": "Ver todas ({count})",
+    "showLess": "Ver menos"
   }
 }

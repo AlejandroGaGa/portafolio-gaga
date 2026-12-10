@@ -43,7 +43,8 @@
     "subtitleShort": "Fullstack developer and tech lead: I code and run a team of 13.",
     "years": "{count} years of experience",
     "lookingFor": "Looking for: Tech Lead · Cloud/DevOps · Senior fullstack",
-    "mode": "On-site or relocation"
+    "mode": "On-site or relocation",
+    "reviews": "See Alejandro's reviews"
   },
   "timeline": {
     "title": "The journey",
@@ -239,6 +240,9 @@
     "locale": "en",
     "eyebrow": "Recommendations",
     "title": "What my team says",
-    "count": "{count, plural, one {# review} other {# reviews}}"
+    "count": "{count, plural, one {# review} other {# reviews}}",
+    "stars": "{count} out of 5 stars",
+    "showAll": "See all ({count})",
+    "showLess": "Show less"
   }
 }

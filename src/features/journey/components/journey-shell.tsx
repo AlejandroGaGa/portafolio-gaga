@@ -88,6 +88,9 @@ export function JourneyShell({ profile, chapters, initialSlug }: JourneyShellPro
               onStart={() => {
                 scrollTo(isDesktopViewport() ? 'chapters' : 'timeline');
               }}
+              onReviews={() => {
+                scrollTo('recomendaciones');
+              }}
             />
             <ChapterGallery
               chapters={chapters}
