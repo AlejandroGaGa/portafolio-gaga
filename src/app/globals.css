@@ -227,6 +227,42 @@
   }
 }
 
+/* Carátulas: desvanece los bordes del logo para que no se vea el corte de la imagen. */
+.cover-fade {
+  mask-image: radial-gradient(closest-side, #000 55%, transparent 100%);
+}
+
+/* Botón de la zona de chismosos: tiembla un poquito cada pocos segundos. */
+@keyframes chisme-wiggle {
+  0%,
+  86%,
+  100% {
+    transform: rotate(0);
+  }
+
+  89% {
+    transform: rotate(-2deg);
+  }
+
+  92% {
+    transform: rotate(2deg);
+  }
+
+  95% {
+    transform: rotate(-2deg);
+  }
+}
+
+.chisme-wiggle {
+  animation: chisme-wiggle 4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chisme-wiggle {
+    animation: none;
+  }
+}
+
 /* Área táctil mínima (28 px) para controles visualmente pequeños, como los puntos. */
 .tap-area {
   position: relative;

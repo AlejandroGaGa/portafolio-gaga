@@ -13,7 +13,6 @@ export interface BuiltWith {
   readonly teaser: string;
   readonly open: string;
   readonly close: string;
-  readonly stamp: string;
   readonly items: readonly BuiltWithItem[];
   readonly signoff: string;
 }
@@ -25,7 +24,6 @@ export const BUILT_WITH: Localized<BuiltWith> = {
     teaser: 'Si llegaste hasta aquí, te ganaste el chisme completo.',
     open: 'Abrir el expediente 👀',
     close: 'Cerrar el expediente',
-    stamp: 'Confidencial (pero no tanto)',
     items: [
       {
         name: 'Next.js 16',
@@ -66,7 +64,6 @@ export const BUILT_WITH: Localized<BuiltWith> = {
     teaser: 'If you made it this far, you earned the full gossip.',
     open: 'Open the file 👀',
     close: 'Close the file',
-    stamp: 'Confidential (sort of)',
     items: [
       {
         name: 'Next.js 16',
@@ -97,10 +94,6 @@ export const BUILT_WITH: Localized<BuiltWith> = {
       {
         name: 'ESLint + Prettier + Husky',
         note: "If the code doesn't pass lint, there's no commit. Simple as that.",
-      },
-      {
-        name: 'Claude (AI)',
-        note: 'My copilot for building it: I decided what and how; the AI just typed fast.',
       },
     ],
     signoff: 'Made in Puebla, with coffee and Bad Bunny in the background 🎧',

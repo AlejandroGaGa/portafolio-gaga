@@ -19,6 +19,8 @@ interface ChapterObjectProps {
    * Se desactiva al navegar entre capítulos dentro del detalle.
    */
   readonly shared?: boolean;
+  /** Modo carátula: logo más chico y arriba, para dejar espacio al texto del pie. */
+  readonly asCover?: boolean;
 }
 
 /**
@@ -40,28 +42,44 @@ export function ChapterObject({
   isActive,
   className,
   shared = true,
+  asCover = false,
 }: ChapterObjectProps): ReactNode {
   return (
     <motion.div
       {...(shared ? { layoutId: chapterObjectLayoutId(chapter.slug) } : {})}
       transition={{ type: 'spring', stiffness: 260, damping: 32 }}
       className={cn(
-        '@container relative grid aspect-square place-items-center overflow-hidden rounded-[22%] shadow-[0_40px_80px_-30px_rgb(29_26_22/0.45)] transition-[filter] duration-700',
+        '@container relative grid aspect-square place-items-center overflow-hidden transition-[filter] duration-700',
+        asCover
+          ? 'rounded-none [mask-image:linear-gradient(to_bottom,#000_65%,transparent)]'
+          : 'rounded-[22%] shadow-[0_40px_80px_-30px_rgb(29_26_22/0.45)]',
         isActive ? 'grayscale-0' : 'grayscale',
         className,
       )}
       style={{
+        ...(asCover ? { borderRadius: 0 } : {}),
         backgroundColor: chapter.brand.color,
         backgroundImage:
           'radial-gradient(120% 90% at 20% 0%, rgb(255 255 255 / 0.35), transparent 55%), linear-gradient(160deg, transparent 40%, rgb(0 0 0 / 0.18))',
       }}
       aria-hidden="true"
     >
-      {chapter.brand.effect === 'ai' ? (
-        <AiAura />
-      ) : (
-        <CompanyLogo brand={chapter.brand} sizes="(min-width: 1024px) 45vw, 50vw" />
-      )}
+      {chapter.brand.effect === 'ai' && <AiAura />}
+      {chapter.brand.effect !== 'ai' &&
+        (asCover ? (
+          <>
+            {/* Copia difuminada al fondo: rellena la carátula con los colores del logo. */}
+            <span aria-hidden="true" className="absolute inset-0 scale-150 opacity-80 blur-2xl">
+              <CompanyLogo brand={chapter.brand} sizes="64px" />
+            </span>
+            {/* Logo con bordes desvanecidos para que no se note el corte de la imagen. */}
+            <span className="cover-fade absolute inset-0">
+              <CompanyLogo brand={chapter.brand} sizes="(min-width: 1024px) 22vw, 70vw" />
+            </span>
+          </>
+        ) : (
+          <CompanyLogo brand={chapter.brand} sizes="(min-width: 1024px) 45vw, 50vw" />
+        ))}
       <span className="ring-surface/30 pointer-events-none absolute inset-0 rounded-[inherit] ring-1 ring-inset" />
     </motion.div>
   );

@@ -4,10 +4,9 @@ import { AnimatePresence, motion } from 'motion/react';
 import { useLocale, useTranslations } from 'next-intl';
 import { useRef, useState, type ReactNode } from 'react';
 import type { Chapter } from '@/core/interfaces/chapter.interface';
-import { ChallengeButton } from '@/features/journey/components/challenge-button';
+import { ChapterCoverInfo } from '@/features/journey/components/chapter-cover-info';
+import { useMediaQuery } from '@/shared/hooks/use-media-query.hook';
 import { ChapterObject } from '@/features/journey/components/chapter-object';
-import { ChapterTag } from '@/features/journey/components/chapter-tag';
-import { ClientBadge } from '@/features/journey/components/client-badge';
 import { chapterPeriodText } from '@/shared/utils/format-period';
 import { cn } from '@/shared/utils/cn';
 
@@ -35,6 +34,8 @@ export function MobileChapterCarousel({
   onOpen,
 }: MobileChapterCarouselProps): ReactNode {
   const t = useTranslations();
+  // Solo la vista visible comparte la animación con el detalle: dos layoutId iguales se ocultan.
+  const isMobile = !useMediaQuery('(min-width: 64rem)');
   const locale = useLocale();
   const trackRef = useRef<HTMLOListElement>(null);
   const [current, setCurrent] = useState(0);
@@ -107,7 +108,13 @@ export function MobileChapterCarousel({
         {chapters.map((item, index) => {
           const isActive = index === current;
           return (
-            <li key={item.slug} className="w-[68vw] max-w-xs shrink-0 snap-center">
+            <li
+              key={item.slug}
+              className={cn(
+                'relative w-[68vw] max-w-xs shrink-0 snap-center transition duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]',
+                isActive ? 'scale-100 opacity-100' : 'scale-[0.82] opacity-50',
+              )}
+            >
               <button
                 type="button"
                 onClick={() => {
@@ -119,30 +126,19 @@ export function MobileChapterCarousel({
                   company: item.company,
                   role: item.role,
                 })}
-                className={cn(
-                  'flex w-full flex-col items-center gap-4 transition duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]',
-                  isActive ? 'scale-100 opacity-100' : 'scale-[0.82] opacity-50',
-                )}
+                className="flex aspect-[4/5] w-full flex-col justify-start overflow-hidden rounded-[2rem] bg-[#141210] shadow-[0_30px_60px_-30px_rgb(29_26_22/0.45)]"
               >
-                <div className="aspect-square w-full">
-                  {index !== openIndex && (
-                    <ChapterObject chapter={item} isActive={isActive} className="w-full" />
-                  )}
-                </div>
-                <span className="text-ink text-center text-sm font-medium">{item.role}</span>
-                {item.client && <ClientBadge client={item.client} />}
-                <ChapterTag tag={item.tag} />
+                {index !== openIndex && (
+                  <ChapterObject
+                    asCover
+                    shared={isMobile}
+                    chapter={item}
+                    isActive={isActive}
+                    className="w-full"
+                  />
+                )}
               </button>
-              {item.challenge && (
-                <div
-                  className={cn(
-                    'mt-3 flex justify-center transition duration-500',
-                    index === current ? 'opacity-100' : 'pointer-events-none opacity-0',
-                  )}
-                >
-                  <ChallengeButton slug={item.slug} />
-                </div>
-              )}
+              {index !== openIndex && <ChapterCoverInfo chapter={item} showChallenge={isActive} />}
             </li>
           );
         })}

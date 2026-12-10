@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { useLocale } from 'next-intl';
 import { useId, useState, type ReactNode } from 'react';
 import { BUILT_WITH } from '@/content/built-with';
+import { cn } from '@/shared/utils/cn';
 import { Locale } from '@/core/enums/locale.enum';
 
 /**
@@ -26,20 +27,20 @@ export function BuiltWithSection(): ReactNode {
           {copy.title}
         </h2>
         <p className="text-ink-soft mt-2">{copy.teaser}</p>
-        <motion.button
+        <button
           type="button"
           aria-expanded={isOpen}
           aria-controls={panelId}
           onClick={() => {
             setIsOpen((value) => !value);
           }}
-          whileTap={{ scale: 0.96 }}
-          animate={isOpen ? { rotate: 0 } : { rotate: [0, -2, 2, -2, 0] }}
-          transition={isOpen ? {} : { duration: 0.6, repeat: Infinity, repeatDelay: 3.5 }}
-          className="mt-6 inline-flex min-h-12 items-center justify-center rounded-full border-2 border-[#141210] bg-[#e6d7bf] px-6 font-medium text-[#141210] transition-colors hover:bg-[#d9c4a2]"
+          className={cn(
+            'mt-6 inline-flex min-h-12 items-center justify-center rounded-full border-2 border-[#141210] bg-[#e6d7bf] px-6 font-medium text-[#141210] transition-[background-color,transform] hover:bg-[#d9c4a2] active:scale-95',
+            !isOpen && 'chisme-wiggle',
+          )}
         >
           {isOpen ? copy.close : copy.open}
-        </motion.button>
+        </button>
 
         <AnimatePresence initial={false}>
           {isOpen && (
@@ -53,14 +54,6 @@ export function BuiltWithSection(): ReactNode {
               className="overflow-hidden"
             >
               <div className="relative mt-8 rounded-2xl bg-[#141210] p-6 text-left text-[#f4efe6] sm:p-8">
-                <motion.span
-                  initial={{ scale: 2.2, opacity: 0, rotate: -18 }}
-                  animate={{ scale: 1, opacity: 1, rotate: -8 }}
-                  transition={{ delay: 0.25, type: 'spring', stiffness: 260, damping: 14 }}
-                  className="absolute -top-3 right-4 rounded-md border-2 border-[#e05a47] bg-[#141210] px-2 py-0.5 text-[11px] font-semibold tracking-widest text-[#e05a47] uppercase"
-                >
-                  {copy.stamp}
-                </motion.span>
                 <ul className="grid gap-4 font-mono text-sm sm:grid-cols-2">
                   {copy.items.map((item, index) => (
                     <motion.li

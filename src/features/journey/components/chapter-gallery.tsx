@@ -4,12 +4,9 @@ import { useLocale, useTranslations } from 'next-intl';
 import { AnimatePresence, motion, type MotionValue } from 'motion/react';
 import type { ReactNode, RefObject } from 'react';
 import type { Chapter } from '@/core/interfaces/chapter.interface';
-import { ChapterTag } from '@/features/journey/components/chapter-tag';
-import { ClientBadge } from '@/features/journey/components/client-badge';
-import { ChallengeButton } from '@/features/journey/components/challenge-button';
+import { ChapterCoverInfo } from '@/features/journey/components/chapter-cover-info';
+import { useMediaQuery } from '@/shared/hooks/use-media-query.hook';
 import { ChapterObject } from '@/features/journey/components/chapter-object';
-import { LEADERSHIP_STAGES } from '@/features/journey/registry/career-stages';
-import { cn } from '@/shared/utils/cn';
 import { chapterNumbering } from '@/shared/utils/chapter-numbering';
 import { formatPeriod } from '@/shared/utils/format-period';
 
@@ -38,6 +35,8 @@ interface ChapterGalleryProps {
  */
 export function ChapterGallery(props: ChapterGalleryProps): ReactNode {
   const t = useTranslations();
+  // Solo la vista visible comparte la animación con el detalle: dos layoutId iguales se ocultan.
+  const isDesktop = useMediaQuery('(min-width: 64rem)');
   const locale = useLocale();
   const { chapters, sectionRef, trackRef, x, travel, activeIndex, openIndex, onOpen } = props;
   const current = chapters[Math.max(0, activeIndex)];
@@ -78,51 +77,39 @@ export function ChapterGallery(props: ChapterGalleryProps): ReactNode {
           style={{ x }}
           className="flex flex-1 items-center gap-[12vw] pl-[8vw] will-change-transform"
         >
-          {chapters.map((chapter, index) => {
-            const isLeadership = LEADERSHIP_STAGES.has(chapter.stage);
-            return (
-              <li key={chapter.slug} className="shrink-0">
-                <button
-                  type="button"
-                  onClick={() => {
-                    onOpen(chapter.slug);
-                  }}
-                  onFocus={() => {
-                    props.onFocusIndex(index);
-                  }}
-                  aria-label={t('gallery.open', {
-                    index: chapterNumbering(chapters, index).number,
-                    company: chapter.company,
-                    role: chapter.role,
-                  })}
-                  className={cn(
-                    'group flex cursor-pointer flex-col items-center gap-6 rounded-[2rem] outline-offset-8 transition-transform duration-500 hover:-translate-y-2',
-                    isLeadership ? 'w-[clamp(18rem,26vw,26rem)]' : 'w-[clamp(13rem,18vw,19rem)]',
-                  )}
-                >
-                  <div className="aspect-square w-full">
-                    {index !== openIndex && (
-                      <ChapterObject
-                        chapter={chapter}
-                        isActive={index === activeIndex}
-                        className="w-full group-hover:grayscale-0"
-                      />
-                    )}
-                  </div>
-                  <span className="text-ink-soft group-hover:text-ink text-sm transition-colors">
-                    {chapter.role}
-                  </span>
-                  {chapter.client && <ClientBadge client={chapter.client} />}
-                  <ChapterTag tag={chapter.tag} />
-                </button>
-                {chapter.challenge && (
-                  <div className="mt-4 flex justify-center">
-                    <ChallengeButton slug={chapter.slug} />
-                  </div>
+          {chapters.map((chapter, index) => (
+            <li
+              key={chapter.slug}
+              className="group relative w-[clamp(13rem,19vw,20rem)] shrink-0 transition-transform duration-500 hover:-translate-y-2"
+            >
+              <button
+                type="button"
+                onClick={() => {
+                  onOpen(chapter.slug);
+                }}
+                onFocus={() => {
+                  props.onFocusIndex(index);
+                }}
+                aria-label={t('gallery.open', {
+                  index: chapterNumbering(chapters, index).number,
+                  company: chapter.company,
+                  role: chapter.role,
+                })}
+                className="flex aspect-[4/5] w-full cursor-pointer flex-col justify-start overflow-hidden rounded-[2rem] bg-[#141210] shadow-[0_40px_80px_-30px_rgb(29_26_22/0.45)] outline-offset-8"
+              >
+                {index !== openIndex && (
+                  <ChapterObject
+                    asCover
+                    shared={isDesktop}
+                    chapter={chapter}
+                    isActive={index === activeIndex}
+                    className="w-full group-hover:grayscale-0"
+                  />
                 )}
-              </li>
-            );
-          })}
+              </button>
+              {index !== openIndex && <ChapterCoverInfo chapter={chapter} />}
+            </li>
+          ))}
           {/* Espaciador final: el padding de una pista flex no cuenta en scrollWidth. */}
           <li aria-hidden="true" className="w-[16vw] shrink-0" />
         </motion.ol>

@@ -11,9 +11,12 @@ import { cn } from '@/shared/utils/cn';
 export function ChallengeButton({
   slug,
   className,
+  onDark = false,
 }: {
   readonly slug: string;
   readonly className?: string;
+  /** Versión clara para ponerse sobre fondos oscuros (carátulas). */
+  readonly onDark?: boolean;
 }): ReactNode {
   const t = useTranslations('challenge');
   return (
@@ -23,7 +26,10 @@ export function ChallengeButton({
         challengeActions.open(slug);
       }}
       className={cn(
-        'border-ink/20 hover:border-ink hover:bg-ink hover:text-cream text-ink group inline-flex min-h-10 items-center gap-2 rounded-full border px-4 text-sm font-medium transition',
+        'group inline-flex items-center gap-2 rounded-full border font-medium transition',
+        onDark
+          ? 'min-h-9 border-white/45 px-3 text-xs text-white hover:border-white hover:bg-white hover:text-[#141210]'
+          : 'border-ink/20 hover:border-ink hover:bg-ink hover:text-cream text-ink min-h-10 px-4 text-sm',
         className,
       )}
     >
