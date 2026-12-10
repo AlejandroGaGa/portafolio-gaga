@@ -127,9 +127,13 @@ export function DetailPager({ chapters, index, onOpen }: DetailPagerProps): Reac
   return (
     <nav
       aria-label={t('header.chapters')}
-      className="lefty:justify-end fixed inset-x-0 bottom-[max(1.25rem,env(safe-area-inset-bottom))] z-10 flex justify-start px-4 lg:justify-center"
+      className="lefty:justify-end lefty:pr-4 lefty:pl-[5.5rem] fixed inset-x-0 bottom-[max(1.25rem,env(safe-area-inset-bottom))] z-10 flex justify-start pr-[5.5rem] pl-4 lg:justify-center lg:px-4"
     >
-      <ol className="bg-surface/85 flex items-center gap-1 rounded-full px-2 py-1 shadow-md">
+      <span
+        aria-hidden="true"
+        className="from-cream via-cream/90 pointer-events-none absolute inset-x-0 -bottom-[max(1.25rem,env(safe-area-inset-bottom))] -z-10 h-48 bg-linear-to-t to-transparent lg:hidden"
+      />
+      <ol className="bg-surface/95 flex h-14 max-w-full items-center gap-0.5 rounded-full px-2 shadow-md backdrop-blur-md sm:gap-1 lg:h-auto lg:py-1">
         {chapters.map((chapter, i) => (
           <li key={chapter.slug}>
             <button
@@ -139,7 +143,7 @@ export function DetailPager({ chapters, index, onOpen }: DetailPagerProps): Reac
               onClick={() => {
                 onOpen(chapter.slug);
               }}
-              className="grid size-8 place-items-center rounded-full"
+              className="grid size-7 place-items-center rounded-full sm:size-8"
             >
               <span
                 className="block h-1.5 rounded-full transition-all duration-500"
