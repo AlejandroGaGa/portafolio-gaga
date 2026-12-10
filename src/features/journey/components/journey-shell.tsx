@@ -21,6 +21,8 @@ import { useSmoothScroll } from '@/features/journey/hooks/use-smooth-scroll.hook
 import { localePrefix } from '@/i18n/locale';
 import { AmbientBackground } from '@/shared/components/ambient-background';
 import { Milo } from '@/features/milo/components/milo';
+import { ChallengeDialog } from '@/features/journey/components/challenge-dialog';
+import { HandednessPrompt } from '@/shared/handedness/handedness-prompt';
 import { MiloMusic } from '@/features/milo/components/milo-music';
 import { MiloSplash } from '@/features/milo/components/milo-splash';
 import { useExclusiveMedia } from '@/shared/hooks/use-exclusive-media.hook';
@@ -125,6 +127,8 @@ export function JourneyShell({ profile, chapters, initialSlug }: JourneyShellPro
       <Milo />
       <MiloSplash />
       <MiloMusic />
+      <HandednessPrompt isDetailOpen={isDetailOpen} />
+      <ChallengeDialog chapters={chapters} />
     </MotionConfig>
   );
 }

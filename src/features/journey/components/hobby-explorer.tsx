@@ -84,7 +84,7 @@ export function HobbyExplorer({ hobbies }: { readonly hobbies: readonly Hobby[] 
         </AnimatePresence>
       </div>
 
-      <div className="flex items-center justify-between gap-4">
+      <div className="lefty:flex-row-reverse lg:lefty:flex-row flex items-center justify-between gap-4">
         <span className="text-ink-soft text-xs tabular-nums">
           {index + 1} / {hobbies.length}
         </span>

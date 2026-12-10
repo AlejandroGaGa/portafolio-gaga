@@ -1,3 +1,5 @@
+import type { AiStory } from '@/core/interfaces/ai-story.interface';
+import type { ChapterChallenge } from '@/core/interfaces/chapter-challenge.interface';
 import type { CareerStage } from '@/core/enums/career-stage.enum';
 import type { About } from '@/core/interfaces/about.interface';
 import type { Achievement } from '@/core/interfaces/achievement.interface';
@@ -43,4 +45,10 @@ export interface Chapter {
    * que se pinta con pasatiempos y valores en lugar de logros laborales.
    */
   readonly personal?: About;
+  /** El reto más fuerte del capítulo (botón en el inicio). */
+  readonly challenge?: ChapterChallenge;
+  /** Capítulo especial sobre cómo uso la IA. */
+  readonly aiStory?: AiStory;
+  /** Aclaración corta junto al puesto (por ejemplo, "Proyecto de consultoría"). */
+  readonly tag?: string;
 }

@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import Image from '@/shared/components/skeleton-image';
 import { useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
 import type { ChapterClient } from '@/core/interfaces/chapter-client.interface';
@@ -21,7 +21,7 @@ export function ClientBadge({ client, className }: ClientBadgeProps): ReactNode 
   return (
     <span
       className={cn(
-        'text-ink-soft inline-flex items-center gap-2 rounded-full bg-white/80 py-1 pr-3 pl-1 text-xs font-medium shadow-sm',
+        'text-ink-soft bg-surface/80 inline-flex items-center gap-2 rounded-full py-1 pr-3 pl-1 text-xs font-medium shadow-sm',
         className,
       )}
     >

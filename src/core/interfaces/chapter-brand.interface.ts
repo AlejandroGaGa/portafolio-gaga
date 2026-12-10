@@ -8,4 +8,6 @@ export interface ChapterBrand {
   readonly logoSrc?: string;
   /** Iniciales para el monograma de respaldo. */
   readonly monogram: string;
+  /** Efecto visual especial en lugar del logo (por ejemplo, el aura de colores de IA). */
+  readonly effect?: 'ai';
 }

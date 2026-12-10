@@ -37,7 +37,7 @@ const TIKTOK = {
 export const ABOUT: Localized<About> = {
   es: {
     intro:
-      'Tengo 27 años, aunque dicen que mi humor es de alguien de 48. Soy sociable y directo: digo lo que pienso con respeto, aunque no siempre sea lo que se quiere escuchar. Esto es lo que hago cuando no estoy en la oficina.',
+      'Dicen que mi humor es de alguien de 48 años. Soy sociable y directo: digo lo que pienso con respeto, aunque no siempre sea lo que se quiere escuchar. Esto es lo que hago cuando no estoy en la oficina.',
     hobbies: [
       {
         id: 'guitar',
@@ -151,7 +151,7 @@ export const ABOUT: Localized<About> = {
   },
   en: {
     intro:
-      "I'm 27, although people say my sense of humor belongs to someone who's 48. I'm sociable and straightforward: I say what I think, respectfully, even when it isn't what people want to hear. This is what I do when I'm not at the office.",
+      "People say my sense of humor belongs to someone who's 48. I'm sociable and straightforward: I say what I think, respectfully, even when it isn't what people want to hear. This is what I do when I'm not at the office.",
     hobbies: [
       {
         id: 'guitar',

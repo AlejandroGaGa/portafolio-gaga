@@ -50,7 +50,7 @@ export function MiloChatPanel({ onClose }: { readonly onClose: () => void }): Re
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, y: 24, scale: 0.96 }}
       transition={{ type: 'spring', stiffness: 320, damping: 30 }}
-      className="bg-cream fixed inset-0 z-[60] flex flex-col sm:inset-auto sm:right-6 sm:bottom-6 sm:h-[min(36rem,calc(100dvh-3rem))] sm:w-[23rem] sm:overflow-hidden sm:rounded-3xl sm:border sm:border-white/70 sm:shadow-2xl"
+      className="bg-cream sm:border-surface/70 fixed inset-0 z-[60] flex flex-col sm:inset-auto sm:right-6 sm:bottom-6 sm:h-[min(36rem,calc(100dvh-3rem))] sm:w-[23rem] sm:overflow-hidden sm:rounded-3xl sm:border sm:shadow-2xl"
     >
       <header className="bg-ink text-cream flex items-center gap-3 px-4 pt-[max(0.75rem,env(safe-area-inset-top))] pb-3">
         <MiloAvatar className="ring-beige-deep size-11 ring-2" />
@@ -65,7 +65,7 @@ export function MiloChatPanel({ onClose }: { readonly onClose: () => void }): Re
           type="button"
           onClick={onClose}
           aria-label={t('close')}
-          className="grid size-11 place-items-center rounded-full text-2xl hover:bg-white/10"
+          className="hover:bg-surface/10 grid size-11 place-items-center rounded-full text-2xl"
         >
           ×
         </button>
@@ -88,7 +88,7 @@ export function MiloChatPanel({ onClose }: { readonly onClose: () => void }): Re
                 className={cn(
                   'max-w-[80%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed',
                   message.from === 'milo'
-                    ? 'text-ink rounded-bl-md bg-white shadow-sm'
+                    ? 'text-ink bg-surface rounded-bl-md shadow-sm'
                     : 'bg-ink text-cream rounded-br-md',
                 )}
               >
@@ -106,7 +106,7 @@ export function MiloChatPanel({ onClose }: { readonly onClose: () => void }): Re
               aria-label={t('thinking')}
             >
               <MiloAvatar className="size-7" />
-              <span className="flex gap-1 rounded-2xl rounded-bl-md bg-white px-4 py-3.5 shadow-sm">
+              <span className="bg-surface flex gap-1 rounded-2xl rounded-bl-md px-4 py-3.5 shadow-sm">
                 {[0, 1, 2].map((dot) => (
                   <motion.span
                     key={dot}
@@ -183,7 +183,7 @@ export function MiloChatPanel({ onClose }: { readonly onClose: () => void }): Re
       </div>
 
       <form onSubmit={onSubmit} className="px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
-        <div className="border-ink/15 focus-within:border-ink/40 flex items-center gap-2 rounded-full border bg-white p-1 pl-4">
+        <div className="border-ink/15 focus-within:border-ink/40 bg-surface flex items-center gap-2 rounded-full border p-1 pl-4">
           <input
             value={draft}
             onChange={(event) => {
@@ -230,8 +230,8 @@ function FaqChip({ faq, disabled, isAsked = false, onAsk }: FaqChipProps): React
         onAsk(faq);
       }}
       className={cn(
-        'border-ink/15 hover:border-ink/40 shrink-0 rounded-full border bg-white px-3 py-2 text-left text-xs font-medium transition disabled:opacity-50',
-        isAsked && 'text-ink-soft bg-white/60',
+        'border-ink/15 hover:border-ink/40 bg-surface shrink-0 rounded-full border px-3 py-2 text-left text-xs font-medium transition disabled:opacity-50',
+        isAsked && 'text-ink-soft bg-surface/60',
       )}
     >
       {faq.question}

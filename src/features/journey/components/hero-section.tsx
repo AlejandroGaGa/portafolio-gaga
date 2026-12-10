@@ -2,6 +2,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { localizedPath } from '@/config/site';
 import type { ReactNode } from 'react';
 import type { Profile } from '@/core/interfaces/profile.interface';
+import { HeroFacts } from '@/features/journey/components/hero-facts';
 import { TypedTitle } from '@/features/journey/components/typed-title';
 import { HeroPhotoCarousel } from '@/features/journey/components/hero-photo-carousel';
 
@@ -30,7 +31,7 @@ export function HeroSection({ profile, onStart }: HeroSectionProps): ReactNode {
       <HeroPhotoCarousel
         id={HERO_PHOTO_ID}
         profile={profile}
-        className="aspect-square w-36 overflow-hidden rounded-full border-4 border-white/80 shadow-xl sm:w-40 md:aspect-[4/5] md:max-h-[70dvh] md:w-full md:rounded-[2rem]"
+        className="border-surface/80 aspect-square w-36 overflow-hidden rounded-full border-4 shadow-xl sm:w-40 md:aspect-[4/5] md:max-h-[70dvh] md:w-full md:rounded-[2rem]"
       />
 
       <div>
@@ -43,6 +44,7 @@ export function HeroSection({ profile, onStart }: HeroSectionProps): ReactNode {
           <span className="sm:hidden">{t('hero.subtitleShort')}</span>
           <span className="hidden sm:inline">{t('hero.subtitle')}</span>
         </p>
+        <HeroFacts />
 
         <div className="mt-10 flex flex-col gap-3 sm:flex-row">
           <button
@@ -56,7 +58,7 @@ export function HeroSection({ profile, onStart }: HeroSectionProps): ReactNode {
             href={localizedPath(locale, '/cv')}
             target="_blank"
             rel="noopener"
-            className="border-ink/20 hover:border-ink flex min-h-12 w-full items-center justify-center gap-2 rounded-full border bg-white/60 px-6 font-medium transition hover:-translate-y-0.5 sm:inline-flex sm:w-auto"
+            className="border-ink/20 hover:border-ink bg-surface/60 flex min-h-12 w-full items-center justify-center gap-2 rounded-full border px-6 font-medium transition hover:-translate-y-0.5 sm:inline-flex sm:w-auto"
           >
             <svg
               viewBox="0 0 24 24"

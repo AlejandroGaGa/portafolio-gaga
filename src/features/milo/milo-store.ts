@@ -20,7 +20,7 @@ interface MiloState {
 
 const INITIAL: MiloState = {
   isOpen: false,
-  home: 'roaming',
+  home: 'nav',
   isLeaving: false,
   showNavHint: false,
   isSplashDone: false,
@@ -58,8 +58,8 @@ export const miloActions = {
   },
   /** Cerrar el chat u ocultarlo: Milo se despide y se esconde en la barra. */
   leave: (): void => {
-    if (state.home === 'nav' && !state.isOpen) return;
-    set({ isOpen: false, isLeaving: true });
+    if (!state.isOpen) return;
+    set({ isOpen: false, showNavHint: true });
   },
   arriveAtNav: (): void => {
     set({ isLeaving: false, home: 'nav', showNavHint: true });

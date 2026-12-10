@@ -57,8 +57,42 @@ export function ChapterObject({
       }}
       aria-hidden="true"
     >
-      <CompanyLogo brand={chapter.brand} sizes="(min-width: 1024px) 45vw, 50vw" />
-      <span className="pointer-events-none absolute inset-0 rounded-[inherit] ring-1 ring-white/30 ring-inset" />
+      {chapter.brand.effect === 'ai' ? (
+        <AiAura />
+      ) : (
+        <CompanyLogo brand={chapter.brand} sizes="(min-width: 1024px) 45vw, 50vw" />
+      )}
+      <span className="ring-surface/30 pointer-events-none absolute inset-0 rounded-[inherit] ring-1 ring-inset" />
     </motion.div>
+  );
+}
+
+/**
+ * Portada del capítulo de IA: Milo sobre un aura de colores que gira, con una chispa que
+ * respira, en lugar de un logo de empresa.
+ */
+function AiAura(): ReactNode {
+  return (
+    <>
+      <span className="ai-aura absolute -inset-1/4 blur-2xl" />
+      <span className="ai-aura ai-aura--reverse absolute -inset-1/3 opacity-70 mix-blend-screen blur-3xl" />
+      <span className="absolute inset-[18%] rounded-full bg-[#141210]/40 blur-xl" />
+      <img
+        src="/images/milo/milo.webp"
+        alt=""
+        draggable={false}
+        className="ai-milo relative h-[64%] w-auto drop-shadow-[0_12px_24px_rgb(0_0_0/0.35)]"
+      />
+      <svg
+        viewBox="0 0 24 24"
+        className="ai-sparkle absolute top-[12%] right-[14%] size-[16cqw] text-white"
+        aria-hidden="true"
+      >
+        <path
+          d="M12 1.5c.6 4.9 2.6 7.9 7.5 8.6v.6c-4.9.7-6.9 3.7-7.5 8.6h-.6C10.8 14.4 8.8 11.4 3.9 10.7v-.6c4.9-.7 6.9-3.7 7.5-8.6z"
+          className="fill-current"
+        />
+      </svg>
+    </>
   );
 }

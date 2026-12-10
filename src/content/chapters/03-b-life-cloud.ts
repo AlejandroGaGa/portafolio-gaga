@@ -20,6 +20,21 @@ const BASE = {
 export const B_LIFE_CLOUD_CHAPTER: Localized<Chapter> = {
   es: {
     ...BASE,
+    challenge: {
+      title: 'Sostener la plataforma mientras el equipo se duplicaba',
+      situation:
+        'El e-commerce pasó de 21 a 48 desarrolladores, sin procesos definidos y con dos monolitos en EC2.',
+      obstacle:
+        'Cada despliegue era un riesgo y la infraestructura no escalaba al ritmo del negocio.',
+      actions: [
+        'Migré los dos monolitos de EC2 a ECS con autoescalado.',
+        'Automaticé los despliegues con GitHub Actions e infraestructura como código.',
+        'Protegí la plataforma con WAF y Cloudflare, y documenté la arquitectura.',
+      ],
+      result:
+        'La operación se mantuvo estable mientras el equipo se duplicaba, con despliegues sin pausas.',
+      lesson: 'La nube no es solo infraestructura: es darle al equipo confianza para entregar.',
+    },
     role: 'De backend developer a cloud computing',
     context:
       'E-commerce nacional de suplementos con ERP propio, que creció de 21 a 48 desarrolladores sin procesos definidos.',
@@ -48,16 +63,10 @@ export const B_LIFE_CLOUD_CHAPTER: Localized<Chapter> = {
       'MongoDB',
       'Amazon Seller API',
       'AWS ECS',
-      'ECR',
-      'EC2',
       'Lambda',
-      'SQS',
-      'Amplify',
-      'Vercel',
       'GitHub Actions',
       'Cloudflare',
       'AWS WAF',
-      'Uptime Kuma',
     ],
     achievements: [
       { metric: '2', description: 'monolitos migrados de EC2 a ECS con autoescalado.' },
@@ -77,6 +86,20 @@ export const B_LIFE_CLOUD_CHAPTER: Localized<Chapter> = {
   },
   en: {
     ...BASE,
+    challenge: {
+      title: 'Keeping the platform up while the team doubled',
+      situation:
+        'The e-commerce grew from 21 to 48 developers, with no defined processes and two monoliths on EC2.',
+      obstacle:
+        'Every deployment was a risk and the infrastructure could not scale at the pace of the business.',
+      actions: [
+        'I migrated both monoliths from EC2 to ECS with autoscaling.',
+        'I automated deployments with GitHub Actions and infrastructure as code.',
+        'I protected the platform with WAF and Cloudflare, and documented the architecture.',
+      ],
+      result: 'Operations stayed stable while the team doubled, with zero-downtime deployments.',
+      lesson: "Cloud isn't just infrastructure: it's giving the team confidence to ship.",
+    },
     role: 'From backend developer to cloud computing',
     context:
       'A nationwide supplements e-commerce with its own ERP, growing from 21 to 48 developers with no defined processes.',
@@ -105,16 +128,10 @@ export const B_LIFE_CLOUD_CHAPTER: Localized<Chapter> = {
       'MongoDB',
       'Amazon Seller API',
       'AWS ECS',
-      'ECR',
-      'EC2',
       'Lambda',
-      'SQS',
-      'Amplify',
-      'Vercel',
       'GitHub Actions',
       'Cloudflare',
       'AWS WAF',
-      'Uptime Kuma',
     ],
     achievements: [
       { metric: '2', description: 'monoliths migrated from EC2 to ECS with autoscaling.' },

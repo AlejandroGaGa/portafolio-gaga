@@ -4,7 +4,9 @@ import { AnimatePresence, motion } from 'motion/react';
 import { useLocale, useTranslations } from 'next-intl';
 import { useRef, useState, type ReactNode } from 'react';
 import type { Chapter } from '@/core/interfaces/chapter.interface';
+import { ChallengeButton } from '@/features/journey/components/challenge-button';
 import { ChapterObject } from '@/features/journey/components/chapter-object';
+import { ChapterTag } from '@/features/journey/components/chapter-tag';
 import { ClientBadge } from '@/features/journey/components/client-badge';
 import { chapterPeriodText } from '@/shared/utils/format-period';
 import { cn } from '@/shared/utils/cn';
@@ -129,7 +131,18 @@ export function MobileChapterCarousel({
                 </div>
                 <span className="text-ink text-center text-sm font-medium">{item.role}</span>
                 {item.client && <ClientBadge client={item.client} />}
+                <ChapterTag tag={item.tag} />
               </button>
+              {item.challenge && (
+                <div
+                  className={cn(
+                    'mt-3 flex justify-center transition duration-500',
+                    index === current ? 'opacity-100' : 'pointer-events-none opacity-0',
+                  )}
+                >
+                  <ChallengeButton slug={item.slug} />
+                </div>
+              )}
             </li>
           );
         })}

@@ -1,7 +1,14 @@
 'use client';
 
-import Image from 'next/image';
-import { AnimatePresence, motion, type PanInfo } from 'motion/react';
+import Image from '@/shared/components/skeleton-image';
+import {
+  AnimatePresence,
+  animate,
+  motion,
+  useMotionValue,
+  useTransform,
+  type PanInfo,
+} from 'motion/react';
 import { useTranslations } from 'next-intl';
 import { useEffect, useEffectEvent, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
@@ -11,6 +18,9 @@ import { ChevronIcon } from '@/shared/components/chevron-icon';
 
 /** Distancia mínima de arrastre (px) para cambiar de elemento. */
 const SWIPE_DISTANCE = 60;
+/** Arrastre vertical (px) o velocidad (px/s) para cerrar el visor. */
+const DISMISS_DISTANCE = 120;
+const DISMISS_VELOCITY = 600;
 
 /**
  * Props de {@link MediaLightbox}.
@@ -68,12 +78,68 @@ export function MediaLightbox({ items, index, onIndexChange }: MediaLightboxProp
   }, [isOpen]);
 
   if (typeof document === 'undefined') return null;
+  return (
+    <LightboxPortal
+      items={items}
+      index={index}
+      count={count}
+      label={t('label')}
+      closeLabel={t('close')}
+      previousLabel={t('previous')}
+      nextLabel={t('next')}
+      go={go}
+      close={close}
+    />
+  );
+}
+
+interface LightboxPortalProps {
+  readonly items: readonly HobbyMedia[];
+  readonly index: number | null;
+  readonly count: number;
+  readonly label: string;
+  readonly closeLabel: string;
+  readonly previousLabel: string;
+  readonly nextLabel: string;
+  readonly go: (step: number) => void;
+  readonly close: () => void;
+}
+
+/**
+ * Contenido del visor. Arrastrar en horizontal cambia de foto; arrastrar hacia arriba o
+ * abajo la va soltando (el fondo se aclara) y, pasado un umbral, la lanza fuera y cierra.
+ */
+function LightboxPortal(props: LightboxPortalProps): ReactNode {
+  const { items, index, count, go, close } = props;
+  const dragY = useMotionValue(0);
+  const backdrop = useTransform(dragY, [-320, 0, 320], [0.15, 0.9, 0.15]);
+  const scale = useTransform(dragY, [-320, 0, 320], [0.85, 1, 0.85]);
+  const backgroundColor = useTransform(backdrop, (alpha) => `rgb(0 0 0 / ${String(alpha)})`);
+
+  useEffect(() => {
+    dragY.set(0);
+  }, [index, dragY]);
   const item = index === null ? undefined : items[index];
   const attributes = { 'data-scroll-x': '', 'data-lenis-prevent': '' };
 
   const onDragEnd = (_: unknown, info: PanInfo): void => {
-    if (info.offset.x < -SWIPE_DISTANCE) go(1);
-    else if (info.offset.x > SWIPE_DISTANCE) go(-1);
+    const isVertical = Math.abs(info.offset.y) > Math.abs(info.offset.x);
+    if (isVertical) {
+      const shouldClose =
+        Math.abs(info.offset.y) > DISMISS_DISTANCE || Math.abs(info.velocity.y) > DISMISS_VELOCITY;
+      if (shouldClose) {
+        const direction = info.offset.y > 0 ? 1 : -1;
+        void animate(dragY, direction * window.innerHeight, {
+          duration: 0.28,
+          ease: 'easeIn',
+        }).then(close);
+      } else {
+        void animate(dragY, 0, { type: 'spring', stiffness: 400, damping: 32 });
+      }
+      return;
+    }
+    if (count > 1 && info.offset.x < -SWIPE_DISTANCE) go(1);
+    else if (count > 1 && info.offset.x > SWIPE_DISTANCE) go(-1);
   };
 
   return createPortal(
@@ -83,20 +149,21 @@ export function MediaLightbox({ items, index, onIndexChange }: MediaLightboxProp
           {...attributes}
           role="dialog"
           aria-modal="true"
-          aria-label={t('label')}
-          className="fixed inset-0 z-[70] flex flex-col bg-black/90 text-white backdrop-blur-sm"
+          aria-label={props.label}
+          className="fixed inset-0 z-[70] flex flex-col text-white backdrop-blur-sm"
+          style={{ backgroundColor }}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={close}
         >
-          <div className="flex items-center justify-between px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-2">
+          <div className="lefty:flex-row-reverse lg:lefty:flex-row flex items-center justify-between px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-2">
             <p className="text-sm text-white/70 tabular-nums">
               {index + 1} / {count}
             </p>
             <button
               type="button"
-              aria-label={t('close')}
+              aria-label={props.closeLabel}
               onClick={close}
               className="grid size-12 place-items-center rounded-full text-3xl leading-none hover:bg-white/10"
             >
@@ -109,13 +176,15 @@ export function MediaLightbox({ items, index, onIndexChange }: MediaLightboxProp
               <motion.div
                 key={item.src}
                 className="relative size-full"
-                initial={{ opacity: 0, scale: 0.97 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.97 }}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
                 transition={{ duration: 0.2 }}
-                drag={count > 1 ? 'x' : false}
-                dragConstraints={{ left: 0, right: 0 }}
-                dragElastic={0.6}
+                style={{ y: dragY, scale }}
+                drag={item.kind === HobbyMediaKind.IMAGE}
+                dragDirectionLock
+                dragConstraints={{ left: 0, right: 0, top: 0, bottom: 0 }}
+                dragElastic={{ left: 0.6, right: 0.6, top: 1, bottom: 1 }}
                 onDragEnd={onDragEnd}
               >
                 {item.kind === HobbyMediaKind.VIDEO ? (
@@ -150,14 +219,14 @@ export function MediaLightbox({ items, index, onIndexChange }: MediaLightboxProp
             {count > 1 && (
               <>
                 <ArrowButton
-                  label={t('previous')}
+                  label={props.previousLabel}
                   side="left"
                   onClick={() => {
                     go(-1);
                   }}
                 />
                 <ArrowButton
-                  label={t('next')}
+                  label={props.nextLabel}
                   side="right"
                   onClick={() => {
                     go(1);

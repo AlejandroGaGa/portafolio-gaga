@@ -52,7 +52,7 @@ function Field({
         required={required}
         autoComplete={autoComplete}
         maxLength={160}
-        className="border-cream/20 bg-cream/5 focus:border-beige min-h-12 w-full min-w-0 rounded-xl border px-4 text-base text-white outline-none placeholder:text-white/40"
+        className="border-cream/20 bg-cream/5 focus:border-beige text-cream placeholder:text-cream/40 min-h-12 w-full min-w-0 rounded-xl border px-4 text-base outline-none"
       />
     </label>
   );
@@ -133,7 +133,7 @@ export function CallRequestForm({ email }: { readonly email: string }): ReactNod
               <span className="text-cream/80">{t('time')}</span>
               <select
                 name="time"
-                className="border-cream/20 bg-ink focus:border-beige min-h-12 w-full min-w-0 rounded-xl border px-4 text-base text-white outline-none"
+                className="border-cream/20 bg-ink focus:border-beige text-cream min-h-12 w-full min-w-0 rounded-xl border px-4 text-base outline-none"
               >
                 <option value={t('timeAny')}>{t('timeAny')}</option>
                 <option value={t('timeMorning')}>{t('timeMorning')}</option>
@@ -146,7 +146,7 @@ export function CallRequestForm({ email }: { readonly email: string }): ReactNod
                 name="message"
                 rows={3}
                 maxLength={1000}
-                className="border-cream/20 bg-cream/5 focus:border-beige w-full min-w-0 rounded-xl border px-4 py-3 text-base text-white outline-none"
+                className="border-cream/20 bg-cream/5 focus:border-beige text-cream w-full min-w-0 rounded-xl border px-4 py-3 text-base outline-none"
               />
             </label>
             <label className="text-cream/70 flex items-start gap-3 text-xs leading-relaxed sm:col-span-2">

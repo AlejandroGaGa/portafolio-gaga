@@ -21,6 +21,21 @@ const BASE = {
 export const ALTEN_CHAPTER: Localized<Chapter> = {
   es: {
     ...BASE,
+    tag: 'Proyecto de consultoría',
+    challenge: {
+      title: 'Decidir arquitectura en un proyecto global de Volkswagen',
+      situation:
+        'Volkswagen migraba su frontend monolítico a microfrontends con un checkout compartido.',
+      obstacle:
+        'Cada decisión impactaba a varios equipos, y había que sostener el soporte mientras se migraba.',
+      actions: [
+        'Participé en las decisiones de arquitectura e infraestructura junto a otros seniors.',
+        'Mantuve endpoints cacheables para reducir solicitudes.',
+        'Resolví casos de soporte y convertí lo que encontraba en mejoras de código.',
+      ],
+      result: 'Más de 30 casos de soporte resueltos y un checkout compartido más sólido.',
+      lesson: 'Subí mi nivel para documentar y argumentar decisiones técnicas.',
+    },
     role: 'Desarrollador fullstack Sr',
     context:
       'Consultoría de ingeniería; proyecto para Volkswagen: migración a microfrontends con un checkout compartido.',
@@ -65,6 +80,21 @@ export const ALTEN_CHAPTER: Localized<Chapter> = {
   },
   en: {
     ...BASE,
+    tag: 'Consulting project',
+    challenge: {
+      title: 'Making architecture calls on a global Volkswagen project',
+      situation:
+        'Volkswagen was migrating its monolithic frontend to microfrontends with a shared checkout.',
+      obstacle:
+        'Every decision affected several teams, and support had to keep running during the migration.',
+      actions: [
+        'I took part in architecture and infrastructure decisions with other seniors.',
+        'I kept endpoints cacheable to reduce requests.',
+        'I solved support cases and turned what I found into code improvements.',
+      ],
+      result: 'More than 30 support cases solved and a sturdier shared checkout.',
+      lesson: 'I raised my bar for documenting and defending technical decisions.',
+    },
     role: 'Senior full-stack developer',
     context:
       'An engineering consultancy; project for Volkswagen: migrating to microfrontends with a shared checkout.',

@@ -41,7 +41,10 @@
     "title": "Hola, soy Alejandro Garcia Gallardo, me gusta que me digan <em>GAGA</em>. Bienvenido.",
     "subtitle": "Desarrollador fullstack y líder técnico. Hoy dirijo un equipo de 13 personas, pero sigo programando: me muevo igual de cómodo en el código que en la gestión. Aquí te cuento, empresa por empresa, qué construí y qué logré.",
     "start": "Empezar el recorrido",
-    "subtitleShort": "Desarrollador fullstack y líder técnico: programo y dirijo un equipo de 13 personas."
+    "subtitleShort": "Desarrollador fullstack y líder técnico: programo y dirijo un equipo de 13 personas.",
+    "years": "{count} años de experiencia",
+    "lookingFor": "Busco: Tech Lead · Cloud/DevOps · Fullstack senior",
+    "mode": "Presencial o reubicación"
   },
   "timeline": {
     "title": "El recorrido",
@@ -61,7 +64,8 @@
     "goTo": "Ir a {company}",
     "previousChapter": "Capítulo anterior: {company}",
     "end": "Fin del recorrido",
-    "endText": "Gracias por llegar hasta aquí."
+    "endText": "Gracias por llegar hasta aquí.",
+    "previousShort": "Capítulo anterior"
   },
   "sections": {
     "context": "Contexto",
@@ -201,5 +205,35 @@
     "leadership": "Cómo lidero",
     "footer": "CV generado desde mi portafolio · siempre actualizado",
     "generate": "Generar CV"
+  },
+  "hand": {
+    "eyebrow": "Una pregunta rápida",
+    "title": "¿Eres zurdo o diestro?",
+    "text": "Acomodo los botones principales del lado de tu pulgar para que navegues con una sola mano.",
+    "left": "Zurdo",
+    "right": "Diestro",
+    "switch": "Uso el celular con la mano"
+  },
+  "theme": {
+    "toDark": "Activar modo oscuro",
+    "toLight": "Activar modo claro"
+  },
+  "challenge": {
+    "button": "El reto más fuerte",
+    "eyebrow": "El reto más fuerte · {company}",
+    "situation": "La situación",
+    "obstacle": "El reto",
+    "actions": "Qué hice",
+    "result": "El resultado",
+    "lesson": "Lo que aprendí",
+    "close": "Cerrar"
+  },
+  "ai": {
+    "tools": "Mis herramientas",
+    "case": "El caso",
+    "problem": "Qué hacía falta",
+    "solution": "Lo que construí",
+    "team": "Cómo la uso con mi equipo",
+    "outcome": "El resultado"
   }
 }

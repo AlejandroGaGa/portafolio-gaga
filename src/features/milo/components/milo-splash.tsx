@@ -7,7 +7,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { miloActions } from '@/features/milo/milo-store';
 
 /** Duración (ms) de la bienvenida antes de mostrar el portafolio. */
-const SPLASH_MS = 3200;
+const SPLASH_MS = 1600;
 /** Se muestra una vez por sesión del navegador. */
 const SEEN_KEY = 'milo-splash-seen';
 
@@ -67,11 +67,11 @@ export function MiloSplash(): ReactNode {
             initial={{ opacity: 0, y: 12, scale: 0.85 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ delay: 0.35, type: 'spring', stiffness: 240, damping: 18 }}
-            className="relative max-w-xs rounded-2xl rounded-b-sm bg-white px-5 py-4 text-center text-base leading-snug shadow-xl"
+            className="bg-surface relative max-w-xs rounded-2xl rounded-b-sm px-5 py-4 text-center text-base leading-snug shadow-xl"
           >
             <p className="font-display text-lg">{t('splashHello')}</p>
             <p className="text-ink-soft mt-1 text-sm">{t('splashText')}</p>
-            <span className="absolute -bottom-2 left-1/2 size-4 -translate-x-1/2 rotate-45 bg-white" />
+            <span className="bg-surface absolute -bottom-2 left-1/2 size-4 -translate-x-1/2 rotate-45" />
           </motion.div>
 
           <motion.div

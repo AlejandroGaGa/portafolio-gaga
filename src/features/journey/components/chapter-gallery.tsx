@@ -4,7 +4,9 @@ import { useLocale, useTranslations } from 'next-intl';
 import { AnimatePresence, motion, type MotionValue } from 'motion/react';
 import type { ReactNode, RefObject } from 'react';
 import type { Chapter } from '@/core/interfaces/chapter.interface';
+import { ChapterTag } from '@/features/journey/components/chapter-tag';
 import { ClientBadge } from '@/features/journey/components/client-badge';
+import { ChallengeButton } from '@/features/journey/components/challenge-button';
 import { ChapterObject } from '@/features/journey/components/chapter-object';
 import { LEADERSHIP_STAGES } from '@/features/journey/registry/career-stages';
 import { cn } from '@/shared/utils/cn';
@@ -111,7 +113,13 @@ export function ChapterGallery(props: ChapterGalleryProps): ReactNode {
                     {chapter.role}
                   </span>
                   {chapter.client && <ClientBadge client={chapter.client} />}
+                  <ChapterTag tag={chapter.tag} />
                 </button>
+                {chapter.challenge && (
+                  <div className="mt-4 flex justify-center">
+                    <ChallengeButton slug={chapter.slug} />
+                  </div>
+                )}
               </li>
             );
           })}

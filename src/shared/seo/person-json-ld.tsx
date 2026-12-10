@@ -4,6 +4,7 @@ import { ABOUT } from '@/content/about';
 import type { Chapter } from '@/core/interfaces/chapter.interface';
 import type { Profile } from '@/core/interfaces/profile.interface';
 import type { Locale } from '@/core/enums/locale.enum';
+import { isWorkChapter } from '@/shared/utils/is-work-chapter';
 
 /**
  * Datos estructurados (schema.org) de la persona y el sitio, para resultados enriquecidos.
@@ -17,7 +18,7 @@ export function PersonJsonLd({
   readonly chapters: readonly Chapter[];
   readonly locale: Locale;
 }): ReactNode {
-  const work = chapters.filter((chapter) => chapter.personal === undefined);
+  const work = chapters.filter(isWorkChapter);
   const current = work.at(-1);
   const knowsAbout = [...new Set(work.flatMap((chapter) => chapter.stack))].slice(0, 30);
   const tiktok = ABOUT[locale].hobbies.find((hobby) => hobby.tiktok)?.tiktok?.url;

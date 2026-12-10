@@ -81,7 +81,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /** Marca `<html>` si la bienvenida ya se mostró en esta sesión. */
 const SPLASH_SCRIPT =
-  "try{if(sessionStorage.getItem('milo-splash-seen')==='1')document.documentElement.dataset.splash='seen'}catch(e){}";
+  "try{if(sessionStorage.getItem('milo-splash-seen')==='1')document.documentElement.dataset.splash='seen';var th=localStorage.getItem('theme');if(th==='dark'){document.documentElement.dataset.theme='dark';var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content','#12100e')}var h=localStorage.getItem('hand');if(h)document.documentElement.dataset.hand=h}catch(e){}";
 
 /**
  * Layout raíz por idioma: fuentes, estilos globales y mensajes de traducción.

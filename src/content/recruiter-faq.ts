@@ -31,13 +31,13 @@ export const RECRUITER_FAQ: Localized<readonly RecruiterAnswer[]> = {
     {
       question: '¿Habla inglés?',
       topic: 'Inglés',
-      answer: 'Usa inglés para leer y trabajar con documentación técnica; no lo habla con fluidez.',
+      answer: 'Inglés técnico: lee y trabaja a diario con documentación en inglés.',
     },
     {
-      question: '¿Cuál es su sueldo actual?',
+      question: '¿Cuáles son sus expectativas salariales?',
       topic: 'Sueldo actual / expectativa salarial',
       answer:
-        'Actualmente se encuentra entre 40 y 45 mil pesos mexicanos mensuales. Los detalles se platican directamente con él.',
+        'Prefiere platicarlo directamente: escríbele por correo o agenda una llamada desde el formulario.',
     },
     {
       question: '¿Cómo es su estilo de liderazgo?',
@@ -67,7 +67,7 @@ export const RECRUITER_FAQ: Localized<readonly RecruiterAnswer[]> = {
       question: '¿Cómo maneja la presión?',
       topic: 'Metodología y manejo de presión o fechas ajustadas',
       answer:
-        'Trabaja con metodologías ágiles. Maneja la presión con compensaciones e intercambio de facilidades: cuando hay una fecha ajustada (no siempre pasa), el equipo entiende el esfuerzo extra y se le compensa en su momento.',
+        'Trabaja con metodologías ágiles y prioriza con anticipación para que las fechas ajustadas sean la excepción. En una entrega crítica el equipo da un extra y él lo reconoce y lo compensa después; no es la norma.',
     },
     {
       question: '¿Cuántas personas ha liderado?',
@@ -103,14 +103,12 @@ export const RECRUITER_FAQ: Localized<readonly RecruiterAnswer[]> = {
     {
       question: 'Does he speak English?',
       topic: 'English',
-      answer:
-        'He uses English to read and work with technical documentation; he is not a fluent speaker.',
+      answer: 'Technical English: he reads and works with English documentation every day.',
     },
     {
-      question: 'What is his current salary?',
+      question: 'What are his salary expectations?',
       topic: 'Current salary / expectations',
-      answer:
-        'He currently earns between 40,000 and 45,000 Mexican pesos per month. Details are best discussed with him directly.',
+      answer: 'He prefers to discuss it directly: email him or schedule a call through the form.',
     },
     {
       question: 'What is his leadership style?',
@@ -140,7 +138,7 @@ export const RECRUITER_FAQ: Localized<readonly RecruiterAnswer[]> = {
       question: 'How does he handle pressure?',
       topic: 'Methodology and handling pressure or tight deadlines',
       answer:
-        'He works with agile methodologies. He handles pressure through trade-offs and compensation: when a deadline is tight (it does not always happen), the team understands the extra effort and is compensated for it later.',
+        'He works with agile methodologies and plans ahead so tight deadlines stay the exception. On a critical delivery the team goes the extra mile and he recognizes and compensates it afterwards; it is not the norm.',
     },
     {
       question: 'How many people has he led?',

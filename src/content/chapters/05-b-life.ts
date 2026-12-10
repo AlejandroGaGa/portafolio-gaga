@@ -20,13 +20,27 @@ const BASE = {
 export const B_LIFE_CHAPTER: Localized<Chapter> = {
   es: {
     ...BASE,
+    challenge: {
+      title: 'Recortar 75 % de la nube sin frenar al equipo',
+      situation:
+        'Al asumir la gerencia, la factura de AWS rondaba los USD 20 mil al mes y el equipo de 13 personas tenía entregas comprometidas.',
+      obstacle:
+        'Había que bajar costos sin pausar el desarrollo ni arriesgar sistemas de alta sensibilidad operativa.',
+      actions: [
+        'Analicé cada servicio y migré proyectos a alternativas más eficientes.',
+        'Estandaricé el flujo con GitFlow, releases cortos y QA para no perder ritmo.',
+        'Prioricé con PMO para que la migración no compitiera con las entregas.',
+      ],
+      result: 'La factura bajó a unos USD 5 mil al mes (−75 %) y el equipo siguió entregando.',
+      lesson: 'Liderar es tomar decisiones difíciles sin que el equipo sienta el golpe.',
+    },
     role: 'Gerente de desarrollo de software',
     context:
       'E-commerce en crecimiento acelerado que necesitaba estándares, estabilidad y liderazgo técnico.',
     impact:
       'Lidero a 13 personas, reduje 75 % la factura de AWS y estandaricé cómo entrega todo el equipo.',
     story:
-      'Regresé a B Life para construir con mayor alcance en un producto en el que creo. Desde nube y DevOps estandaricé el proceso de desarrollo con GitFlow, capacitación y releases cortos con QA y UX/UI. Con esos resultados, la dirección me nombró gerente de desarrollo de software en febrero de 2026; hoy lidero un equipo de 13 personas.',
+      'Regresé a B Life para construir con mayor alcance en un producto en el que creo. Desde nube y DevOps estandaricé el proceso de desarrollo con GitFlow, capacitación y releases cortos con QA y UX/UI. Con esos resultados, me nombraron gerente de desarrollo de software en febrero de 2026; hoy lidero un equipo de 13 personas.',
     scope: {
       people: 13,
       systems: [
@@ -63,7 +77,7 @@ export const B_LIFE_CHAPTER: Localized<Chapter> = {
       { metric: '4', description: 'personas promovidas a puestos que agilizaron la entrega.' },
       {
         description:
-          'Entregué en una semana un proyecto prioritario para dirección, coordinando a todo el equipo.',
+          'Entregué en una semana un proyecto prioritario para la empresa, coordinando a todo el equipo.',
       },
     ],
     legacy: {
@@ -74,12 +88,26 @@ export const B_LIFE_CHAPTER: Localized<Chapter> = {
   },
   en: {
     ...BASE,
+    challenge: {
+      title: 'Cutting cloud costs by 75% without slowing the team',
+      situation:
+        'When I became manager, the AWS bill was around USD 20k a month and the 13-person team had committed deliveries.',
+      obstacle:
+        'Costs had to come down without pausing development or putting highly sensitive systems at risk.',
+      actions: [
+        'I reviewed every service and moved projects to more efficient alternatives.',
+        'I standardized the flow with GitFlow, short releases and QA to keep the pace.',
+        'I prioritized with PMO so the migration never competed with deliveries.',
+      ],
+      result: 'The bill dropped to about USD 5k a month (−75%) and the team kept shipping.',
+      lesson: 'Leading means making hard calls without the team feeling the hit.',
+    },
     role: 'Software development manager',
     context: 'A fast-growing e-commerce that needed standards, stability and technical leadership.',
     impact:
       'I lead 13 people, cut the AWS bill by 75% and standardized how the whole team delivers.',
     story:
-      'I returned to B Life to build with a broader scope on a product I believe in. From cloud and DevOps I standardized the development process with GitFlow, training and short releases with QA and UX/UI. Based on those results, leadership appointed me software development manager in February 2026; today I lead a team of 13 people.',
+      'I returned to B Life to build with a broader scope on a product I believe in. From cloud and DevOps I standardized the development process with GitFlow, training and short releases with QA and UX/UI. Based on those results, I was appointed software development manager in February 2026; today I lead a team of 13 people.',
     scope: {
       people: 13,
       systems: [
@@ -116,7 +144,7 @@ export const B_LIFE_CHAPTER: Localized<Chapter> = {
       { metric: '4', description: 'people promoted into roles that sped up delivery.' },
       {
         description:
-          'Delivered a top-priority project for leadership in one week, coordinating the whole team.',
+          'Delivered a top-priority project for the company in one week, coordinating the whole team.',
       },
     ],
     legacy: {

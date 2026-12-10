@@ -23,7 +23,7 @@ export function LanguageSwitcher(): ReactNode {
       locale={target}
       hrefLang={target}
       aria-label={t('switchLanguage')}
-      className="text-ink-soft hover:text-ink grid h-11 min-w-11 place-items-center rounded-xl px-2 text-sm font-semibold tracking-wide transition hover:bg-white/60"
+      className="text-ink-soft hover:text-ink hover:bg-surface/60 grid h-11 min-w-11 place-items-center rounded-xl px-2 text-sm font-semibold tracking-wide transition"
     >
       {t('languageShort')}
     </Link>

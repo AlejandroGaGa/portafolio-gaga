@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import Image from '@/shared/components/skeleton-image';
 import type { ReactNode } from 'react';
 
 /** Carita de Milo para el encabezado y los mensajes del chat. */

@@ -11,7 +11,7 @@ export function HobbyBlock({ hobby }: { readonly hobby: Hobby }): ReactNode {
   return (
     <article className="flex flex-col gap-4">
       <div className="flex items-start gap-3">
-        <span className="text-ink grid size-10 shrink-0 place-items-center rounded-xl bg-white/80 shadow-sm">
+        <span className="text-ink bg-surface/80 grid size-10 shrink-0 place-items-center rounded-xl shadow-sm">
           <HobbyIconGlyph icon={hobby.icon} className="size-5" />
         </span>
         <div>

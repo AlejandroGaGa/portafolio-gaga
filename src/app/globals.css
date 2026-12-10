@@ -1,5 +1,10 @@
 @import 'tailwindcss';
 
+/* Variante para zurdos: <html data-hand="left">. */
+/* Modo oscuro propio: <html data-theme="dark">, independiente del tema del sistema. */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+@custom-variant lefty (&:where([data-hand='left'], [data-hand='left'] *));
+
 /* Color de marca animable: permite fundir el fondo entre capítulos. */
 @property --brand-color {
   syntax: '<color>';
@@ -18,6 +23,8 @@
   --color-ink-soft: #57514a;
   --color-beige: #e6d7bf;
   --color-beige-deep: #c8aa7f;
+  /* Superficie de tarjetas y botones claros (blanco en modo claro). */
+  --color-surface: #ffffff;
 
   /* Superficies de vidrio: decorativa (blur) y de lectura (opaca, contraste ≥ 4.5:1). */
   --color-glass: rgb(255 255 255 / 0.72);
@@ -25,14 +32,38 @@
   --blur-glass: 18px;
 }
 
+/* Paleta oscura: los mismos tres tonos (negro, blanco y beige) invertidos con calidez. */
+[data-theme='dark'] {
+  --color-cream: #12100e;
+  --color-ink: #f3ede4;
+  --color-ink-soft: #a89e92;
+  --color-beige: #2a231c;
+  --color-beige-deep: #c8aa7f;
+  --color-surface: #1d1a16;
+  --color-glass: rgb(29 26 22 / 0.72);
+  --color-glass-strong: rgb(29 26 22 / 0.86);
+}
+
 @layer base {
   html {
+    /* El diseño manda: el tema del sistema no altera colores ni controles. */
+    color-scheme: only light;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    accent-color: var(--color-ink);
+    transition:
+      background-color 0.4s ease,
+      color 0.4s ease;
     /* Evita que elementos animados fuera de pantalla (Milo, carruseles) ensanchen la página en móvil. */
     overflow-x: clip;
     background-color: var(--color-cream);
     color: var(--color-ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+  }
+
+  html[data-theme='dark'] {
+    color-scheme: only dark;
   }
 
   body {
@@ -59,8 +90,8 @@
   .glass {
     background-color: var(--color-glass);
     backdrop-filter: blur(var(--blur-glass)) saturate(1.4);
-    border: 1px solid rgb(255 255 255 / 0.7);
-    box-shadow: 0 8px 32px rgb(29 26 22 / 0.06);
+    border: 1px solid color-mix(in oklab, var(--color-surface) 70%, transparent);
+    box-shadow: 0 8px 32px rgb(0 0 0 / 0.06);
   }
 
   /* Superficie de lectura: opaca y sin blur, para no superar 2–3 capas de backdrop-filter. */
@@ -71,7 +102,7 @@
 
   @supports not (backdrop-filter: blur(1px)) {
     .glass {
-      background-color: rgb(255 255 255 / 0.92);
+      background-color: color-mix(in oklab, var(--color-surface) 92%, transparent);
     }
   }
 }
@@ -182,5 +213,125 @@
   :focus-visible {
     outline: 2px solid var(--color-ink);
     outline-offset: 3px;
+  }
+}
+
+/* Detalle de capítulo: todo el texto corrido va justificado, con guiones para evitar huecos. */
+.detail-justify :where(p, li, dd, blockquote) {
+  text-align: justify;
+  hyphens: auto;
+  text-wrap: pretty;
+}
+
+/* Aura de colores del capítulo de IA: gira lento y respira; quieto con movimiento reducido. */
+.ai-aura {
+  /* Tonos de la identidad: beige, arena, bronce y blanco hueso sobre negro cálido. */
+  background: conic-gradient(
+    from 0deg,
+    #c8aa7f,
+    #f3ede4,
+    #8a6a43,
+    #e6d7bf,
+    #3b2f24,
+    #d9c09a,
+    #c8aa7f
+  );
+  animation: ai-spin 9s linear infinite;
+}
+
+.ai-aura--reverse {
+  animation-duration: 14s;
+  animation-direction: reverse;
+}
+
+.ai-sparkle {
+  animation: ai-pulse 2.8s ease-in-out infinite;
+}
+
+.ai-milo {
+  animation: ai-float 3.2s ease-in-out infinite;
+}
+
+@keyframes ai-float {
+  50% {
+    transform: translateY(-4%) rotate(-3deg);
+  }
+}
+
+@keyframes ai-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@keyframes ai-pulse {
+  50% {
+    transform: scale(1.12) rotate(8deg);
+    opacity: 0.85;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ai-aura,
+  .ai-milo,
+  .ai-sparkle {
+    animation: none;
+  }
+}
+
+/* Todo lo que se puede tocar: manita, transición suave, leve atenuado al pasar el mouse y
+   un "clic" al presionar. Especificidad cero: los hovers propios de cada botón mandan. */
+@layer base {
+  :where(button, a[href], [role='button'], [role='tab'], summary, label:has(input), select):not(
+    :disabled,
+    [aria-disabled='true']
+  ) {
+    cursor: pointer;
+    transition-property: opacity, transform, background-color, color, border-color, box-shadow;
+    transition-duration: 200ms;
+    transition-timing-function: ease-out;
+  }
+
+  @media (hover: hover) {
+    :where(button, a[href], [role='button'], [role='tab'], summary):not(:disabled):hover {
+      opacity: 0.86;
+    }
+  }
+
+  :where(button, a[href], [role='button'], [role='tab']):not(:disabled):active {
+    transform: scale(0.97);
+  }
+
+  :where(button, [role='button']):disabled {
+    cursor: not-allowed;
+  }
+}
+
+/* Skeleton de carga: bloque con brillo que recorre, en los tonos del tema. */
+@utility skeleton {
+  background-color: var(--color-beige);
+  background-image: linear-gradient(
+    100deg,
+    transparent 30%,
+    color-mix(in oklab, var(--color-surface) 55%, transparent) 50%,
+    transparent 70%
+  );
+  background-size: 220% 100%;
+  animation: skeleton-shine 1.4s ease-in-out infinite;
+}
+
+@keyframes skeleton-shine {
+  from {
+    background-position: 120% 0;
+  }
+
+  to {
+    background-position: -120% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
   }
 }

@@ -40,7 +40,10 @@
     "title": "Hi, I'm Alejandro Garcia Gallardo, but I like being called <em>GAGA</em>. Welcome.",
     "subtitle": "Fullstack developer and tech lead. Today I run a team of 13, but I still code: I'm just as comfortable in the codebase as in management. Here's what I built and achieved, company by company.",
     "start": "Start the journey",
-    "subtitleShort": "Fullstack developer and tech lead: I code and run a team of 13."
+    "subtitleShort": "Fullstack developer and tech lead: I code and run a team of 13.",
+    "years": "{count} years of experience",
+    "lookingFor": "Looking for: Tech Lead · Cloud/DevOps · Senior fullstack",
+    "mode": "On-site or relocation"
   },
   "timeline": {
     "title": "The journey",
@@ -60,7 +63,8 @@
     "goTo": "Go to {company}",
     "previousChapter": "Previous chapter: {company}",
     "end": "End of the journey",
-    "endText": "Thanks for making it this far."
+    "endText": "Thanks for making it this far.",
+    "previousShort": "Previous chapter"
   },
   "sections": {
     "context": "Context",
@@ -200,5 +204,35 @@
     "leadership": "How I lead",
     "footer": "Resume generated from my portfolio · always up to date",
     "generate": "Generate resume"
+  },
+  "hand": {
+    "eyebrow": "Quick question",
+    "title": "Are you left- or right-handed?",
+    "text": "I'll place the main buttons on your thumb's side so you can browse one-handed.",
+    "left": "Left",
+    "right": "Right",
+    "switch": "I hold my phone with"
+  },
+  "theme": {
+    "toDark": "Switch to dark mode",
+    "toLight": "Switch to light mode"
+  },
+  "challenge": {
+    "button": "My toughest challenge",
+    "eyebrow": "Toughest challenge · {company}",
+    "situation": "The situation",
+    "obstacle": "The challenge",
+    "actions": "What I did",
+    "result": "The result",
+    "lesson": "What I learned",
+    "close": "Close"
+  },
+  "ai": {
+    "tools": "My tools",
+    "case": "The case",
+    "problem": "What was needed",
+    "solution": "What I built",
+    "team": "How I use it with my team",
+    "outcome": "The result"
   }
 }

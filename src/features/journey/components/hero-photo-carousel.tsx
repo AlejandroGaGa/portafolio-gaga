@@ -1,6 +1,6 @@
 'use client';
 
-import Image from 'next/image';
+import Image from '@/shared/components/skeleton-image';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { useTranslations } from 'next-intl';
 import { useEffect, useState, type ReactNode } from 'react';
@@ -74,7 +74,7 @@ export function HeroPhotoCarousel({ id, profile, className }: HeroPhotoCarouselP
         onPointerLeave={() => {
           setHovered(false);
         }}
-        className={cn('group relative block cursor-zoom-in', className)}
+        className={cn('group skeleton relative block cursor-zoom-in', className)}
       >
         <AnimatePresence initial={false}>
           <motion.div

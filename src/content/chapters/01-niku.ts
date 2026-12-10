@@ -8,7 +8,7 @@ const BASE = {
   company: 'Niku Tecnología',
   stage: CareerStage.CODE,
   period: { start: { year: 2021, month: 2 }, end: { year: 2024, month: 11 } },
-  brand: { color: '#e85b13', monogram: 'NK', logoSrc: '/images/logos/niku.png' },
+  brand: { color: '#2757a8', monogram: 'NK', logoSrc: '/images/logos/niku-pin.jpg' },
 } as const;
 
 /**
@@ -20,7 +20,22 @@ const BASE = {
 export const NIKU_CHAPTER: Localized<Chapter> = {
   es: {
     ...BASE,
-    role: 'Desarrollador jr',
+    challenge: {
+      title: 'Construir una plataforma completa siendo desarrollador jr',
+      situation:
+        'Niku quería lanzar desde cero una app de delivery y taxis, y yo apenas empezaba mi carrera.',
+      obstacle:
+        'Tenía que responder por móvil, backend, pagos e infraestructura a la vez, sin un senior que marcara el camino.',
+      actions: [
+        'Propuse la arquitectura móvil y una API GraphQL para avanzar rápido sin rehacer después.',
+        'Monté la infraestructura en AWS y aprendí a operarla sobre la marcha.',
+        'Integré las pasarelas de pago y las validé paso a paso hasta producción.',
+      ],
+      result:
+        'La plataforma quedó operando con pagos reales, CMS de operación y un módulo financiero.',
+      lesson: 'Aprendí a hacerme responsable de un producto de punta a punta.',
+    },
+    role: 'Desarrollador jr · responsable de la plataforma',
     context:
       'Startup de movilidad en Puebla que construía desde cero una app de delivery y taxis, con un equipo de 8 desarrolladores.',
     impact:
@@ -49,10 +64,6 @@ export const NIKU_CHAPTER: Localized<Chapter> = {
       'AWS EC2',
       'DynamoDB',
       'Route 53',
-      'Load Balancer',
-      'ACM',
-      'Google Play Console',
-      'AppHive',
     ],
     achievements: [
       {
@@ -70,7 +81,21 @@ export const NIKU_CHAPTER: Localized<Chapter> = {
   },
   en: {
     ...BASE,
-    role: 'Junior developer',
+    challenge: {
+      title: 'Building a full platform as a junior developer',
+      situation:
+        'Niku wanted to launch a delivery and ride-hailing app from scratch, and I was just starting my career.',
+      obstacle:
+        'I had to own mobile, backend, payments and infrastructure at once, without a senior to set the path.',
+      actions: [
+        'I proposed the mobile architecture and a GraphQL API to move fast without rework later.',
+        'I set up the AWS infrastructure and learned to run it along the way.',
+        'I integrated the payment gateways and validated them step by step up to production.',
+      ],
+      result: 'The platform went live with real payments, an operations CMS and a finance module.',
+      lesson: 'I learned to take ownership of a product end to end.',
+    },
+    role: 'Junior developer · owned the platform',
     context:
       'A mobility startup in Puebla building a delivery and ride-hailing app from scratch, with a team of 8 developers.',
     impact:
@@ -99,10 +124,6 @@ export const NIKU_CHAPTER: Localized<Chapter> = {
       'AWS EC2',
       'DynamoDB',
       'Route 53',
-      'Load Balancer',
-      'ACM',
-      'Google Play Console',
-      'AppHive',
     ],
     achievements: [
       {

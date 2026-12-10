@@ -1,6 +1,6 @@
 'use client';
 
-import Image from 'next/image';
+import Image from '@/shared/components/skeleton-image';
 import { useTranslations } from 'next-intl';
 import { useRef, useState, type ReactNode } from 'react';
 import { HobbyMediaKind } from '@/core/enums/hobby-media-kind.enum';
@@ -69,16 +69,17 @@ export function HobbyMediaStrip({ media }: { readonly media: readonly HobbyMedia
               className={cn(
                 'relative h-[min(68svh,32rem)] w-full shrink-0 snap-center overflow-hidden rounded-3xl bg-neutral-900 shadow-lg transition duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] md:w-[64%] md:first:ml-[18%] md:last:mr-[18%]',
                 index === current
-                  ? 'scale-100 opacity-100 md:shadow-2xl'
+                  ? cn(
+                      'scale-100 opacity-100 md:shadow-2xl',
+                      item.kind === HobbyMediaKind.IMAGE && 'cursor-zoom-in',
+                    )
                   : 'md:scale-[0.86] md:cursor-pointer md:opacity-45 md:saturate-50',
               )}
-              onClick={
-                index === current
-                  ? undefined
-                  : () => {
-                      goTo(index);
-                    }
-              }
+              onClick={() => {
+                // El activo se amplía al tocarlo (los videos usan su propio botón de play).
+                if (index !== current) goTo(index);
+                else if (item.kind === HobbyMediaKind.IMAGE) setOpen(index);
+              }}
             >
               <Slide
                 item={item}
@@ -212,7 +213,7 @@ function NavButton({ side, label, hidden, onClick }: NavButtonProps): ReactNode 
       onClick={onClick}
       tabIndex={hidden ? -1 : 0}
       className={cn(
-        'text-ink absolute top-1/2 hidden size-11 -translate-y-1/2 place-items-center rounded-full bg-white/85 shadow-md backdrop-blur-md transition hover:bg-white sm:grid',
+        'text-ink bg-surface/85 absolute top-1/2 hidden size-11 -translate-y-1/2 place-items-center rounded-full shadow-md backdrop-blur-md transition hover:bg-white sm:grid',
         side === 'left' ? 'left-3' : 'right-3',
         hidden && 'pointer-events-none opacity-0',
       )}

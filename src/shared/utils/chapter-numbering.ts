@@ -1,3 +1,4 @@
+import { isWorkChapter } from '@/shared/utils/is-work-chapter';
 import type { Chapter } from '@/core/interfaces/chapter.interface';
 
 /**
@@ -11,6 +12,11 @@ export function chapterNumbering(
   chapters: readonly Chapter[],
   index: number,
 ): { readonly number: number; readonly total: number } {
-  const personal = chapters.filter((chapter) => chapter.personal !== undefined).length;
-  return { number: index - personal + 1, total: chapters.length - personal };
+  const work = chapters.filter(isWorkChapter);
+  const chapter = chapters[index];
+  const number =
+    chapter && isWorkChapter(chapter)
+      ? chapters.slice(0, index + 1).filter(isWorkChapter).length
+      : 0;
+  return { number, total: work.length };
 }

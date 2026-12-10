@@ -20,6 +20,21 @@ const BASE = {
 export const ORBE_CHAPTER: Localized<Chapter> = {
   es: {
     ...BASE,
+    tag: 'En paralelo con B Life',
+    challenge: {
+      title: 'Simplificar la emisión de pólizas sin romper un sistema maduro',
+      situation:
+        'Orbe tenía un software interno sólido, con 11 desarrolladores y procesos estrictos de GitFlow y QA.',
+      obstacle:
+        'Emitir una póliza tomaba 7 pasos y la descarga por persona era manual, pero cualquier cambio podía afectar un proceso crítico.',
+      actions: [
+        'Analicé cómo se usaban los formularios para detectar datos repetidos.',
+        'Reutilicé información con Redux para quitar pasos sin perder validaciones.',
+        'Automaticé la descarga masiva con un enlace enviado por correo.',
+      ],
+      result: 'Los formularios pasaron de 7 a 3 pasos y la descarga masiva dejó de ser manual.',
+      lesson: 'En un sistema maduro, mejorar es medir primero y cambiar con cuidado.',
+    },
     role: 'Desarrollador fullstack',
     context:
       'Afianzadora con un software interno sólido y un equipo de 11 desarrolladores dedicado a la emisión de pólizas.',
@@ -39,19 +54,7 @@ export const ORBE_CHAPTER: Localized<Chapter> = {
       'Resolví issues críticos.',
       'Armé correos transaccionales con plantillas HTML en Amazon SES.',
     ],
-    stack: [
-      'Laravel',
-      'PHP',
-      'React',
-      'Redux',
-      'PostgreSQL',
-      'Amazon SES',
-      'AWS IAM',
-      'Docker',
-      'GitFlow',
-      'ClickUp',
-      'Slack',
-    ],
+    stack: ['Laravel', 'PHP', 'React', 'Redux', 'PostgreSQL', 'Amazon SES', 'Docker', 'GitFlow'],
     achievements: [
       {
         metric: 'De 7 a 3',
@@ -75,6 +78,21 @@ export const ORBE_CHAPTER: Localized<Chapter> = {
   },
   en: {
     ...BASE,
+    tag: 'In parallel with B Life',
+    challenge: {
+      title: 'Simplifying policy issuance without breaking a mature system',
+      situation:
+        'Orbe had solid in-house software, 11 developers and strict GitFlow and QA processes.',
+      obstacle:
+        'Issuing a policy took 7 steps and per-person downloads were manual, yet any change could affect a critical process.',
+      actions: [
+        'I analyzed how the forms were used to spot repeated data.',
+        'I reused information with Redux to remove steps without losing validations.',
+        'I automated bulk downloads with a link sent by email.',
+      ],
+      result: 'Forms went from 7 to 3 steps and bulk downloads stopped being manual.',
+      lesson: 'In a mature system, improving means measuring first and changing carefully.',
+    },
     role: 'Full-stack developer',
     context:
       'A surety company with solid in-house software and an 11-developer team focused on policy issuance.',
@@ -94,19 +112,7 @@ export const ORBE_CHAPTER: Localized<Chapter> = {
       'I solved critical issues.',
       'I set up transactional emails with HTML templates on Amazon SES.',
     ],
-    stack: [
-      'Laravel',
-      'PHP',
-      'React',
-      'Redux',
-      'PostgreSQL',
-      'Amazon SES',
-      'AWS IAM',
-      'Docker',
-      'GitFlow',
-      'ClickUp',
-      'Slack',
-    ],
+    stack: ['Laravel', 'PHP', 'React', 'Redux', 'PostgreSQL', 'Amazon SES', 'Docker', 'GitFlow'],
     achievements: [
       {
         metric: 'From 7 to 3',

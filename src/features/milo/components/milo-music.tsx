@@ -2,14 +2,14 @@
 
 import { AnimatePresence, motion } from 'motion/react';
 import { useTranslations } from 'next-intl';
-import { useEffect, type ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import { MiloAvatar } from '@/features/milo/components/milo-avatar';
 import { miloActions, useMiloState } from '@/features/milo/milo-store';
 
 /** Canción que "pone" Milo. */
 const TRACK = '/media/music/milo-track.mp3';
 /** Espera (ms) tras la bienvenida antes de ofrecer la música. */
-const OFFER_DELAY_MS = 2500;
+const OFFER_DELAY_MS = 1200;
 const VOLUME = 0.35;
 /** La oferta se muestra una vez por sesión. */
 const OFFERED_KEY = 'milo-music-offered';
@@ -22,8 +22,15 @@ export function MiloMusic(): ReactNode {
   const t = useTranslations('milo');
   const { isSplashDone, music, isOpen } = useMiloState();
 
+  const wasOpened = useRef(false);
+
+  // Solo se ofrece después de que la persona abrió y cerró el chat de Milo.
   useEffect(() => {
-    if (!isSplashDone) return undefined;
+    if (isOpen) {
+      wasOpened.current = true;
+      return undefined;
+    }
+    if (!isSplashDone || !wasOpened.current) return undefined;
     try {
       if (window.sessionStorage.getItem(OFFERED_KEY) === '1') return undefined;
     } catch {
@@ -40,7 +47,7 @@ export function MiloMusic(): ReactNode {
     return () => {
       window.clearTimeout(timer);
     };
-  }, [isSplashDone]);
+  }, [isSplashDone, isOpen]);
 
   return (
     <>
@@ -68,7 +75,7 @@ export function MiloMusic(): ReactNode {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 30 }}
             transition={{ type: 'spring', stiffness: 260, damping: 22 }}
-            className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-[58] mx-auto flex max-w-sm flex-col gap-3 rounded-2xl bg-white p-4 shadow-2xl sm:right-6 sm:left-auto sm:mx-0"
+            className="bg-surface fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-[58] mx-auto flex max-w-sm flex-col gap-3 rounded-2xl p-4 shadow-2xl sm:right-6 sm:left-auto sm:mx-0"
           >
             <div className="flex gap-3">
               <MiloAvatar className="size-11" />
@@ -114,7 +121,7 @@ export function MiloMusicToggle(): ReactNode {
       onClick={miloActions.toggleMusic}
       aria-label={isPlaying ? t('musicMute') : t('musicPlay')}
       aria-pressed={!isPlaying}
-      className="grid size-11 place-items-center rounded-xl transition hover:bg-white/60"
+      className="hover:bg-surface/60 grid size-11 place-items-center rounded-xl transition"
     >
       {isPlaying ? (
         <span className="flex h-4 items-end gap-[3px]" aria-hidden="true">

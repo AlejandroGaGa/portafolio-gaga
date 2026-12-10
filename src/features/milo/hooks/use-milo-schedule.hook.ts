@@ -7,7 +7,7 @@ const FIRST_DELAY: readonly [number, number] = [6000, 14000];
 /** Rango (ms) entre apariciones. */
 const NEXT_DELAY: readonly [number, number] = [35000, 70000];
 /** Tiempo (ms) que Milo se queda asomado. */
-const PEEK_DURATION = 9000;
+const PEEK_DURATION = 6500;
 
 export type MiloSide = 'left' | 'right';
 

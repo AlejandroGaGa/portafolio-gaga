@@ -9,6 +9,8 @@ import { useEscapeKey } from '@/features/journey/hooks/use-escape-key.hook';
 import { Link } from '@/i18n/navigation';
 import { CurrentDate } from '@/features/journey/components/current-date';
 import { MiloMusicToggle } from '@/features/milo/components/milo-music';
+import { HandednessSwitch } from '@/shared/handedness/handedness-prompt';
+import { ThemeToggle } from '@/shared/theme/theme-toggle';
 import { MiloNavButton } from '@/features/milo/components/milo-nav-button';
 import { ProfilePhoto } from '@/shared/components/profile-photo';
 import { cn } from '@/shared/utils/cn';
@@ -58,7 +60,7 @@ export function SiteHeader({
           isOpen ? 'opacity-100' : 'pointer-events-none opacity-0',
         )}
       />
-      <div className="glass mx-3 mt-3 flex h-14 items-center justify-between rounded-2xl px-4 md:mx-6">
+      <div className="glass lefty:flex-row-reverse lg:lefty:flex-row relative mx-3 mt-3 flex h-14 items-center justify-between rounded-2xl px-4 md:mx-6">
         <a
           href="#top"
           onClick={(event) => {
@@ -73,7 +75,7 @@ export function SiteHeader({
           <span
             aria-hidden="true"
             className={cn(
-              'relative size-9 shrink-0 overflow-hidden rounded-full border-2 border-white shadow-md transition-all duration-500 ease-out',
+              'border-surface relative size-9 shrink-0 overflow-hidden rounded-full border-2 shadow-md transition-all duration-500 ease-out',
               showAvatar ? 'max-w-9 scale-100 opacity-100' : 'max-w-0 scale-50 border-0 opacity-0',
             )}
           >
@@ -82,9 +84,10 @@ export function SiteHeader({
           {profile.initials}
         </a>
         <CurrentDate />
-        <div className="flex items-center gap-1">
+        <div className="lefty:flex-row-reverse lg:lefty:flex-row flex items-center gap-1">
           <MiloMusicToggle />
           <MiloNavButton />
+          <ThemeToggle />
           <LanguageSwitcher />
           <button
             type="button"
@@ -94,7 +97,7 @@ export function SiteHeader({
             onClick={() => {
               setIsOpen((open) => !open);
             }}
-            className="grid size-11 place-items-center rounded-xl transition hover:bg-white/60"
+            className="hover:bg-surface/60 grid size-11 place-items-center rounded-xl transition"
           >
             <span className="relative block h-3 w-5">
               <span
@@ -118,7 +121,7 @@ export function SiteHeader({
         id="site-menu"
         aria-label={t('header.chapters')}
         className={cn(
-          'bg-cream mx-3 mt-2 overflow-hidden rounded-2xl border border-white/70 shadow-xl transition-all duration-300 md:mx-6 md:ml-auto md:w-80',
+          'bg-cream border-surface/70 mx-3 mt-2 overflow-hidden rounded-2xl border shadow-xl transition-all duration-300 md:mx-6 md:ml-auto md:w-80',
           isOpen ? 'max-h-[70dvh] opacity-100' : 'pointer-events-none max-h-0 opacity-0',
         )}
       >
@@ -131,13 +134,16 @@ export function SiteHeader({
                   event.preventDefault();
                   go(chapter.slug);
                 }}
-                className="flex min-h-12 items-center gap-3 rounded-xl px-3 hover:bg-white"
+                className="hover:bg-surface flex min-h-12 items-center gap-3 rounded-xl px-3"
               >
                 <span className="font-medium">{chapter.company}</span>
               </Link>
             </li>
           ))}
         </ol>
+        <div className="border-ink/10 border-t p-2 lg:hidden">
+          <HandednessSwitch />
+        </div>
       </nav>
     </header>
   );

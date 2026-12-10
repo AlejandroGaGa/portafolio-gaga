@@ -7,6 +7,7 @@ import { ABOUT } from '@/content/about';
 import type { Chapter } from '@/core/interfaces/chapter.interface';
 import { CvPrintTrigger } from '@/features/cv/cv-print-trigger';
 import { formatPeriod } from '@/shared/utils/format-period';
+import { isWorkChapter } from '@/shared/utils/is-work-chapter';
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('cv');
@@ -75,7 +76,7 @@ export default async function CvPage(): Promise<ReactNode> {
     profileReader.get(locale),
     chapterReader.getAll(locale),
   ]);
-  const work = all.filter((chapter) => chapter.personal === undefined).reverse();
+  const work = all.filter(isWorkChapter).reverse();
   const about = ABOUT[locale];
   const skills = skillsFrom(work);
   const present = t('present');

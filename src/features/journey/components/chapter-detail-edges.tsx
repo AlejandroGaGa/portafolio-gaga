@@ -23,18 +23,21 @@ interface DetailPreviousLinkProps {
 export function DetailPreviousLink({ chapter, onOpen }: DetailPreviousLinkProps): ReactNode {
   const t = useTranslations('detail');
   // Sin capítulo anterior se reserva el mismo alto, para no pegar el título al botón de regreso.
-  if (!chapter) return <div aria-hidden="true" className="h-[8.75rem] md:h-[4.25rem]" />;
+  if (!chapter) return <div aria-hidden="true" className="h-8 lg:h-[4.25rem]" />;
 
   return (
-    <button
-      type="button"
-      onClick={() => {
-        onOpen(chapter.slug);
-      }}
-      className="text-ink-soft hover:text-ink mx-auto mt-20 flex min-h-11 items-center gap-2 rounded-full px-4 text-xs tracking-[0.15em] uppercase transition hover:bg-white md:mt-6"
-    >
-      {t('previousChapter', { company: chapter.company })}
-    </button>
+    <>
+      <div aria-hidden="true" className="h-8 lg:hidden" />
+      <button
+        type="button"
+        onClick={() => {
+          onOpen(chapter.slug);
+        }}
+        className="text-ink-soft hover:text-ink hover:bg-surface mx-auto mt-6 hidden min-h-11 items-center gap-2 rounded-full px-4 text-xs tracking-[0.15em] uppercase transition lg:flex"
+      >
+        {t('previousChapter', { company: chapter.company })}
+      </button>
+    </>
   );
 }
 
@@ -97,7 +100,7 @@ export function DetailNextTeaser({
         onClick={() => {
           onOpen(chapter.slug);
         }}
-        className="text-ink-soft hover:text-ink mt-2 inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-sm transition hover:bg-white"
+        className="text-ink-soft hover:text-ink hover:bg-surface mt-2 inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-sm transition"
       >
         <span className="sr-only">{t('goTo', { company: chapter.company })}</span>
         <span aria-hidden="true">{t('keepScrolling')}</span>
@@ -124,9 +127,9 @@ export function DetailPager({ chapters, index, onOpen }: DetailPagerProps): Reac
   return (
     <nav
       aria-label={t('header.chapters')}
-      className="fixed inset-x-0 bottom-5 z-10 flex justify-center pb-[env(safe-area-inset-bottom)]"
+      className="lefty:justify-end fixed inset-x-0 bottom-[max(1.25rem,env(safe-area-inset-bottom))] z-10 flex justify-start px-4 lg:justify-center"
     >
-      <ol className="flex items-center gap-1 rounded-full bg-white/85 px-2 py-1 shadow-md">
+      <ol className="bg-surface/85 flex items-center gap-1 rounded-full px-2 py-1 shadow-md">
         {chapters.map((chapter, i) => (
           <li key={chapter.slug}>
             <button

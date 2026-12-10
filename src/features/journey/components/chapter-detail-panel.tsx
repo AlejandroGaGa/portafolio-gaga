@@ -9,7 +9,9 @@ import {
   DetailPreviousLink,
 } from '@/features/journey/components/chapter-detail-edges';
 import { ChapterObject } from '@/features/journey/components/chapter-object';
+import { ChapterTag } from '@/features/journey/components/chapter-tag';
 import { ClientBadge } from '@/features/journey/components/client-badge';
+import { AiChapterBody } from '@/features/journey/components/ai-chapter-body';
 import { PersonalChapterBody } from '@/features/journey/components/personal-chapter-body';
 import { ImpactStatement } from '@/features/journey/components/impact-statement';
 import {
@@ -18,7 +20,7 @@ import {
   SECTION_RENDERERS,
 } from '@/features/journey/registry/section-renderers';
 import { Reveal } from '@/shared/components/reveal';
-import { useChapterLabel } from '@/features/journey/hooks/use-chapter-label.hook';
+import { useMediaQuery } from '@/shared/hooks/use-media-query.hook';
 import { chapterPeriodText } from '@/shared/utils/format-period';
 
 /**
@@ -52,8 +54,9 @@ export function ChapterDetailPanel(props: ChapterDetailPanelProps): ReactNode {
   const { chapters, index, sharedObject, sentinelRef, onOpen, onClose } = props;
   const t = useTranslations();
   const locale = useLocale();
-  const chapterLabel = useChapterLabel(chapters);
   const chapter = chapters[index];
+  /** En pantallas medianas y grandes el logo va en su columna; en móvil, junto al título. */
+  const isWide = useMediaQuery('(min-width: 48rem)');
   if (!chapter) return null;
   const renderSection = (type: (typeof SECTION_ORDER)[number]): ReactNode => {
     const Section = SECTION_RENDERERS[type];
@@ -68,24 +71,42 @@ export function ChapterDetailPanel(props: ChapterDetailPanelProps): ReactNode {
     <>
       <DetailPreviousLink chapter={chapters[index - 1]} onOpen={onOpen} />
 
-      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-6 pt-4 pb-14 sm:px-8 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:gap-12 md:px-[6vw] md:pb-20">
+      <div className="detail-justify mx-auto grid max-w-7xl grid-cols-1 gap-8 px-6 pt-4 pb-14 sm:px-8 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:gap-12 md:px-[6vw] md:pb-20">
         <motion.div {...FADE_IN} className="flex flex-col gap-7">
           <div>
-            <p className="eyebrow">{chapterLabel(index)}</p>
-            <h2
-              id="chapter-detail-title"
-              className="font-display mt-4 text-[2.75rem] leading-[1.02] tracking-tight sm:text-5xl xl:text-6xl"
-            >
-              {chapter.company}
-            </h2>
-            <p className="text-ink-soft mt-3 text-base md:text-lg">
-              {chapter.role}
-              <span className="text-ink-soft tabular-nums">
-                {' · '}
-                {chapterPeriodText(chapter, t('common.present'), locale)}
-              </span>
-            </p>
-            {chapter.client && <ClientBadge client={chapter.client} className="mt-3" />}
+            <div className="flex items-center gap-4">
+              {!isWide && (
+                <ChapterObject
+                  chapter={chapter}
+                  isActive
+                  shared={sharedObject}
+                  className="w-16 shrink-0 rounded-2xl shadow-lg sm:w-20"
+                />
+              )}
+              <div className="min-w-0">
+                <h2
+                  id="chapter-detail-title"
+                  className="font-display text-[2.25rem] leading-[1.02] tracking-tight sm:text-5xl xl:text-6xl"
+                >
+                  {chapter.company}
+                </h2>
+              </div>
+            </div>
+            {chapter.role !== chapter.company && (
+              <p className="text-ink-soft mt-3 text-left text-base md:text-lg">
+                {chapter.role}
+                <span className="text-ink-soft tabular-nums">
+                  {' · '}
+                  {chapterPeriodText(chapter, t('common.present'), locale)}
+                </span>
+              </p>
+            )}
+            {(chapter.client ?? chapter.tag) && (
+              <div className="mt-3 flex flex-wrap items-center gap-2">
+                {chapter.client && <ClientBadge client={chapter.client} />}
+                <ChapterTag tag={chapter.tag} />
+              </div>
+            )}
           </div>
           <ImpactStatement chapter={chapter} />
           {chapter.personal ? (
@@ -97,13 +118,20 @@ export function ChapterDetailPanel(props: ChapterDetailPanelProps): ReactNode {
           )}
         </motion.div>
 
-        <div className="order-first mx-auto w-28 self-start sm:w-32 md:order-none md:w-[min(100%,44dvh)] lg:sticky lg:top-24">
-          <ChapterObject chapter={chapter} isActive shared={sharedObject} className="w-full" />
-        </div>
+        {isWide && (
+          <div className="mx-auto w-[min(100%,44dvh)] self-start lg:sticky lg:top-24">
+            <ChapterObject chapter={chapter} isActive shared={sharedObject} className="w-full" />
+          </div>
+        )}
       </div>
 
-      <motion.div {...FADE_IN} className="mx-auto flex max-w-4xl flex-col gap-16 px-6 pb-8 sm:px-8">
-        {chapter.personal ? (
+      <motion.div
+        {...FADE_IN}
+        className="detail-justify mx-auto flex max-w-4xl flex-col gap-16 px-6 pb-8 sm:px-8"
+      >
+        {chapter.aiStory ? (
+          <AiChapterBody story={chapter.aiStory} />
+        ) : chapter.personal ? (
           <PersonalChapterBody about={chapter.personal} />
         ) : (
           SECTION_ORDER.filter((type) => !LEAD_SECTIONS.has(type)).map(renderSection)

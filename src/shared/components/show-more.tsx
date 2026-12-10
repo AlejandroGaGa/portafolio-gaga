@@ -38,7 +38,7 @@ export function ShowMore({
         onClick={() => {
           setOpen((value) => !value);
         }}
-        className="border-ink/15 mt-3 min-h-9 rounded-full border bg-white/70 px-4 text-sm font-medium lg:hidden"
+        className="border-ink/15 lefty:ml-0 bg-surface/70 mt-3 ml-auto flex min-h-10 items-center rounded-full border px-4 text-sm font-medium lg:hidden"
       >
         {isOpen ? t('showLess') : t('showMore')}
       </button>

@@ -39,7 +39,7 @@ export function ScopeSection({ chapter }: ChapterSectionProps): ReactNode {
         ))}
         <motion.div
           {...staggerItem(tiles.length)}
-          className="rounded-3xl border border-white/80 bg-white/80 p-5 shadow-sm"
+          className="border-surface/80 bg-surface/80 rounded-3xl border p-5 shadow-sm"
         >
           <span className="text-ink-soft text-xs tracking-[0.18em] uppercase">{t('systems')}</span>
           <ul className="mt-3 flex flex-col gap-2">

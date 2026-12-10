@@ -26,8 +26,8 @@ export function AmbientBackground({ color }: AmbientBackgroundProps): ReactNode 
     >
       {/* Identidad negro, blanco y beige: el color del capítulo solo tiñe levemente el beige. */}
       <div className="absolute -top-[20%] -left-[25%] size-[70vmax] rounded-full bg-[radial-gradient(circle,color-mix(in_oklab,var(--brand-color)_10%,var(--color-beige)),transparent_65%)] opacity-80 blur-3xl" />
-      <div className="absolute -right-[30%] -bottom-[25%] size-[65vmax] rounded-full bg-[radial-gradient(circle,var(--color-beige-deep),transparent_65%)] opacity-45 blur-3xl" />
-      <div className="absolute top-[40%] left-[30%] size-[35vmax] rounded-full bg-[radial-gradient(circle,rgb(255_255_255/0.8),transparent_70%)] blur-2xl" />
+      <div className="absolute -right-[30%] -bottom-[25%] size-[65vmax] rounded-full bg-[radial-gradient(circle,var(--color-beige-deep),transparent_65%)] opacity-45 blur-3xl dark:opacity-20" />
+      <div className="absolute top-[40%] left-[30%] size-[35vmax] rounded-full bg-[radial-gradient(circle,var(--color-surface),transparent_70%)] opacity-80 blur-2xl dark:opacity-0" />
     </div>
   );
 }

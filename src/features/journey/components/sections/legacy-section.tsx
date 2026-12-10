@@ -9,18 +9,18 @@ export function LegacySection({ chapter }: ChapterSectionProps): ReactNode {
   const t = useTranslations();
   return (
     <aside
-      className="relative overflow-hidden rounded-3xl p-6 text-white shadow-xl md:p-8"
+      className="text-cream relative overflow-hidden rounded-3xl p-6 shadow-xl md:p-8"
       style={{
         backgroundColor: 'var(--color-ink)',
       }}
     >
-      <p className="text-xs font-semibold tracking-[0.2em] text-white/80 uppercase">
+      <p className="text-cream/80 text-xs font-semibold tracking-[0.2em] uppercase">
         {t('sections.legacy')}
       </p>
       <h4 className="font-display mt-3 text-3xl leading-tight md:text-4xl">
         {chapter.legacy.title}
       </h4>
-      <p className="mt-3 max-w-prose text-justify leading-relaxed hyphens-auto text-white/90">
+      <p className="text-cream/90 mt-3 max-w-prose text-justify leading-relaxed hyphens-auto">
         {chapter.legacy.description}
       </p>
     </aside>
